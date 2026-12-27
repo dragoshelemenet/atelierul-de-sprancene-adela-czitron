@@ -6,8 +6,8 @@
 
 @font-face {
   font-family: 'Adela Display';
-  src: url('fonts/AdelaDisplay.woff2?v=3') format('woff2'),
-       url('fonts/AdelaDisplay.otf?v=3') format('opentype');
+  src: url('fonts/AdelaDisplay.woff2?v=4') format('woff2'),
+       url('fonts/AdelaDisplay.otf?v=4') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,8 +15,8 @@
 
 @font-face {
   font-family: 'Adela Display';
-  src: url('fonts/AdelaDisplay.woff2?v=3') format('woff2'),
-       url('fonts/AdelaDisplay.otf?v=3') format('opentype');
+  src: url('fonts/AdelaDisplay.woff2?v=4') format('woff2'),
+       url('fonts/AdelaDisplay.otf?v=4') format('opentype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,8 +24,8 @@
 
 @font-face {
   font-family: 'Adela Display';
-  src: url('fonts/AdelaDisplay.woff2?v=3') format('woff2'),
-       url('fonts/AdelaDisplay.otf?v=3') format('opentype');
+  src: url('fonts/AdelaDisplay.woff2?v=4') format('woff2'),
+       url('fonts/AdelaDisplay.otf?v=4') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
