@@ -2432,3 +2432,110 @@ details.clean-acc[open] summary::after {
     gap: 16px;
   }
 }
+
+/* ==========================================================================
+   ZERO-PILL ARCHITECTURAL LUXURY SYSTEM (Editorial Rectangles & Hairlines)
+   ========================================================================== */
+:root {
+  --radius-pill: 4px;
+}
+
+.btn {
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.btn-sm {
+  border-radius: 4px;
+  letter-spacing: 0.09em;
+}
+
+/* Replace bubbly white ambassador pill with clean architectural hairline callout */
+.ambassador-pill {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--terracotta);
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  justify-content: flex-start;
+}
+
+.hero .ambassador-pill {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 2px 0 2px 12px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.academy-badge-center .ambassador-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 0;
+  border-top: 1px solid rgba(142, 85, 65, 0.35);
+  padding: 14px 20px 0;
+  margin-top: 4px;
+  font-size: 0.84rem;
+}
+
+/* Replace bubbly academy tag pills with crisp uppercase editorial micro-eyebrows */
+.academy-pill-tag {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+/* Sleek architectural corner stamps (3px radius) for ÎNAINTE / DUPĂ / hover tags */
+.ba-tag,
+.arch-hover-pill {
+  border-radius: 3px;
+  letter-spacing: 0.12em;
+}
+
+/* Clean architectural underline tabs for Gallery filters instead of pill chips */
+.filter-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 4px;
+  margin: 0 8px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: transparent;
+  color: var(--ink);
+  border-color: transparent;
+  border-bottom-color: var(--terracotta);
+}
+
+/* Mobile sticky bar buttons: crisp tailored 4px corners */
+.mobile-sticky-bar .btn {
+  border-radius: 4px;
+}
+
+@media (max-width: 740px) {
+  .hero .ambassador-pill {
+    border-left: 0;
+    border-top: 1px solid rgba(142, 85, 65, 0.32);
+    border-bottom: 1px solid rgba(142, 85, 65, 0.32);
+    padding: 8px 6px;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem;
+  }
+}
