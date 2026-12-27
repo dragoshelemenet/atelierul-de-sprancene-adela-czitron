@@ -324,11 +324,12 @@ def render_shell(
   <link rel="apple-touch-icon" href="{p}assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="{p}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Blog Atelierul de Sprâncene Adela Czitron" href="{p}feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="{p}assets/fonts/AdelaDisplay.woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=9">
+  <link rel="stylesheet" href="{p}assets/site.css?v=10">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -460,31 +461,43 @@ def render_finder_widget() -> str:
 </section>"""
 
 
-def render_reviews_block(current_slug: str, show_more_link: bool = True) -> str:
+def render_reviews_block(current_slug: str, show_more_link: bool = True, open_editorial: bool = False) -> str:
     cards = []
     for r in REAL_REVIEWS:
-        cards.append(
-            f'<article class="review-card">'
-            f'<blockquote class="review-quote">„{esc(r["quote"])}”</blockquote>'
-            f'<div class="review-author"><span>{esc(r["author"])}</span><span class="review-source">{esc(r["source"])}</span></div>'
-            f"</article>"
-        )
+        if open_editorial:
+            cards.append(
+                f'<article class="review-open">'
+                f'<blockquote class="review-open-quote">„{esc(r["quote"])}”</blockquote>'
+                f'<div class="review-open-author">{esc(r["author"])}</div>'
+                f"</article>"
+            )
+        else:
+            cards.append(
+                f'<article class="review-card">'
+                f'<blockquote class="review-quote">„{esc(r["quote"])}”</blockquote>'
+                f'<div class="review-author"><span>{esc(r["author"])}</span><span class="review-source">{esc(r["source"])}</span></div>'
+                f"</article>"
+            )
     more_btn = ""
     if show_more_link:
         more_btn = (
-            f'<div style="text-align:center;margin-top:26px">'
-            f'<a class="btn btn-outline" href="{esc(href_to("recenzii/", current_slug))}">Vezi toate detaliile și recenziile Google Maps</a>'
+            f'<div style="text-align:center;margin-top:22px">'
+            f'<a class="post-link" href="{esc(href_to("recenzii/", current_slug))}">Vezi toate recenziile verificate (11 recenzii Google Maps) →</a>'
             f"</div>"
         )
+    grid_cls = "reviews-open-grid" if open_editorial else "reviews-grid"
+    sub_p = "" if open_editorial else '<p style="text-align:center;color:var(--ink-soft);max-width:640px;margin:0 auto">Evaluare 5.0 din 5 pe Google Maps (11 recenzii publice verificate) și distincția Laureat Firma de Aur în Pitești.</p>'
     return f"""<section class="section section-card-bg">
   <div class="container">
     <div class="reviews-banner-title">
+      <span class="review-diamond" aria-hidden="true"></span>
       <span>5.0</span>
       <span class="stars" aria-label="5 din 5 stele">★★★★★</span>
-      <span>RECENZII GOOGLE MAPS</span>
+      <span>GOOGLE REVIEWS</span>
+      <span class="review-diamond" aria-hidden="true"></span>
     </div>
-    <p style="text-align:center;color:var(--ink-soft);max-width:640px;margin:0 auto">Evaluare 5.0 din 5 pe Google Maps (11 recenzii publice verificate) și distincția Laureat Firma de Aur în Pitești.</p>
-    <div class="reviews-grid">{"".join(cards)}</div>
+    {sub_p}
+    <div class="{grid_cls}">{"".join(cards)}</div>
     {more_btn}
   </div>
 </section>"""
@@ -547,7 +560,7 @@ def build_home():
         <span class="hero-title-main">ADELA CZITRON</span>
         <span class="hero-title-sub">Atelierul de Sprâncene</span>
       </h1>
-      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie, experiență de peste 10 ani și cursuri individuale 1-la-1 în Pitești.</p>
+      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="servicii/">Vezi Serviciile</a>
         <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
@@ -567,11 +580,11 @@ def build_home():
   </div>
 </section>
 
-<section class="section" id="servicii">
+<section class="section section-servicii" id="servicii">
   <div class="container">
     <div class="section-header">
       <h2>SERVICII &amp; SPECIALIZĂRI</h2>
-      <p>Stilizare naturală, echilibru de culoare și tehnici blânde cu firul natural</p>
+      <p>Stilizare naturală &amp; tehnici de ultimă generație</p>
     </div>
     <div class="arch-cards-grid">
       <a class="arch-card" href="laminare-sprancene-pitesti/">
@@ -581,7 +594,6 @@ def build_home():
           </div>
         </div>
         <h3 class="arch-card-title">Laminare Sprâncene</h3>
-        <p class="arch-card-sub">Arhitectură naturală, simetrie și volum</p>
       </a>
 
       <a class="arch-card" href="laminare-sprancene-pitesti/#tonare-vopsit">
@@ -590,8 +602,7 @@ def build_home():
             {render_img("card-arch-stilizare-tonare-vopsit", "Stilizare, tonare chimică și vopsire sprâncene în armonie cu părul", slug, sizes="(max-width: 760px) 46vw, 265px")}
           </div>
         </div>
-        <h3 class="arch-card-title">Stilizare, Tonare &amp; Vopsit</h3>
-        <p class="arch-card-sub">Colorimetrie, Henna și armonizare cu părul</p>
+        <h3 class="arch-card-title">Stilizare &amp; Vopsit</h3>
       </a>
 
       <a class="arch-card" href="laminare-gene-korean-pitesti/">
@@ -601,7 +612,6 @@ def build_home():
           </div>
         </div>
         <h3 class="arch-card-title">Korean Lash Lift</h3>
-        <p class="arch-card-sub">Curbură de la bază, efect până la 7 săptămâni</p>
       </a>
 
       <a class="arch-card" href="cursuri-academie/">
@@ -611,11 +621,40 @@ def build_home():
           </div>
         </div>
         <h3 class="arch-card-title">Cursuri &amp; Masterclass 1-la-1</h3>
-        <p class="arch-card-sub">Formare individuală pentru bază și perfecționare</p>
       </a>
     </div>
   </div>
 </section>
+
+<hr class="section-rule">
+
+<section class="section section-plaster" id="academie">
+  <div class="container">
+    <div class="section-header section-header-compact">
+      <h2>ACADEMIE &amp; CURSURI 1-LA-1</h2>
+    </div>
+    <div class="academy-two-grid">
+      <a class="academy-card academy-card-clean" href="cursuri-academie/#curs-baza">
+        <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
+        <p>Formare individuală 1-la-1, suport de curs tipărit și practică asistată pe model.</p>
+      </a>
+      <a class="academy-card academy-card-clean" href="cursuri-academie/#masterclass-perfectionare">
+        <h3>Masterclass Perfecționare Trainer</h3>
+        <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat.</p>
+      </a>
+    </div>
+    <div class="academy-badge-center">
+      <span class="ambassador-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
+        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+{render_reviews_block(slug, show_more_link=True, open_editorial=True)}
 
 <hr class="section-rule">
 
@@ -636,53 +675,6 @@ def build_home():
     </div>
   </div>
 </section>
-
-<hr class="section-rule">
-
-<section class="section section-plaster" id="academie">
-  <div class="container">
-    <div class="section-header">
-      <h2>ACADEMIE &amp; CURSURI 1-LA-1</h2>
-      <p>Toată atenția mea este concentrată pe o singură cursantă: înțelegi de ce alegem fiecare tehnică și lucrezi practic pe model real.</p>
-    </div>
-    <div class="academy-two-grid">
-      <article class="academy-card">
-        <div>
-          <span class="post-tag">PENTRU ÎNCEPĂTOARE • PITEȘTI</span>
-          <h3>Curs Individual de Bază: Stilizare &amp; Laminare</h3>
-          <p>Construim împreună o bază solidă, pas cu pas: arhitectură adaptată fiecărei fizionomii, tehnici corecte de pensat, vopsire, colorimetrie, aplicarea hennei și laminarea sprâncenelor, cu suport de curs tipărit și practică asistată pe model.</p>
-        </div>
-        <div>
-          <a class="btn btn-primary" href="cursuri-academie/#curs-baza">Detalii Curs de Bază 1-la-1</a>
-        </div>
-      </article>
-      <article class="academy-card">
-        <div>
-          <span class="post-tag">PENTRU SPECIALISTE CU EXPERIENȚĂ</span>
-          <h3>Masterclass Perfecționare pe Temă Aleasă</h3>
-          <p>Alegi exact modulul pe care simți că vrei să îl stăpânești sigur în salon: colorimetrie și deschidere chimică (tonare), laminare sprâncene dificile, Henna Brows sau laminare gene tehnica coreeană (Korean Lash Lift).</p>
-        </div>
-        <div>
-          <a class="btn btn-outline" href="cursuri-academie/#masterclass-perfectionare">Alege Tema de Perfecționare</a>
-        </div>
-      </article>
-    </div>
-    <div class="academy-badge-center">
-      <span class="ambassador-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
-        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
-      </span>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-{render_finder_widget()}
-
-<hr class="section-rule">
-
-{render_reviews_block(slug, show_more_link=True)}
 
 <section class="section">
   <div class="container">
