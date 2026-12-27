@@ -539,7 +539,11 @@ def build_home():
 
     body = f"""
 <section class="hero">
-  {render_img("hero-plaster-desktop", "Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești, în nișa arhitecturală din travertin", slug, priority=True, sizes="100vw", cls="hero-bg-img")}
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/images/blank.webp">
+    <source media="(min-width: 741px)" srcset="assets/images/hero-plaster-desktop-1024w.webp 1024w, assets/images/hero-plaster-desktop-1600w.webp 1600w" sizes="100vw" type="image/webp">
+    <img src="assets/images/hero-plaster-desktop-1600w.webp" width="1600" height="900" alt="Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești, în nișa arhitecturală din travertin" class="hero-bg-img" fetchpriority="high" decoding="sync">
+  </picture>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
@@ -559,7 +563,11 @@ def build_home():
       </div>
     </div>
     <div class="hero-mobile-arch">
-      {render_img("hero-plaster-mobile", "Adela Czitron în Atelierul de Sprâncene Pitești", slug, priority=True, sizes="100vw")}
+      <picture>
+        <source media="(min-width: 741px)" srcset="assets/images/blank.webp">
+        <source media="(max-width: 740px)" srcset="assets/images/hero-plaster-mobile-480w.webp 480w, assets/images/hero-plaster-mobile-760w.webp 760w" sizes="100vw" type="image/webp">
+        <img src="assets/images/hero-plaster-mobile-760w.webp" width="760" height="950" alt="Adela Czitron în Atelierul de Sprâncene Pitești" fetchpriority="high" decoding="sync">
+      </picture>
     </div>
   </div>
 </section>
