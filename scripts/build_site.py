@@ -49,8 +49,9 @@ def render_img(
     p = prefix_for(current_slug)
     s760 = item["760w"]
     s1200 = item["1200w"]
-    src = f"{p}{s760['file']}"
-    srcset = f"{p}{s760['file']} {s760['w']}w, {p}{s1200['file']} {s1200['w']}w"
+    v = "?v=3"
+    src = f"{p}{s760['file']}{v}"
+    srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
     return (
@@ -327,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=1">
+  <link rel="stylesheet" href="{p}assets/site.css?v=3">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -416,7 +417,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=1"></script>
+  <script defer src="{p}assets/site.js?v=3"></script>
 </body>
 </html>
 """
@@ -597,8 +598,8 @@ def build_home():
             {render_img("card-arch-laminare-sprancene", "Laminare și arhitectură sprâncene naturale în Pitești, lucrare reală Adela Czitron", slug, sizes="(max-width: 760px) 46vw, 265px")}
           </div>
         </div>
-        <h3 class="arch-card-title">Laminare &amp; Arhitectură Sprâncene</h3>
-        <p class="arch-card-sub">Direcționare naturală, simetrie și volum</p>
+        <h3 class="arch-card-title">Laminare Sprâncene</h3>
+        <p class="arch-card-sub">Arhitectură naturală, simetrie și volum</p>
       </a>
 
       <a class="arch-card" href="laminare-sprancene-pitesti/#tonare-vopsit">
