@@ -2539,3 +2539,55 @@ details.clean-acc[open] summary::after {
     font-size: 0.75rem;
   }
 }
+
+/* Ultra-Minimal 1-Row Luxury Footer */
+.site-footer {
+  padding: 28px 0 20px;
+}
+
+.footer-minimal-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 248, 240, 0.2);
+}
+
+.footer-min-col p {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  color: rgba(255, 248, 242, 0.92);
+}
+
+.footer-min-col p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-min-col a:hover {
+  text-decoration: underline;
+}
+
+.footer-min-sub {
+  font-size: 0.78rem !important;
+  opacity: 0.82;
+  margin-top: 2px !important;
+}
+
+.footer-min-right {
+  text-align: right;
+}
+
+.footer-brand-row {
+  margin-bottom: 0;
+}
+
+@media (max-width: 740px) {
+  .footer-minimal-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .footer-min-right {
+    text-align: left;
+  }
+}
