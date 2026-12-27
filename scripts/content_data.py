@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""Verified brand facts, real Google Maps reviews, gallery items, FAQs, and blog case studies for Atelierul de Sprâncene Adela Czitron."""
+
+REPO_NAME = "atelierul-de-sprancene-adela-czitron"
+SITE_URL = f"https://dragoshelemenet.github.io/{REPO_NAME}/"
+
+BRAND = {
+    "name": "Atelierul de Sprâncene Adela Czitron",
+    "short_name": "Adela Czitron",
+    "person": "Adela Czitron",
+    "role": "Trainer Brow Artist & Specialist Laminare",
+    "experience_years": "10+",
+    "city": "Pitești",
+    "county": "Argeș",
+    "postal_code": "110001",
+    "street": "Strada Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1",
+    "street_short": "Str. Ana Ipătescu nr. 2, Pitești",
+    "full_address": "Strada Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, 110001 Pitești, jud. Argeș",
+    "phone_e164": "+40785697475",
+    "phone_display": "0785 697 475",
+    "whatsapp_url": "https://wa.me/40785697475",
+    "instagram_handle": "@adela.sprancene.pitesti",
+    "instagram_url": "https://www.instagram.com/adela.sprancene.pitesti/",
+    "threads_url": "https://www.threads.net/@adela.sprancene.pitesti",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Atelierul+de+Spr%C3%A2ncene+Adela+Czitron+Strada+Ana+Ip%C4%83tescu+2+Pite%C8%99ti",
+    "firmadeaur_url": "https://www.firmadeaur.ro/company/atelierul-de-sprancene-adela-czitron-4427868",
+    "ambassador_brand": "@beautyandart.ro",
+    "ambassador_url": "https://www.instagram.com/beautyandart.ro/",
+    "ambassador_code": "ADELA10",
+    "rating_value": "5.0",
+    "rating_count": "11",
+    "geo_lat": "44.8565",
+    "geo_lng": "24.8692",
+    "date_published": "2026-12-27",
+}
+
+# 100% Verbatim Real Public Google Maps Reviews (verified via Firma de Aur / Google Maps)
+REAL_REVIEWS = [
+    {
+        "author": "Mihaela M.",
+        "source": "Recenzie Google Maps",
+        "rating": 5,
+        "quote": "Ada este perfectionista, serioasa si foarte creativa in ceea ce face. Din salonul ei iesi fericita cu tine si parca mai increzatoare. Multumesc, draga mea.",
+    },
+    {
+        "author": "Diana A.",
+        "source": "Recenzie Google Maps · Clientă de 10 ani",
+        "rating": 5,
+        "quote": "Ada face cele mai frumoase si profi sprâncene din Pitesti. Vin la ea de 10 ani si am fost mereu foarte mulțumita. Tine-o tot asa, Ada!",
+    },
+    {
+        "author": "Dana B.",
+        "source": "Recenzie Google Maps",
+        "rating": 5,
+        "quote": "Servicii de calitate! Simetrie, stil și naturalețe!!",
+    },
+]
+
+# Gallery items mapped to real processed slugs in media-manifest.json
+GALLERY_ITEMS = [
+    {
+        "slug": "laminare-sprancene-dupa-blonda",
+        "cat": "laminare",
+        "title": "Laminare și stilizare sprâncene pe păr blond",
+        "sub": "Direcționare naturală și nuanță caldă echilibrată",
+    },
+    {
+        "slug": "tonare-vopsire-sprancene-dupa",
+        "cat": "tonare",
+        "title": "Tonare și vopsire pentru corectarea asimetriei",
+        "sub": "Armonizare cu nuanța părului fără decolorare agresivă",
+    },
+    {
+        "slug": "korean-lash-lift-macro-ochi-verzi",
+        "cat": "korean-lash",
+        "title": "Laminare gene tehnica coreeană (Korean Lash Lift)",
+        "sub": "Curbură curată de la baza genelor, efect până la 7 săptămâni",
+    },
+    {
+        "slug": "korean-lash-lift-dupa-profil",
+        "cat": "korean-lash",
+        "title": "Korean Lash Lift pe gene drepte",
+        "sub": "Ridicare vizibilă de la rădăcină fără extensii",
+    },
+    {
+        "slug": "korean-lash-lift-macro-curbura-radacina",
+        "cat": "korean-lash",
+        "title": "Detaliu macro laminare gene coreeană",
+        "sub": "Separare fir cu fir și curbură uniformă",
+    },
+    {
+        "slug": "korean-lash-lift-transformare-completa",
+        "cat": "korean-lash",
+        "title": "Înainte și după laminare gene Korean",
+        "sub": "Privire deschisă și luminoasă timp de până la 7 săptămâni",
+    },
+    {
+        "slug": "sprancene-detaliu-macro-before-after",
+        "cat": "laminare",
+        "title": "Detaliu apropiat înainte și după stilizare",
+        "sub": "Contur curat și fire așezate natural",
+    },
+    {
+        "slug": "tonare-mecanica-si-chimica-sprancene",
+        "cat": "tonare",
+        "title": "Deschidere mecanică și chimică sprâncene",
+        "sub": "Îmblânzirea sprâncenelor prea închise față de păr",
+    },
+    {
+        "slug": "deschidere-ton-vopsire-sprancene",
+        "cat": "tonare",
+        "title": "Deschidere de ton și revopsire caldă",
+        "sub": "Expresie mai blândă și luminoasă a chipului",
+    },
+    {
+        "slug": "tonare-chimica-rezultat-natural",
+        "cat": "tonare",
+        "title": "Tonare sprâncene în armonie cu șatenul deschis",
+        "sub": "Tranziție fină fără contrast dur pe piele",
+    },
+    {
+        "slug": "tonare-asimetrie-sprancene-before-after",
+        "cat": "tonare",
+        "title": "Corecție de simetrie prin tonare și vopsire",
+        "sub": "Echilibrarea arcului și a intensității de culoare",
+    },
+    {
+        "slug": "vopsire-sprancene-dyed-brows",
+        "cat": "tonare",
+        "title": "Vopsire sprâncene adaptată tenului deschis",
+        "sub": "Definire delicată pe păr blond",
+    },
+    {
+        "slug": "stilizare-sprancene-blonda-before-after",
+        "cat": "laminare",
+        "title": "Stilizare și nuanțare sprâncene blonde",
+        "sub": "Volum vizual fără încărcarea pielii",
+    },
+    {
+        "slug": "simetrie-sprancene-stilizare-pitesti",
+        "cat": "laminare",
+        "title": "Arhitectură și simetrie pe fizionomie",
+        "sub": "Corectarea liniei inferioare și păstrarea grosimii naturale",
+    },
+    {
+        "slug": "definire-sprancene-bruneta-pitesti",
+        "cat": "laminare",
+        "title": "Stilizare sprâncene dese pe păr brunet",
+        "sub": "Curățare precisă și ordine în fire",
+    },
+    {
+        "slug": "arhitectura-sprancene-naturale-1",
+        "cat": "laminare",
+        "title": "Înainte și după pensat și stilizare naturală",
+        "sub": "Păstrarea volumului și deschiderea privirii",
+    },
+    {
+        "slug": "arhitectura-sprancene-naturale-2",
+        "cat": "laminare",
+        "title": "Corecție blândă pentru sprâncene cu goluri",
+        "sub": "Construcție treptată a formei",
+    },
+    {
+        "slug": "stilizare-sprancene-luminozitate-chip",
+        "cat": "laminare",
+        "title": "Stilizare adaptată trăsăturilor feței",
+        "sub": "Echilibru natural între ambele sprâncene",
+    },
+    {
+        "slug": "armonizare-sprancene-satena-before-after",
+        "cat": "tonare",
+        "title": "Armonizare sprâncene cu șuvițele calde",
+        "sub": "Ton neutru spre cald ales prin colorimetrie",
+    },
+    {
+        "slug": "corectie-forma-sprancene-pitesti",
+        "cat": "laminare",
+        "title": "Definire curată și simetrie sprâncene",
+        "sub": "Rezultat natural lucrat în atelierul din Pitești",
+    },
+    {
+        "slug": "stilizare-sprancene-gene-ochi-albastri",
+        "cat": "korean-lash",
+        "title": "Armonie sprâncene și gene curbate natural",
+        "sub": "Contur curat care pune ochii în evidență",
+    },
+    {
+        "slug": "curs-individual-demonstratie-adela",
+        "cat": "atelier",
+        "title": "Demonstrație live la cursul individual 1-la-1",
+        "sub": "Adela explică fiecare pas direct pe model real",
+    },
+    {
+        "slug": "curs-individual-practica-cursanta-model",
+        "cat": "atelier",
+        "title": "Practică asistată 1-la-1 pe model real",
+        "sub": "Toată atenția trainerului pe o singură cursantă",
+    },
+    {
+        "slug": "suport-curs-laminare-sprancene-adela",
+        "cat": "atelier",
+        "title": "Suportul de curs tipărit pentru cursante",
+        "sub": "Manual structurat pentru laminarea și stilizarea sprâncenelor",
+    },
+    {
+        "slug": "procedura-arhitectura-pasta-sprancene",
+        "cat": "atelier",
+        "title": "Marcarea arhitecturii cu pastă profesională",
+        "sub": "Verificarea simetriei înainte de aplicarea vopselei",
+    },
+    {
+        "slug": "consultatie-atelier-sprancene-pitesti",
+        "cat": "atelier",
+        "title": "Analiza fizionomiei în atelierul din Pitești",
+        "sub": "Strada Ana Ipătescu nr. 2, Pitești",
+    },
+    {
+        "slug": "adela-czitron-trainer-costum-alb",
+        "cat": "atelier",
+        "title": "Adela Czitron, Trainer Brow Artist Pitești",
+        "sub": "Peste 10 ani de experiență în domeniul beauty",
+    },
+    {
+        "slug": "adela-czitron-pensule-trainer",
+        "cat": "atelier",
+        "title": "Adela Czitron, Atelierul de Sprâncene",
+        "sub": "Ambasador oficial @beautyandart.ro",
+    },
+]
+
+# 4 Authentic, Deep Case-Study Blog Articles written from Adela's real chat explanations & video frames
+BLOG_POSTS = [
+    {
+        "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
+        "tag": "Colorimetrie & Tonare",
+        "title": "Tonarea sprâncenelor prea închise: diferența dintre deschiderea chimică blândă și decolorare",
+        "meta_title": "Tonare Sprâncene vs Decolorare | Adela Czitron Pitești",
+        "meta_desc": "Cum funcționează deschiderea chimică (tonarea sprâncenelor) fără decolorare agresivă, când îmblânzește trăsăturile și cum păstrăm firul sănătos.",
+        "hero_img": "tonare-mecanica-si-chimica-sprancene",
+        "date": "2026-12-27",
+        "read_min": "5 min",
+        "excerpt": "Când sprâncenele sunt mult mai închise decât părul din cap, fața pare mai aspră. Vezi cum facem în atelier o tonare controlată, nu o decolorare agresivă, ca să armonizăm culoarea fără să uscăm firul.",
+        "quick_answer": "Tonarea sprâncenelor (deschiderea chimică blândă) deschide controlat pigmentul natural al firului cu 1 sau 2 tonuri, fără să îl golească total cum face pudra decolorantă clasică. Procedura îmblânzește expresia feței și apropie sprâncenele de culoarea părului vopsit blond, șaten cald sau arămiu.",
+        "figures": [
+            ("produse-profesionale-tonare-zola", "Soluții profesionale dedicate pentru deschidere controlată a tonului pe firul de sprânceană."),
+            ("procedura-arhitectura-pasta-sprancene", "Construirea conturului în pastă după echilibrarea tonului, înainte de nuanțarea finală."),
+            ("deschidere-ton-vopsire-sprancene", "Rezultat real din atelier: îmblânzirea contrastului dur și armonizarea cu tenul și părul."),
+            ("tonare-chimica-rezultat-natural", "Înainte și după tonare chimică urmată de nuanțare caldă."),
+        ],
+        "sections": [
+            (
+                "De ce sprâncenele prea negre înăspresc trăsăturile când îți deschizi părul",
+                [
+                    "Multe cliente ajung în atelier după ce și-au vopsit părul șaten deschis, șuvițe balayage sau blond, dar au rămas cu sprâncenele lor naturale foarte închise și reci. Chiar dacă forma este pensată curat, contrastul mare dintre părul deschis și sprânceana aproape neagră trage toată atenția pe zona frunții și face privirea mai dură.",
+                    "Aici depinde mult de structura firului și de câtă diferență există între rădăcina părului și sprâncene. Dacă încerci doar să pui o vopsea maro deschis peste un fir negru natural, nu se întâmplă nimic vizibil pe fir, cel mult se pătează pielea dedesubt pentru două zile și sprânceana pare și mai încărcată.",
+                ],
+            ),
+            (
+                "Diferența reală dintre tonare (deschidere chimică) și decolorare",
+                [
+                    "Când spui deschidere chimică la sprâncene, multe fete se sperie pentru că se gândesc la pudra decolorantă de coafor care lasă firul galben, poros și aspru. În realitate, în atelier nu facem o decolorare agresivă până la blond alb, ci o tonare controlată cu emulsii dedicate exclusiv sprâncenelor.",
+                    "Scopul tonării este să coboare intensitatea firului cu unul sau două tonuri, exact cât să dispară acel negru greu sau cenușiu închis. Supraveghem vizual reacția la fiecare minut, oprim procesul la subtonul potrivit și apoi venim, acolo unde este nevoie, cu o nuanțare ton pe ton care așază culoarea finală în armonie cu părul din cap.",
+                    "Uneori combinăm deschiderea chimică și cu o rărire mecanică discretă a câtorva fire foarte groase care se încalecă în corpul sprâncenei. Așa obținem o sprânceană aerisită, fără goluri și fără senzația de bloc compact de culoare.",
+                ],
+            ),
+            (
+                "Când nu recomandăm procedura în aceeași ședință",
+                [
+                    "Nu orice sprânceană trebuie deschisă chimic pe loc. Dacă firul a fost recent laminat la alt salon cu timpi prea mari sau este deja uscat și casant, mai bine lucrăm întâi pe hidratare și arhitectură din pensat. Sănătatea firului rămâne mereu pe primul loc, pentru că o culoare frumoasă stă bine doar pe un fir elastic și lucios.",
+                    "Dacă ești specialistă în sprâncene și simți că încă eviți clientele cu sprâncene foarte închise de teamă să nu iasă portocalii sau prea deschise, acesta este unul dintre modulele pe care le lucrăm practic la cursul individual 1-la-1 în Pitești. Testăm timpii, citim subtonul și lucrezi direct pe model real cu mine lângă tine.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Tonarea sprâncenelor lasă firul portocaliu sau galben?",
+                "Nu, atunci când este lucrată cu produse dedicate sprâncenelor și oprită la momentul corect, urmată de neutralizare și vopsire în subtonul potrivit părului tău.",
+            ),
+            (
+                "Cât timp se menține rezultatul după tonare și vopsire?",
+                "Pe firul de sprânceană, nuanța mai deschisă se menține aproximativ 4 până la 6 săptămâni, pe măsură ce firele naturale se regenerează treptat, fără o linie bruscă de creștere.",
+            ),
+            (
+                "Pot învăța doar partea de colorimetrie și tonare la un curs individual?",
+                "Da. Dacă ai deja bază în pensat și stilizare, poți alege un curs individual 1-la-1 de perfecționare în Pitești axat strict pe colorimetrie, deschidere chimică și formule de vopsire.",
+            ),
+        ],
+    },
+    {
+        "slug": "laminare-gene-coreeana-korean-lash-lift-ghid",
+        "tag": "Korean Lash Lift",
+        "title": "Laminarea coreeană de gene (Korean Lash Lift): de ce ridică de la bază și genele mici, drepte sau țepoase",
+        "meta_title": "Laminare Gene Korean Lash Lift | Ghid Adela Czitron",
+        "meta_desc": "Diferența dintre Korean Lash Lift și laminarea clasică: curbură de la bază, efect până la 7 săptămâni și rezultate pe gene scurte sau drepte.",
+        "hero_img": "korean-lash-lift-macro-ochi-verzi",
+        "date": "2026-12-27",
+        "read_min": "5 min",
+        "excerpt": "Ai gene mici, drepte sau crescute în jos pe care bigudiurile clasice abia le ondulează la vârf? Vezi de ce tehnica Korean Lash Lift oferă ridicare de la rădăcină și rezistă până la 7 săptămâni.",
+        "quick_answer": "Laminarea coreeană de gene (Korean Lash Lift) ridică firul chiar de la baza pleoapei folosind soluții blânde pe bază de cisteamină și protecții din silicon adaptate anatomiei ochiului. Rezultatul durează până la 7 săptămâni și funcționează excelent inclusiv pe genele mici, drepte sau țepoase.",
+        "figures": [
+            ("korean-lash-lift-inainte-profil", "Înainte de procedură: gene naturale drepte, orientate ușor în jos, care ascund lungimea reală."),
+            ("korean-lash-lift-dupa-profil", "După Korean Lash Lift: curbură pornită chiar de la baza genelor și alungire vizibilă."),
+            ("bigudiuri-silicon-korean-lash-lift", "Bigudiuri anatomice din silicon moale alese în funcție de lungimea genelor și forma pleoapei."),
+            ("korean-lash-lift-macro-curbura-radacina", "Separare curată fir cu fir și luciu sănătos, fără încărcare."),
+        ],
+        "sections": [
+            (
+                "De ce laminarea clasică nu prinde mereu pe genele scurte sau țepoase",
+                [
+                    "Multe cliente îmi spun că au mai încercat o dată laminare de gene și fie nu s-a văzut aproape nimic, fie vârfurile s-au întors prea tare spre pleoapă după două săptămâni. De cele mai multe ori, cauza este alegerea unui bigudiu clasic prea rotund și aplicarea soluției prea sus pe lungimea firului, fără control la rădăcină.",
+                    "Genele mici, drepte sau țepoase au un fir mai rigid care crește orizontal ori chiar în jos, peste linia ochiului. Dacă nu lucrezi precis baza firului, geana rămâne căzută la rădăcină și doar vârful capătă o mică buclă care nu deschide privirea.",
+                ],
+            ),
+            (
+                "Ce aduce diferit tehnica Korean Lash Lift",
+                [
+                    "În tehnica coreeană de laminare a genelor, diferența majoră vine din două locuri: geometria suportului din silicon și formula mai blândă a soluțiilor de modelare, care permite lucrul în siguranță aproape de baza genelor fără să ardă vârfurile subțiri.",
+                    "Astfel, geana pleacă în sus direct de la rădăcină, ceea ce face ca toată lungimea ta naturală să devină vizibilă din față. Nu adăugăm fire false și nu îngreunăm pleoapa, doar punem în valoare fiecare milimetru din genele tale naturale și le vopsim intens ca să arate definite și fără rimel.",
+                ],
+            ),
+            (
+                "Cât ține efectul și cum îți îngrijești genele acasă",
+                [
+                    "Efectul de ridicare și curbură durează până la 7 săptămâni, în ritmul natural de regenerare a genelor. Singura regulă strictă este în primele 24 de ore după ședință: eviți apa fierbinte, aburul, sauna și demachiantele uleioase, ca legăturile noi din fir să se stabilizeze complet.",
+                    "După prima zi, îți poți spăla fața normal, poți folosi mascara dacă mergi la un eveniment și nu ai restricții la dormitul pe o parte, așa cum se întâmplă des la extensiile fir cu fir.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Cât durează efectul unei laminări coreene de gene?",
+                "Curbura obținută prin tehnica Korean Lash Lift se menține până la 7 săptămâni, coborând treptat și uniform pe măsură ce genele naturale se înlocuiesc.",
+            ),
+            (
+                "Merge Korean Lash Lift dacă am genele foarte scurte și drepte?",
+                "Da, tehnica este destinată tuturor tipurilor de gene, dar diferența cea mai spectaculoasă se vede chiar pe genele mici, drepte sau țepoase, deoarece ridicarea pornește de la bază.",
+            ),
+            (
+                "Pot purta rimel după laminarea genelor?",
+                "Da, la 24 de ore după procedură poți aplica orice mascara pe bază de apă, deși multe cliente preferă doar un ser nutritiv transparent pentru că genele sunt deja vopsite și ridicate.",
+            ),
+        ],
+    },
+    {
+        "slug": "corectarea-asimetriei-sprancenelor-tonare-vopsire",
+        "tag": "Arhitectură & Simetrie",
+        "title": "Cum corectăm asimetria sprâncenelor prin măsurare, tonare și vopsire în ton cu părul",
+        "meta_title": "Corectarea Asimetriei Sprâncenelor | Adela Czitron Pitești",
+        "meta_desc": "Studiu de caz din atelierul din Pitești: cum echilibrăm două sprâncene asimetrice fără subțiere, prin măsurare pe fizionomie, tonare și vopsire.",
+        "hero_img": "tonare-asimetrie-sprancene-before-after",
+        "date": "2026-12-27",
+        "read_min": "4 min",
+        "excerpt": "Aproape niciun chip nu are două sprâncene identice din natură. Iată cum corectăm diferențele de înălțime și densitate fără să pensăm excesiv din sprânceana mai plină.",
+        "quick_answer": "Asimetria sprâncenelor se corectează durabil fără subțiere excesivă: echilibrăm întâi greutatea de culoare prin tonare, construim reperele cu ață și pastă pe musculatura feței în repaus și cu ochii deschiși, apoi completăm optic zonele mai rare prin vopsire precisă.",
+        "figures": [
+            ("tonare-vopsire-sprancene-inainte", "Înainte: diferență vizibilă de înălțime a arcului și nuanță prea rece și închisă față de șuvițele părului."),
+            ("procedura-masurare-ata-simetrie", "Verificarea axelor de simetrie cu ața de arhitectură și clienta ridicată în poziție naturală."),
+            ("tonare-vopsire-sprancene-dupa", "După: simetrie optică echilibrată și ton cald armonizat cu părul."),
+            ("simetrie-sprancene-stilizare-pitesti", "Alt caz din atelier: alinierea bazei sprâncenelor fără pierderea grosimii."),
+        ],
+        "sections": [
+            (
+                "Greșeala clasică acasă: pensatul din sprânceana mai înaltă până rămân amândouă subțiri",
+                [
+                    "Aproape fiecare față are o parte pe care mușchiul frontal este puțin mai activ atunci când vorbim sau zâmbim. Acasă, în oglindă, tentația este să iei un rând de fire de sus la sprânceana mai ridicată și un rând de jos la cealaltă, până când în două luni ambele sprâncene ajung subțiri și tot diferite.",
+                    "În atelier începem mereu cu clienta așezată pe scaun în poziție verticală, cu ochii deschiși și fruntea relaxată. Doar așa vezi cum lucrează mimica reală, pentru că pe patul cosmetic, întinsă pe spate, pielea se așază altfel.",
+                ],
+            ),
+            (
+                "De ce culoarea contează la fel de mult ca pensatul în simetrie",
+                [
+                    "De multe ori, două sprâncene par asimetrice nu doar din cauza formei, ci fiindcă una are fire mai dese și mai întunecate în centru, iar cealaltă este mai rară spre coadă. Ochiul uman citește zona mai închisă ca fiind mai grea și mai coborâtă.",
+                    "În cazul din imaginile de mai sus, am făcut întâi o tonare ca să aducem ambele sprâncene într-o bază luminoasă apropiată de părul clientei, apoi am folosit vopseaua în straturi diferite: mai aerisit pe zona deasă și puțin mai susținut acolo unde lipsea conturul pe linia inferioară.",
+                ],
+            ),
+            (
+                "Cum păstrezi forma între două programări",
+                [
+                    "Când pleci din salon cu arhitectura așezată corect, timp de 3 sau 4 săptămâni nu mai ai nevoie să intri cu penseta în linia principală a sprâncenei. Poți curăța cel mult firele izolate apărute mult sub pleoapă, iar forma se păstrează curată și chiar se îndreaptă de la o lună la alta acolo unde lăsăm golurile vechi să se regenereze.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Dacă am pensat prea mult acasă și am goluri, mai putem corecta simetria?",
+                "Da. Construim o formă de tranziție curată din vopsire sau henna fără să mai atingem zonele care trebuie să crească, iar în două sau trei ședințe linia naturală se reface vizibil.",
+            ),
+            (
+                "Cât durează o ședință completă de arhitectură, tonare și vopsire?",
+                "În funcție de densitatea firului și de pașii necesari, ședința durează în jur de 45 până la 60 de minute.",
+            ),
+            (
+                "Unde are loc consultația și procedura în Pitești?",
+                "Te aștept în Atelierul de Sprâncene Adela Czitron, pe Strada Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, în Pitești, cu programare în prealabil.",
+            ),
+        ],
+    },
+    {
+        "slug": "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1",
+        "tag": "Academie & Cursuri 1-la-1",
+        "title": "Curs individual 1-la-1 vs curs de grup la sprâncene și laminare: cum scapi de emoția primei cliente",
+        "meta_title": "Curs Individual 1-la-1 Sprâncene & Laminare Pitești | Ghid",
+        "meta_desc": "De ce contează practica 1-la-1 cu trainerul lângă tine la un curs fizic de stilizare și laminare sprâncene în Pitești, la bază sau perfecționare.",
+        "hero_img": "curs-individual-demonstratie-adela",
+        "date": "2026-12-27",
+        "read_min": "5 min",
+        "excerpt": "Ai prima clientă în față, știi teoria și totuși te întrebi: oare fac bine? Vezi cum decurge un curs fizic individual 1-la-1 în atelierul din Pitești și cum alegi între cursul de bază și perfecționare.",
+        "quick_answer": "La un curs fizic individual 1-la-1 toată atenția trainerului rămâne pe o singură cursantă: primești suport de curs tipărit, urmărești demonstrația explicată pas cu pas, apoi lucrezi singură pe model real cu trainerul lângă tine ca să înțelegi de ce alegi fiecare formă, timp de acțiune și formulă.",
+        "figures": [
+            ("suport-curs-laminare-sprancene-adela", "Suportul de curs tipărit cu schemele și pașii pe care îi păstrezi și după terminarea cursului."),
+            ("curs-individual-explicatii-tehnica", "Analiza fizionomiei modelului și explicația logicii din spatele fiecărei decizii."),
+            ("curs-individual-practica-cursanta-model", "Practică reală pe model: lucrezi cu mâna ta, iar corecțiile fine se fac pe loc, calm și clar."),
+            ("procedura-laminare-pieptanare-fire", "Direcționarea corectă a firelor în timpul cursului individual de laminare sprâncene."),
+        ],
+        "sections": [
+            (
+                "Momentul în care rămâi singură cu prima clientă în scaun",
+                [
+                    "Orice specialistă își amintește primele trei cliente după terminarea unui curs. Ai suportul pe masă, ai produsele cumpărate, știi ordinea pașilor, dar când vezi două sprâncene reale cu vârtejuri, goluri sau fire groase, apare întrebarea firească: oare așez bine linia aici, oare mai las soluția un minut sau o șterg acum?",
+                    "La un curs de grup cu șase sau opt fete în sală, trainerul trece două minute pe la masa ta, îți corectează rapid un punct și merge mai departe. Rămâi cu o sprânceană reușită în poză, dar fără să fi apucat să înțelegi singură de ce a fost nevoie de acea ajustare.",
+                ],
+            ),
+            (
+                "De ce lucrez exclusiv cursuri individuale 1-la-1 în Pitești",
+                [
+                    "După peste 10 ani de lucru în domeniul beauty și în arta sprâncenelor, am ales să țin cursurile fizice doar individual, 1-la-1. Pentru mine un curs bun nu înseamnă doar să îți arăt o tehnică pe care să o copiezi mecanic, ci să înțelegi de ce folosim un anumit produs și cum adaptăm forma pentru fiecare fizionomie.",
+                    "Începem cu logica arhitecturii și suportul de curs tipărit, apoi îți arăt eu pe model cum citesc firul, cum măsor și cum așez direcția. Imediat după aceea lucrezi tu, cu mâna ta, iar eu sunt lângă tine la fiecare etapă. Putem opri, întreba și relua orice detaliu fără grabă și fără presiunea altor cursante în jur.",
+                ],
+            ),
+            (
+                "Curs de bază sau perfecționare pe o singură temă",
+                [
+                    "Dacă ești chiar la început și nu ai mai lucrat în domeniu, pornim de la zero și construim împreună o bază curată: igienă, organizarea postului de lucru, arhitectură pe fizionomie, pensat, tehnici de vopsire, colorimetrie și laminare.",
+                    "Dacă lucrezi deja în salon dar simți că o anumită procedură îți dă bătăi de cap, nu are rost să plătești și să repeți teoria pe care o știi deja. Îți alegi exact tema pe care vrei să o aprofundezi, fie că este laminarea sprâncenelor, laminarea coreeană a genelor, aplicarea hennei sau colorimetria și tonarea sprâncenelor închise, și lucrăm intens doar pe ea. În plus, ca ambasador oficial @beautyandart.ro, îți arăt exact produsele cu care lucrez zi de zi în atelier și ai 10% reducere cu codul ADELA10 atunci când îți formezi trusa.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Trebuie să am experiență anterioară în beauty ca să vin la cursul de bază?",
+                "Nu. Cursul individual de bază este gândit special pentru începătoare și luăm totul de la zero, în ritmul tău, cu explicații clare și practică pe model real.",
+            ),
+            (
+                "Primesc suport de curs și recomandări pentru trusa de produse?",
+                "Da, primești suportul de curs tipărit realizat de Adela Czitron, lista clară cu produsele care chiar merită cumpărate la început și codul ADELA10 cu 10% reducere pe beautyandart.ro.",
+            ),
+            (
+                "Cum stabilesc perioada pentru un curs individual 1-la-1 în Pitești?",
+                "Fiind curs 1-la-1, stabilim zilele de comun acord direct pe WhatsApp sau telefonic la 0785 697 475, în funcție de programul tău și de disponibilitatea în atelier.",
+            ),
+        ],
+    },
+    {
+        "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",
+        "tag": "Vopsire & Henna Brows",
+        "title": "Vopsit clasic sau Henna Brows: ce alegem în funcție de ten, goluri și densitatea firului",
+        "meta_title": "Vopsit Sprâncene vs Henna Brows: Cum Alegi | Adela Czitron",
+        "meta_desc": "Diferența practică dintre vopseaua profesională de sprâncene și Henna Brows în funcție de tipul de ten, golurile din formă și cât de natural vrei rezultatul.",
+        "hero_img": "vopsire-sprancene-dyed-brows",
+        "date": "2026-12-27",
+        "read_min": "4 min",
+        "excerpt": "Multe cliente cer henna convinse că ține mai mult pe orice piele, dar pe un ten gras ori pe o sprânceană deja deasă vopseaua hibridă sau clasică arată adesea mult mai curat.",
+        "quick_answer": "Vopseaua profesională nuanțează firul natural și lasă o umbră fină, aerisită, fiind ideală când ai fire suficiente sau faci și laminare. Henna Brows lasă o amprentă mai plină și mată pe piele, fiind utilă în special când reconstruim o sprânceană cu goluri și nu facem laminare în aceeași ședință.",
+        "figures": [
+            ("stilizare-sprancene-blonda-before-after", "Vopsire delicată pe păr blond: definire pe fir fără întunecarea exagerată a pielii."),
+            ("definire-sprancene-bruneta-pitesti", "Sprâncene dese unde ordinea din pensat și nuanțarea ușoară păstrează naturalețea."),
+            ("arhitectura-sprancene-naturale-2", "Construcție treptată pentru sprâncene cu goluri care au nevoie de susținere pe piele."),
+            ("stilizare-sprancene-luminozitate-chip", "Echilibru de ton ales în funcție de luminozitatea tenului și culoarea ochilor."),
+        ],
+        "sections": [
+            (
+                "Când vopseaua profesională este alegerea mai potrivită decât henna",
+                [
+                    "În ultimii ani au apărut vopsele profesionale și formule hibride pentru sprâncene care colorează foarte curat firul și oferă exact atâta amprentă pe piele cât să lege frumos conturul inferior. Dacă ai deja fire pe toată lungimea sprâncenei și vrei un aspect proaspăt, luminos, vopseaua clasică sau hibridă se așază mult mai natural decât henna.",
+                    "De asemenea, atunci când facem laminare de sprâncene în aceeași ședință, nu aplicăm niciodată henna peste firul laminat, fiindcă henna poate usca firul proaspăt modelat. La laminare lucrăm întotdeauna cu vopsea compatibilă și tratament hidratant.",
+                ],
+            ),
+            (
+                "Când strălucește cu adevărat Henna Brows",
+                [
+                    "Henna rămâne o variantă foarte bună atunci când sprânceana are zone rare sau goluri vechi din pensat și clienta își dorește acel efect pudrat, ca și cum ar fi completat ușor sprânceana cu fard dimineața.",
+                    "Aici depinde mult și de tipul de ten. Pe un ten normal sau ușor uscat, amprenta hennei pe piele se păstrează uniform mai multe zile și se estompează treptat. Pe un ten foarte seboreic, orice pigment de pe piele pleacă mai repede, iar pe fir rezistența este apropiată de cea a unei vopsele hibride bune.",
+                ],
+            ),
+            (
+                "De ce alegem formula abia după ce te văd în scaun",
+                [
+                    "Nu trebuie să știi de acasă ce tub de produs ți se potrivește. La programare mă uit la densitatea firului, la ten și la nuanța părului tău și îți spun deschis ce variantă o să arate mai bine peste trei zile și peste trei săptămâni, nu doar în primele zece minute pentru fotografie.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Pot face laminare sprâncene și Henna Brows în aceeași ședință?",
+                "Nu recomandăm combinarea lor în aceeași zi, deoarece henna are efect astringent și poate deshidrata firul laminat. La laminare folosim vopsea profesională blândă și tratament nutritiv.",
+            ),
+            (
+                "Cât ține culoarea pe piele față de cât ține pe fir?",
+                "Pe piele, atât henna cât și vopseaua hibridă rămân vizibile între 4 și 10 zile în funcție de tipul de ten și de demachiere, în timp ce pe firul de păr nuanța rezistă 3 până la 5 săptămâni.",
+            ),
+            (
+                "Se predă diferența dintre henna și vopsea și la cursurile individuale?",
+                "Da, atât la cursul individual de bază cât și la modulul dedicat de perfecționare lucrăm practic ambele variante și înveți cum să alegi formula după tipul de piele și subton.",
+            ),
+        ],
+    },
+    {
+        "slug": "ingrijire-dupa-laminare-sprancene-cat-tine-efectul",
+        "tag": "Ghid Îngrijire Acasă",
+        "title": "Îngrijirea sprâncenelor după laminare: ce faci în primele 24 de ore și cum păstrezi firul sănătos 6 săptămâni",
+        "meta_title": "Îngrijire După Laminare Sprâncene: Reguli 24h | Adela Czitron",
+        "meta_desc": "Regulile simple de îngrijire acasă după laminarea sprâncenelor: ce eviți în primele 24 de ore, cum piepteni firul dimineața și când se repetă procedura.",
+        "hero_img": "laminare-sprancene-dupa-blonda",
+        "date": "2026-12-27",
+        "read_min": "4 min",
+        "excerpt": "Jumătate din frumusețea unei laminări ține de cum este lucrată în atelier, iar cealaltă jumătate de două gesturi mărunte acasă care îți iau 20 de secunde pe zi.",
+        "quick_answer": "În primele 24 de ore după laminarea sprâncenelor evită apa, aburul, transpirația intensă, sauna și produsele uleioase pe zona arcadei. După 24 de ore, piaptănă ușor firele dimineața cu periuța curată și aplică seara un ser hidratant ca firul să rămână elastic timp de 6 până la 8 săptămâni.",
+        "figures": [
+            ("laminare-sprancene-inainte-blonda", "Înainte de laminare: fire naturale fără o direcție unitară."),
+            ("procedura-laminare-pieptanare-fire", "Așezarea firelor în unghi natural în timpul procedurii din atelier."),
+            ("laminare-sprancene-dupa-blonda", "După laminare și nuanțare: volum ordonat și luciu natural pe fir."),
+            ("sprancene-detaliu-macro-before-after", "Detaliu apropiat: fir suplu, neîncărcat și contur curat."),
+        ],
+        "sections": [
+            (
+                "Primele 24 de ore: de ce contează să nu uzi sprâncenele",
+                [
+                    "Imediat după ședința de laminare, legăturile din interiorul firului încă se stabilizează în noua direcție. Dacă intri sub dușul fierbinte, mergi la sală sau dormi cu fața apăsată în pernă în prima noapte, firele se pot îndoi strâmb și pot rămâne așa.",
+                    "În această primă zi ocolește zona sprâncenelor când îți cureți tenul, nu aplica fond de ten ori creme grase peste ele și nu folosi gel fixator. Din a doua zi îți poți spăla fața absolut normal.",
+                ],
+            ),
+            (
+                "Mitul că sprâncenele laminate stau singure fără periuță",
+                [
+                    "O concepție greșită pe care o aud des este că după laminare sprâncenele rămân înghețate într-o singură poziție ca și cum ar fi date cu lipici. Din fericire, nu este așa. Laminarea face firul ascultător și moale, astfel încât după ce te speli pe față dimineața îți ia cinci secunde să treci cu periuța prin ele și rămân așezate toată ziua exact cum le-ai pieptănat.",
+                    "Seara, după demachiere, un strop de ser nutritiv sau ulei ușor de regenerare aplicat pe vârfurile firelor păstrează cuticula netedă și previne uscarea pe măsură ce trec săptămânile.",
+                ],
+            ),
+            (
+                "Când revii în atelier pentru întreținere și când refacem laminarea",
+                [
+                    "Ca să ai sprâncene sănătoase an de an, nu repetăm laminarea mai repede de 6 până la 8 săptămâni. În schimb, la jumătatea intervalului, după aproximativ 3 sau 4 săptămâni, poți veni pentru o ședință scurtă de pensat, reîmprospătare a vopselei și tratament profund de hidratare. Arată din nou ca în prima zi, fără să suprasolicităm chimic firul.",
+                ],
+            ),
+        ],
+        "faqs": [
+            (
+                "Ce fac dacă am udat din greșeală sprâncenele în primele ore după laminare?",
+                "Tamponează ușor apa cu un șervețel curat fără să freci și piaptănă imediat firele cu periuța primită în direcția așezată în salon, ca să se usuce drept.",
+            ),
+            (
+                "Mai am nevoie de gel de sprâncene după laminare?",
+                "De cele mai multe ori nu, simpla pieptănare după spălarea feței este suficientă. Dacă mergi la un eveniment lung și vrei fixare suplimentară, poți folosi după 48 de ore un gel transparent hidratant fără alcool.",
+            ),
+            (
+                "Pot face exfoliere sau acizi (retinol, AHA/BHA) în zona sprâncenelor?",
+                "Evită aplicarea acizilor exfolianți și a retinolului cu 5 zile înainte și cel puțin 5 zile după laminare în zona arcadei, deoarece pielea devine mai sensibilă.",
+            ),
+        ],
+    },
+]

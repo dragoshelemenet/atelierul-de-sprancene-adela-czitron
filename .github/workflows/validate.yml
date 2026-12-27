@@ -1,0 +1,21 @@
+name: Validate Site, SEO & Anti-Slop
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run HTML, Link & Image Integrity Checks
+        run: python3 scripts/check-site.py
+      - name: Run SEO, Canonical, Sitemap & 1:1 JSON-LD FAQ Checks
+        run: python3 scripts/check-seo.py
+      - name: Run WSOD Anti-Slop & Human Voice Audit
+        run: python3 scripts/check-anti-slop.py
