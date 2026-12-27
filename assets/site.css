@@ -6,8 +6,8 @@
 
 @font-face {
   font-family: 'Adela Display';
-  src: url('fonts/AdelaDisplay.woff2') format('woff2'),
-       url('fonts/AdelaDisplay.otf') format('opentype');
+  src: url('fonts/AdelaDisplay.woff2?v=2') format('woff2'),
+       url('fonts/AdelaDisplay.otf?v=2') format('opentype');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -350,11 +350,12 @@ h1, h2, h3, .serif {
 .hero-grid {
   position: relative;
   z-index: 2;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: 28px;
-  padding: 46px 0;
+  padding: 46px 24px;
 }
 
 .hero-copy {
@@ -1423,6 +1424,61 @@ details.clean-acc[open] summary::after {
   .btn-sm {
     padding: 8px 14px;
     font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 741px) {
+  .container {
+    padding: 0 28px;
+  }
+  .hero {
+    min-height: clamp(440px, 50vw, 560px);
+  }
+  .hero-bg-img {
+    object-position: 73% center;
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    padding: 36px 28px;
+    gap: 16px;
+  }
+  .hero-copy {
+    max-width: 100%;
+  }
+  .hero-title-main {
+    font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  }
+  .hero-title-sub {
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  }
+  .hero-lead {
+    font-size: 0.94rem;
+    max-width: 340px;
+    margin: 12px 0 18px;
+  }
+  .hero-ctas {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hero-ctas .btn {
+    padding: 10px 18px;
+    font-size: 0.84rem;
+  }
+  .ambassador-pill {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    border-radius: 14px;
+    max-width: 360px;
+  }
+  .arch-card-title {
+    font-size: 0.86rem;
+  }
+  .reviews-open-grid {
+    gap: 20px;
+  }
+  .review-open-quote {
+    font-size: 1.0rem;
   }
 }
 
