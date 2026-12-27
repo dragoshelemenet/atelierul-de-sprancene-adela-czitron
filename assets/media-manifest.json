@@ -129,112 +129,112 @@
     "760w": {
       "file": "assets/images/laminare-sprancene-inainte-blonda-760w.webp",
       "w": 760,
-      "h": 1073,
-      "kb": 96.0
+      "h": 950,
+      "kb": 105.7
     },
     "1200w": {
       "file": "assets/images/laminare-sprancene-inainte-blonda-1200w.webp",
-      "w": 900,
-      "h": 1271,
-      "kb": 139.4
+      "w": 1200,
+      "h": 1500,
+      "kb": 233.1
     }
   },
   "laminare-sprancene-dupa-blonda": {
     "760w": {
       "file": "assets/images/laminare-sprancene-dupa-blonda-760w.webp",
       "w": 760,
-      "h": 1073,
-      "kb": 113.7
+      "h": 950,
+      "kb": 104.9
     },
     "1200w": {
       "file": "assets/images/laminare-sprancene-dupa-blonda-1200w.webp",
-      "w": 900,
-      "h": 1271,
-      "kb": 165.0
+      "w": 1200,
+      "h": 1500,
+      "kb": 204.1
     }
   },
   "tonare-vopsire-sprancene-inainte": {
     "760w": {
       "file": "assets/images/tonare-vopsire-sprancene-inainte-760w.webp",
       "w": 760,
-      "h": 1030,
-      "kb": 82.4
+      "h": 950,
+      "kb": 94.0
     },
     "1200w": {
       "file": "assets/images/tonare-vopsire-sprancene-inainte-1200w.webp",
-      "w": 907,
-      "h": 1229,
-      "kb": 115.9
+      "w": 1200,
+      "h": 1500,
+      "kb": 218.6
     }
   },
   "tonare-vopsire-sprancene-dupa": {
     "760w": {
       "file": "assets/images/tonare-vopsire-sprancene-dupa-760w.webp",
       "w": 760,
-      "h": 1022,
-      "kb": 96.2
+      "h": 950,
+      "kb": 91.2
     },
     "1200w": {
       "file": "assets/images/tonare-vopsire-sprancene-dupa-1200w.webp",
-      "w": 945,
-      "h": 1271,
-      "kb": 144.1
+      "w": 1200,
+      "h": 1500,
+      "kb": 173.7
     }
   },
   "korean-lash-lift-inainte-profil": {
     "760w": {
       "file": "assets/images/korean-lash-lift-inainte-profil-760w.webp",
       "w": 760,
-      "h": 1027,
-      "kb": 57.3
+      "h": 950,
+      "kb": 76.4
     },
     "1200w": {
       "file": "assets/images/korean-lash-lift-inainte-profil-1200w.webp",
-      "w": 1125,
-      "h": 1520,
-      "kb": 100.3
+      "w": 1200,
+      "h": 1500,
+      "kb": 139.2
     }
   },
   "korean-lash-lift-dupa-profil": {
     "760w": {
       "file": "assets/images/korean-lash-lift-dupa-profil-760w.webp",
       "w": 760,
-      "h": 1029,
-      "kb": 72.1
+      "h": 950,
+      "kb": 72.4
     },
     "1200w": {
       "file": "assets/images/korean-lash-lift-dupa-profil-1200w.webp",
-      "w": 1125,
-      "h": 1523,
-      "kb": 122.6
+      "w": 1200,
+      "h": 1500,
+      "kb": 133.0
     }
   },
   "korean-lash-lift-inainte-ochi-caprui": {
     "760w": {
       "file": "assets/images/korean-lash-lift-inainte-ochi-caprui-760w.webp",
       "w": 760,
-      "h": 1047,
-      "kb": 68.5
+      "h": 950,
+      "kb": 80.0
     },
     "1200w": {
       "file": "assets/images/korean-lash-lift-inainte-ochi-caprui-1200w.webp",
-      "w": 1111,
-      "h": 1531,
-      "kb": 127.8
+      "w": 1200,
+      "h": 1500,
+      "kb": 178.5
     }
   },
   "korean-lash-lift-dupa-ochi-caprui": {
     "760w": {
       "file": "assets/images/korean-lash-lift-dupa-ochi-caprui-760w.webp",
       "w": 760,
-      "h": 1023,
-      "kb": 84.1
+      "h": 950,
+      "kb": 89.4
     },
     "1200w": {
       "file": "assets/images/korean-lash-lift-dupa-ochi-caprui-1200w.webp",
-      "w": 1125,
-      "h": 1514,
-      "kb": 166.9
+      "w": 1200,
+      "h": 1500,
+      "kb": 183.5
     }
   },
   "card-arch-laminare-sprancene": {
@@ -282,15 +282,15 @@
   "card-arch-cursuri-1-on-1": {
     "760w": {
       "file": "assets/images/card-arch-cursuri-1-on-1-760w.webp",
-      "w": 485,
-      "h": 599,
-      "kb": 19.8
+      "w": 760,
+      "h": 894,
+      "kb": 63.7
     },
     "1200w": {
       "file": "assets/images/card-arch-cursuri-1-on-1-1200w.webp",
-      "w": 485,
-      "h": 599,
-      "kb": 21.9
+      "w": 1200,
+      "h": 1412,
+      "kb": 171.0
     }
   },
   "korean-lash-lift-macro-curbura-radacina": {
