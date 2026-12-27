@@ -634,7 +634,7 @@ def build_home():
       <a class="arch-card arch-card-unified arch-card-video" href="cursuri-academie/" data-hover-video-card>
         <div class="arch-card-photo">
           {render_img("card-arch-cursuri-1-on-1", "Cursuri fizice individuale 1-la-1 stilizare și laminare sprâncene cu Adela Czitron în Pitești", slug, sizes="(max-width: 760px) 46vw, 265px")}
-          <video class="arch-hover-video" data-src="assets/video/cursuri-1-la-1-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video class="arch-hover-video" data-src="assets/video/cursuri-1-la-1-hover.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="arch-hover-pill" aria-hidden="true">ÎN ATELIER 1-LA-1</span>
         </div>
         <div class="arch-card-body">
