@@ -2231,3 +2231,69 @@ details.clean-acc[open] summary::after {
     padding: 20px 18px;
   }
 }
+
+/* Compact 3-Column Clean Luxury Footer */
+.site-footer {
+  padding: 34px 0 22px;
+}
+
+.footer-grid-clean {
+  grid-template-columns: 1.1fr 1.15fr 0.95fr;
+  gap: 32px;
+  padding-bottom: 22px;
+}
+
+.footer-tagline {
+  font-size: 0.88rem;
+  opacity: 0.92;
+  margin: 0 0 6px;
+}
+
+.footer-code {
+  font-size: 0.82rem;
+  opacity: 0.86;
+  margin: 0;
+}
+
+.footer-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.footer-inline-links a {
+  display: inline;
+  margin: 0;
+}
+
+.footer-inline-links span {
+  opacity: 0.55;
+}
+
+.footer-nav-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+}
+
+.footer-nav-2col a {
+  margin: 0;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .footer-grid-clean {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 740px) {
+  .footer-grid-clean {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

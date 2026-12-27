@@ -329,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=19">
+  <link rel="stylesheet" href="{p}assets/site.css?v=20">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -371,43 +371,44 @@ def render_shell(
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid footer-grid-clean">
         <div class="footer-col">
           <div class="footer-brand-row">
-            <img src="{p}assets/brand/logo-ac-light.webp" width="38" height="38" alt="Logo Adela Czitron" class="footer-brand-logo" loading="lazy">
+            <img src="{p}assets/brand/logo-ac-light.webp" width="34" height="34" alt="Logo Adela Czitron" class="footer-brand-logo" loading="lazy">
             <div class="footer-title">ADELA CZITRON</div>
           </div>
-          <p>Trainer Brow Artist cu peste 10 ani de experiență în stilizarea naturală a sprâncenelor, laminare, Korean Lash Lift și formare individuală 1-la-1 în Pitești.</p>
-          <p>Ambasador oficial {esc(BRAND['ambassador_brand'])} • Cod 10%: <strong>{esc(BRAND['ambassador_code'])}</strong></p>
+          <p class="footer-tagline">Atelierul de Sprâncene • Pitești</p>
+          <p class="footer-code">Ambasador {esc(BRAND['ambassador_brand'])} • Cod 10%: <strong>{esc(BRAND['ambassador_code'])}</strong></p>
         </div>
         <div class="footer-col">
-          <h2>Locație &amp; Contact</h2>
-          <p>{esc(BRAND['street'])}</p>
-          <p>{esc(BRAND['postal_code'])} {esc(BRAND['city'])}, jud. {esc(BRAND['county'])}</p>
-          <a href="tel:{BRAND['phone_e164']}">Telefon: {esc(BRAND['phone_display'])}</a>
-          <a href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">Scrie pe WhatsApp</a>
-          <a href="{esc(BRAND['maps_url'])}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps</a>
+          <h2>Contact &amp; Locație</h2>
+          <p>Str. Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, Pitești</p>
+          <div class="footer-inline-links">
+            <a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>
+            <span>•</span>
+            <a href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <span>•</span>
+            <a href="{esc(BRAND['maps_url'])}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          </div>
+          <a href="{esc(BRAND['instagram_url'])}" target="_blank" rel="noopener noreferrer">{esc(BRAND['instagram_handle'])}</a>
         </div>
         <div class="footer-col">
-          <h2>Servicii &amp; Cursuri</h2>
-          <a href="{esc(href_to('laminare-sprancene-pitesti/', slug_path))}">Stilizare, Tonare &amp; Laminare Sprâncene</a>
-          <a href="{esc(href_to('laminare-gene-korean-pitesti/', slug_path))}">Laminare Gene Korean Lash Lift</a>
-          <a href="{esc(href_to('cursuri-academie/', slug_path))}">Cursuri Fizice Individuale 1-la-1</a>
-          <a href="{esc(href_to('galerie/', slug_path))}">Galerie Lucrări Înainte și După</a>
-          <a href="{esc(href_to('blog/', slug_path))}">Blog &amp; Studii de Caz din Atelier</a>
-        </div>
-        <div class="footer-col">
-          <h2>Informații</h2>
-          <a href="{esc(href_to('despre-adela/', slug_path))}">Despre Adela Czitron</a>
-          <a href="{esc(href_to('recenzii/', slug_path))}">Recenzii Cliente (5.0 / 5 Google)</a>
-          <a href="{esc(BRAND['instagram_url'])}" target="_blank" rel="noopener noreferrer">Instagram {esc(BRAND['instagram_handle'])}</a>
-          <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}">Politică de Confidențialitate</a>
-          <a href="{esc(href_to('termeni-si-conditii/', slug_path))}">Termeni și Condiții</a>
+          <h2>Navigare</h2>
+          <div class="footer-nav-2col">
+            <a href="{esc(href_to('laminare-sprancene-pitesti/', slug_path))}">Sprâncene</a>
+            <a href="{esc(href_to('laminare-gene-korean-pitesti/', slug_path))}">Korean Lash Lift</a>
+            <a href="{esc(href_to('cursuri-academie/', slug_path))}">Cursuri 1-la-1</a>
+            <a href="{esc(href_to('galerie/', slug_path))}">Galerie</a>
+            <a href="{esc(href_to('blog/', slug_path))}">Blog</a>
+            <a href="{esc(href_to('recenzii/', slug_path))}">Recenzii</a>
+            <a href="{esc(href_to('despre-adela/', slug_path))}">Despre Adela</a>
+            <a href="{esc(href_to('contact/', slug_path))}">Contact</a>
+          </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Atelierul de Sprâncene Adela Czitron • Pitești. Toate drepturile rezervate.</span>
-        <span>Design web &amp; optimizare SEO realizate de <a href="https://wsod.cloud/" target="_blank" rel="sponsored nofollow">wsod.cloud</a></span>
+        <span>© 2026 Atelierul de Sprâncene Adela Czitron • Pitești · <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}">Confidențialitate</a> · <a href="{esc(href_to('termeni-si-conditii/', slug_path))}">Termeni</a></span>
+        <span>Design &amp; SEO: <a href="https://wsod.cloud/" target="_blank" rel="sponsored nofollow">wsod.cloud</a></span>
       </div>
     </div>
   </footer>
