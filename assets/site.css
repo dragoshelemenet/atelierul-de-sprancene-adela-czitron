@@ -185,8 +185,8 @@ h1, h2, h3, .serif {
 }
 
 .brand-arch-icon {
-  width: 30px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
@@ -197,35 +197,38 @@ h1, h2, h3, .serif {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.05;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--terracotta);
   margin-top: 3px;
+  white-space: nowrap;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .main-nav a {
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-soft);
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -296,32 +299,47 @@ h1, h2, h3, .serif {
 
 .btn-sm {
   padding: 9px 18px;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Hero Section — Mediterranean Plaster Arch Split */
+/* Hero Section — Authentic Mediterranean Plaster Arch Niche (Matching Reference 00000159) */
 .hero {
   position: relative;
   background:
-    radial-gradient(circle at 14% 22%, rgba(255, 252, 247, 0.68) 0%, transparent 48%),
-    linear-gradient(135deg, #E7DACB 0%, #DFD0BE 52%, #E8DDD0 100%);
-  padding: 48px 0 56px;
+    radial-gradient(ellipse at 18% 20%, rgba(255, 250, 244, 0.72) 0%, transparent 52%),
+    radial-gradient(ellipse at 78% 72%, rgba(214, 194, 173, 0.55) 0%, transparent 55%),
+    linear-gradient(125deg, #E8DCD0 0%, #DFCFC0 48%, #E6D9CA 100%);
+  padding: 40px 0 0;
   overflow: hidden;
-  border-bottom: 1px solid var(--sand-line);
+  border-bottom: 2px solid var(--sand-strong);
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  left: -90px;
-  top: 32px;
-  width: 470px;
-  height: 580px;
+  left: -70px;
+  top: 28px;
+  width: 440px;
+  height: 540px;
   border-radius: 999px 999px 0 0;
-  border: 1.5px solid rgba(166, 109, 87, 0.18);
-  background: linear-gradient(180deg, rgba(255, 251, 246, 0.28), rgba(255, 251, 246, 0.04));
+  border: 1.5px solid rgba(142, 85, 65, 0.16);
+  background: linear-gradient(180deg, rgba(255, 251, 246, 0.34), rgba(255, 251, 246, 0.03));
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  top: 18px;
+  width: 490px;
+  height: 600px;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(255, 252, 247, 0.55);
+  background: linear-gradient(180deg, rgba(255, 252, 248, 0.25), transparent 72%);
   pointer-events: none;
 }
 
@@ -330,25 +348,29 @@ h1, h2, h3, .serif {
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: 44px;
+  align-items: end;
+  gap: 36px;
+}
+
+.hero-copy {
+  padding-bottom: 52px;
 }
 
 .hero-title-main {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5vw, 4.05rem);
+  font-size: clamp(2.4rem, 4.8vw, 4.1rem);
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink);
-  line-height: 1.03;
+  line-height: 1.02;
 }
 
 .hero-title-sub {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3.3vw, 2.7rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
   font-weight: 500;
   color: #3A2C25;
   margin-top: 4px;
@@ -358,8 +380,8 @@ h1, h2, h3, .serif {
 .hero-lead {
   font-size: 1.06rem;
   color: var(--ink-soft);
-  max-width: 520px;
-  margin: 18px 0 26px;
+  max-width: 460px;
+  margin: 16px 0 24px;
 }
 
 .hero-ctas {
@@ -371,17 +393,24 @@ h1, h2, h3, .serif {
 
 .ambassador-pill {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 100%;
   align-items: center;
-  gap: 6px 8px;
-  background: rgba(250, 247, 243, 0.88);
+  gap: 8px;
+  background: rgba(252, 249, 245, 0.9);
   border: 1px solid var(--sand-line);
-  border-radius: 18px;
-  padding: 8px 16px;
-  font-size: 0.83rem;
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  font-size: 0.82rem;
   color: var(--ink-soft);
   box-shadow: 0 3px 10px rgba(43, 33, 28, 0.04);
+}
+
+.ambassador-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--terracotta);
 }
 
 .ambassador-pill strong {
@@ -391,23 +420,25 @@ h1, h2, h3, .serif {
 .hero-arch-wrap {
   display: flex;
   justify-content: center;
+  align-items: flex-end;
 }
 
 .hero-arch-frame {
   position: relative;
   width: 100%;
-  max-width: 410px;
-  padding: 10px;
-  background: linear-gradient(180deg, #F6EFE7 0%, #E5D7C7 100%);
-  border: 1.5px solid var(--sand-strong);
-  border-radius: 999px 999px 18px 18px;
-  box-shadow: 0 18px 40px rgba(43, 33, 28, 0.11);
+  max-width: 420px;
+  padding: 12px 12px 0;
+  background: linear-gradient(180deg, rgba(252, 248, 243, 0.92) 0%, rgba(236, 224, 211, 0.85) 100%);
+  border: 1.5px solid rgba(255, 252, 248, 0.85);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 -4px 28px rgba(43, 33, 28, 0.08);
 }
 
 .hero-arch-inner {
   overflow: hidden;
-  border-radius: 999px 999px 12px 12px;
-  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 0 0;
+  aspect-ratio: 3 / 3.85;
   background: #CEB8A4;
 }
 
@@ -415,7 +446,7 @@ h1, h2, h3, .serif {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
+  object-position: center 12%;
 }
 
 /* Quick Answer / Fact Bar (GEO & Local Trust) */
@@ -1309,12 +1340,28 @@ details.clean-acc[open] summary::after {
   display: none;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 980px) {
+/* Responsive Breakpoints — Clean Desktop, iPad Landscape (1024px), iPad Portrait (768px–834px), and Mobile (390px) */
+@media (max-width: 1140px) {
+  .main-nav {
+    gap: 13px;
+  }
+  .main-nav a {
+    font-size: 0.84rem;
+  }
+  .brand-name {
+    font-size: 1.15rem;
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 960px) {
   .main-nav {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 72px;
     left: 0;
     right: 0;
     background: var(--bg-card);
@@ -1330,30 +1377,73 @@ details.clean-acc[open] summary::after {
   }
   .main-nav a {
     padding: 10px 4px;
+    font-size: 0.95rem;
     border-bottom: 1px solid rgba(216, 199, 183, 0.45);
   }
   .nav-toggle {
     display: inline-flex;
   }
+  .hero {
+    padding: 28px 0 0;
+  }
+  .hero-grid {
+    gap: 24px;
+  }
+  .hero-copy {
+    padding-bottom: 34px;
+  }
+  .hero-arch-frame {
+    max-width: 320px;
+  }
+  /* Keep 4-column editorial arch strip on iPad Portrait (760px–960px)! */
   .arch-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
   }
-  .ba-sliders-grid,
+  .arch-card-frame {
+    padding: 5px;
+  }
+  .arch-card-title {
+    font-size: 0.88rem;
+  }
+  .arch-card-sub {
+    font-size: 0.77rem;
+  }
+  /* Keep balanced 3-column sliders/reviews/blog on iPad Portrait instead of giant 1-col stretch! */
+  .ba-sliders-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .ba-card {
+    padding: 10px;
+  }
+  .ba-caption h3 {
+    font-size: 0.88rem;
+  }
+  .ba-caption p {
+    font-size: 0.78rem;
+  }
   .reviews-grid,
   .cards-3-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .review-card {
+    padding: 18px;
+  }
+  .review-quote {
+    font-size: 1.02rem;
   }
   .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 740px) {
   body {
     padding-bottom: 78px;
   }
@@ -1363,34 +1453,44 @@ details.clean-acc[open] summary::after {
   .header-inner {
     min-height: 64px;
   }
+  .main-nav {
+    top: 64px;
+  }
+  .brand-arch-icon {
+    width: 34px;
+    height: 34px;
+  }
   .brand-name {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
   .brand-sub {
-    font-size: 0.56rem;
+    font-size: 0.55rem;
   }
   .header-cta-desktop {
     display: none;
   }
   .hero {
-    padding: 22px 0 32px;
+    padding: 20px 0 0;
   }
   .hero-grid {
-    gap: 24px;
+    gap: 20px;
+  }
+  .hero-copy {
+    padding-bottom: 6px;
   }
   .hero-title-main {
-    font-size: 2.3rem;
+    font-size: 2.25rem;
   }
   .hero-title-sub {
-    font-size: 1.58rem;
+    font-size: 1.55rem;
   }
   .hero-lead {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     margin: 12px 0 18px;
   }
   .hero-ctas {
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .hero-ctas .btn {
     flex: 1 1 auto;
@@ -1398,7 +1498,7 @@ details.clean-acc[open] summary::after {
     font-size: 0.88rem;
   }
   .ambassador-pill {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     padding: 8px 12px;
     border-radius: 12px;
   }
@@ -1406,13 +1506,24 @@ details.clean-acc[open] summary::after {
   .page-hero-split,
   .academy-two-grid,
   .cards-2-grid,
+  .ba-sliders-grid,
+  .reviews-grid,
+  .cards-3-grid,
   .finder-grid,
   .article-figure-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-arch-frame {
-    max-width: 275px;
-    padding: 7px;
+    max-width: 270px;
+    padding: 8px 8px 0;
+  }
+  .arch-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .fact-strip {
     padding: 12px 0;

@@ -328,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=5">
+  <link rel="stylesheet" href="{p}assets/site.css?v=7">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -336,9 +336,11 @@ def render_shell(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="{esc(href_to('', slug_path))}" aria-label="Adela Czitron Atelierul de Sprâncene, pagina principală">
-        <svg class="brand-arch-icon" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-          <path d="M3 42V19C3 10.163 10.163 3 19 3s16 7.163 16 16v23" stroke="#A66D57" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M9 42V20c0-5.523 4.477-10 10-10s10 4.477 10 10v22" stroke="#2B211C" stroke-width="1.6" stroke-linecap="round"/>
+        <svg class="brand-arch-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 18.5C19 9.5 37 8.5 56 16C42 13 25 13.8 11.5 21.2Z" fill="#8E5541"/>
+          <path d="M41.5 23C38 19.8 33.2 18.5 28.2 19.2C19.2 20.4 13 27.5 13 36.2C13 45.2 19.8 52.2 29.2 52.2C34.5 52.2 39 50 42 46.4" stroke="#8E5541" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M22.5 53L35 21.8L47.5 53" stroke="#2B211C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.8 42.5C29.2 39 38.8 39 45.5 42.5" stroke="#2B211C" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span class="brand-text">
           <span class="brand-name">ADELA CZITRON</span>
@@ -538,49 +540,28 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="container hero-grid">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
       <h1>
         <span class="hero-title-main">ADELA CZITRON</span>
         <span class="hero-title-sub">Atelierul de Sprâncene</span>
       </h1>
-      <p class="hero-lead">Stilizare naturală adaptată fizionomiei tale, tonare blândă, laminare coreeană de gene și cursuri fizice individuale 1-la-1 în Pitești, cu peste 10 ani de experiență în domeniu.</p>
+      <p class="hero-lead">Arta sprâncenelor naturale, sculptate pe fizionomia ta cu precizie, experiență de peste 10 ani și cursuri individuale 1-la-1 în Pitești.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="servicii/">Vezi Serviciile</a>
         <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
       </div>
       <div class="ambassador-pill">
-        <span aria-hidden="true">🎗</span>
-        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod: <strong>ADELA10</strong> (10% reducere)</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
+        <span>Ambasador <strong>@beautyandart.ro</strong> • Cod: <strong>ADELA10</strong> (10% reducere)</span>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame">
         <div class="hero-arch-inner">
-          {render_img("adela-czitron-hero-portrait", "Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești", slug, priority=True, sizes="(max-width: 760px) 84vw, 410px")}
+          {render_img("adela-czitron-hero-portrait", "Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești", slug, priority=True, sizes="(max-width: 740px) 80vw, 420px")}
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="fact-strip" aria-label="Repere rapide atelier">
-  <div class="container fact-grid">
-    <div class="fact-item">
-      <span class="fact-val">10+ Ani</span>
-      <span class="fact-lbl">Experiență în beauty &amp; sprâncene</span>
-    </div>
-    <div class="fact-item">
-      <span class="fact-val">5.0 ★ Google</span>
-      <span class="fact-lbl">11 recenzii verificate • Firma de Aur</span>
-    </div>
-    <div class="fact-item">
-      <span class="fact-val">Cursuri 1-la-1</span>
-      <span class="fact-lbl">Atenție 100% pe o singură cursantă</span>
-    </div>
-    <div class="fact-item">
-      <span class="fact-val">Pitești, Centru</span>
-      <span class="fact-lbl">Str. Ana Ipătescu nr. 2 • 0785 697 475</span>
     </div>
   </div>
 </section>
@@ -686,7 +667,10 @@ def build_home():
       </article>
     </div>
     <div class="academy-badge-center">
-      <span class="ambassador-pill">🎗 Ambasador Oficial <strong>@beautyandart.ro</strong> • Cursantele primesc recomandări de kit + <strong>10% reducere cu codul ADELA10</strong></span>
+      <span class="ambassador-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
+        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
+      </span>
     </div>
   </div>
 </section>

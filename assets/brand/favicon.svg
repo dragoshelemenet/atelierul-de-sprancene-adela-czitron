@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="14" fill="#F5EFE8"/>
-  <path d="M16 52V28c0-8.837 7.163-16 16-16s16 7.163 16 16v24" fill="none" stroke="#A66D57" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M22 52V29c0-5.523 4.477-10 10-10s10 4.477 10 10v23" fill="none" stroke="#2B211C" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sweeping stylized eyebrow arch from Adela Czitron's official manual cover -->
+  <path d="M10 19C20 10.5 37 9.5 54 16.5C41 13.8 25 14.5 13 21.5Z" fill="#8E5541"/>
+  <!-- Intertwined serif C -->
+  <path d="M40.5 23.5C37.2 20.5 32.8 19.2 28.2 19.8C19.8 20.9 14 27.6 14 35.8C14 44.3 20.4 51 29.2 51C34.2 51 38.4 49 41.2 45.6" stroke="#8E5541" stroke-width="2.9" stroke-linecap="round"/>
+  <!-- Intertwined tall serif A -->
+  <path d="M23.5 51.5L35.2 22.5L46.5 51.5" stroke="#2B211C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sweeping curved crossbar of A -->
+  <path d="M23.5 41.8C29.5 38.6 38.5 38.6 44.8 41.8" stroke="#2B211C" stroke-width="2.1" stroke-linecap="round"/>
 </svg>
