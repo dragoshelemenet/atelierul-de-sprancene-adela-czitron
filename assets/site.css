@@ -240,9 +240,9 @@ h1, h2, h3, .serif {
 
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--terracotta);
   margin-top: 4px;
@@ -254,7 +254,7 @@ h1, h2, h3, .serif {
 }
 
 .brand-sub span:last-child {
-  margin-right: -0.11em;
+  margin-right: -0.08em;
 }
 
 .main-nav {
@@ -1633,11 +1633,11 @@ details.clean-acc[open] summary::after {
     font-size: 1.04rem;
   }
   .brand-sub {
-    font-size: 0.54rem;
-    letter-spacing: 0.09em;
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
   }
   .brand-sub span:last-child {
-    margin-right: -0.09em;
+    margin-right: -0.06em;
   }
   .header-cta-desktop {
     display: none;
