@@ -328,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=7">
+  <link rel="stylesheet" href="{p}assets/site.css?v=8">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -539,6 +539,8 @@ def build_home():
 
     body = f"""
 <section class="hero">
+  {render_img("hero-plaster-desktop", "Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești, în nișa arhitecturală din travertin", slug, priority=True, sizes="100vw", cls="hero-bg-img")}
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
@@ -546,7 +548,7 @@ def build_home():
         <span class="hero-title-main">ADELA CZITRON</span>
         <span class="hero-title-sub">Atelierul de Sprâncene</span>
       </h1>
-      <p class="hero-lead">Arta sprâncenelor naturale, sculptate pe fizionomia ta cu precizie, experiență de peste 10 ani și cursuri individuale 1-la-1 în Pitești.</p>
+      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie, experiență de peste 10 ani și cursuri individuale 1-la-1 în Pitești.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="servicii/">Vezi Serviciile</a>
         <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
@@ -556,12 +558,8 @@ def build_home():
         <span>Ambasador <strong>@beautyandart.ro</strong> • Cod: <strong>ADELA10</strong> (10% reducere)</span>
       </div>
     </div>
-    <div class="hero-arch-wrap">
-      <div class="hero-arch-frame">
-        <div class="hero-arch-inner">
-          {render_img("adela-czitron-hero-portrait", "Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești", slug, priority=True, sizes="(max-width: 740px) 80vw, 420px")}
-        </div>
-      </div>
+    <div class="hero-mobile-arch">
+      {render_img("hero-plaster-mobile", "Adela Czitron în Atelierul de Sprâncene Pitești", slug, priority=True, sizes="100vw")}
     </div>
   </div>
 </section>
@@ -638,7 +636,7 @@ def build_home():
 
 <hr class="section-rule">
 
-<section class="section" id="academie">
+<section class="section section-plaster" id="academie">
   <div class="container">
     <div class="section-header">
       <h2>ACADEMIE &amp; CURSURI 1-LA-1</h2>

@@ -154,9 +154,9 @@ h1, h2, h3, .serif {
 
 .section-rule {
   border: 0;
-  height: 2px;
+  height: 3px;
   margin: 0;
-  background: linear-gradient(90deg, rgba(166,109,87,0.18), var(--terracotta) 20%, var(--terracotta) 80%, rgba(166,109,87,0.18));
+  background: #B07964;
 }
 
 /* Header & Navigation */
@@ -305,61 +305,58 @@ h1, h2, h3, .serif {
   white-space: nowrap;
 }
 
-/* Hero Section — Authentic Mediterranean Plaster Arch Niche (Matching Reference 00000159) */
+/* Hero Section — Full-Bleed Photographed Sunlit Mediterranean Travertine Plaster Wall & Real Recessed Arch */
 .hero {
   position: relative;
-  background:
-    radial-gradient(ellipse at 18% 20%, rgba(255, 250, 244, 0.72) 0%, transparent 52%),
-    radial-gradient(ellipse at 78% 72%, rgba(214, 194, 173, 0.55) 0%, transparent 55%),
-    linear-gradient(125deg, #E8DCD0 0%, #DFCFC0 48%, #E6D9CA 100%);
-  padding: 40px 0 0;
+  background-color: #DACBBE;
+  min-height: clamp(500px, 47vw, 660px);
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  border-bottom: 2px solid var(--sand-strong);
+  border-bottom: 3px solid #B07964;
 }
 
-.hero::before {
-  content: "";
+.hero-bg-img {
   position: absolute;
-  left: -70px;
-  top: 28px;
-  width: 440px;
-  height: 540px;
-  border-radius: 999px 999px 0 0;
-  border: 1.5px solid rgba(142, 85, 65, 0.16);
-  background: linear-gradient(180deg, rgba(255, 251, 246, 0.34), rgba(255, 251, 246, 0.03));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  z-index: 0;
   pointer-events: none;
 }
 
-.hero::after {
-  content: "";
+.hero-scrim {
   position: absolute;
-  right: 4%;
-  top: 18px;
-  width: 490px;
-  height: 600px;
-  border-radius: 999px 999px 0 0;
-  border: 1px solid rgba(255, 252, 247, 0.55);
-  background: linear-gradient(180deg, rgba(255, 252, 248, 0.25), transparent 72%);
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(235, 224, 211, 0.42) 0%, rgba(235, 224, 211, 0.22) 44%, rgba(235, 224, 211, 0) 62%);
   pointer-events: none;
 }
 
 .hero-grid {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: end;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 28px;
+  padding: 46px 0;
 }
 
 .hero-copy {
-  padding-bottom: 52px;
+  max-width: 520px;
+}
+
+.hero-mobile-arch {
+  display: none;
 }
 
 .hero-title-main {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+  font-size: clamp(2.5rem, 4.9vw, 4.2rem);
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -370,17 +367,17 @@ h1, h2, h3, .serif {
 .hero-title-sub {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
   font-weight: 500;
-  color: #3A2C25;
+  color: #362821;
   margin-top: 4px;
   line-height: 1.15;
 }
 
 .hero-lead {
   font-size: 1.06rem;
-  color: var(--ink-soft);
-  max-width: 460px;
+  color: #3F312A;
+  max-width: 440px;
   margin: 16px 0 24px;
 }
 
@@ -397,13 +394,13 @@ h1, h2, h3, .serif {
   max-width: 100%;
   align-items: center;
   gap: 8px;
-  background: rgba(252, 249, 245, 0.9);
-  border: 1px solid var(--sand-line);
+  background: rgba(252, 249, 245, 0.92);
+  border: 1px solid rgba(194, 172, 152, 0.85);
   border-radius: var(--radius-pill);
   padding: 8px 15px;
   font-size: 0.82rem;
   color: var(--ink-soft);
-  box-shadow: 0 3px 10px rgba(43, 33, 28, 0.04);
+  box-shadow: 0 3px 12px rgba(43, 33, 28, 0.06);
 }
 
 .ambassador-pill svg {
@@ -417,6 +414,7 @@ h1, h2, h3, .serif {
   color: var(--ink);
 }
 
+/* Inner-page portrait arch frame */
 .hero-arch-wrap {
   display: flex;
   justify-content: center;
@@ -426,18 +424,17 @@ h1, h2, h3, .serif {
 .hero-arch-frame {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  padding: 12px 12px 0;
+  max-width: 340px;
+  padding: 8px;
   background: linear-gradient(180deg, rgba(252, 248, 243, 0.92) 0%, rgba(236, 224, 211, 0.85) 100%);
-  border: 1.5px solid rgba(255, 252, 248, 0.85);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  box-shadow: 0 -4px 28px rgba(43, 33, 28, 0.08);
+  border: 1.5px solid var(--sand-strong);
+  border-radius: 999px 999px 14px 14px;
+  box-shadow: var(--shadow-soft);
 }
 
 .hero-arch-inner {
   overflow: hidden;
-  border-radius: 999px 999px 0 0;
+  border-radius: 999px 999px 10px 10px;
   aspect-ratio: 3 / 3.85;
   background: #CEB8A4;
 }
@@ -447,6 +444,14 @@ h1, h2, h3, .serif {
   height: 100%;
   object-fit: cover;
   object-position: center 12%;
+}
+
+/* Subtle Mediterranean plaster wash for the Academy section (matching reference 00000159) */
+.section-plaster {
+  background-color: #EFE6DC;
+  background-image: linear-gradient(180deg, rgba(245, 239, 232, 0.52), rgba(245, 239, 232, 0.68)), url('images/travertine-plaster-texture.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Quick Answer / Fact Bar (GEO & Local Trust) */
@@ -1384,16 +1389,14 @@ details.clean-acc[open] summary::after {
     display: inline-flex;
   }
   .hero {
-    padding: 28px 0 0;
+    min-height: 430px;
+  }
+  .hero-bg-img {
+    object-position: 72% center;
   }
   .hero-grid {
-    gap: 24px;
-  }
-  .hero-copy {
-    padding-bottom: 34px;
-  }
-  .hero-arch-frame {
-    max-width: 320px;
+    padding: 32px 0;
+    gap: 18px;
   }
   /* Keep 4-column editorial arch strip on iPad Portrait (760px–960px)! */
   .arch-cards-grid {
@@ -1470,13 +1473,33 @@ details.clean-acc[open] summary::after {
     display: none;
   }
   .hero {
+    min-height: auto;
+    display: block;
+    background-color: #E5D9CC;
+    background-image: linear-gradient(180deg, rgba(236, 225, 213, 0.65), rgba(226, 212, 198, 0.88)), url('images/travertine-plaster-texture.webp');
+    background-size: cover;
     padding: 20px 0 0;
   }
+  .hero-bg-img,
+  .hero-scrim {
+    display: none;
+  }
   .hero-grid {
-    gap: 20px;
+    padding: 0;
+    gap: 16px;
   }
   .hero-copy {
-    padding-bottom: 6px;
+    padding-bottom: 4px;
+  }
+  .hero-mobile-arch {
+    display: block;
+    margin: 0 -16px;
+    line-height: 0;
+  }
+  .hero-mobile-arch img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
   .hero-title-main {
     font-size: 2.25rem;
