@@ -631,7 +631,7 @@ def build_home():
 <section class="section section-plaster" id="academie">
   <div class="container">
     <div class="section-header section-header-compact">
-      <h2>ACADEMIE &amp; CURSURI 1-LA-1</h2>
+      <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
     </div>
     <div class="academy-two-grid">
       <a class="academy-card academy-card-clean" href="cursuri-academie/#curs-baza">
