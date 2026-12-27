@@ -49,7 +49,7 @@ def render_img(
     p = prefix_for(current_slug)
     s760 = item["760w"]
     s1200 = item["1200w"]
-    v = "?v=5"
+    v = "?v=6"
     src = f"{p}{s760['file']}{v}"
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'

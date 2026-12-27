@@ -241,42 +241,42 @@
     "760w": {
       "file": "assets/images/card-arch-laminare-sprancene-760w.webp",
       "w": 760,
-      "h": 950,
-      "kb": 81.3
+      "h": 893,
+      "kb": 86.7
     },
     "1200w": {
       "file": "assets/images/card-arch-laminare-sprancene-1200w.webp",
       "w": 1200,
-      "h": 1500,
-      "kb": 188.2
+      "h": 1410,
+      "kb": 209.6
     }
   },
   "card-arch-stilizare-tonare-vopsit": {
     "760w": {
       "file": "assets/images/card-arch-stilizare-tonare-vopsit-760w.webp",
       "w": 760,
-      "h": 874,
-      "kb": 82.7
+      "h": 893,
+      "kb": 90.7
     },
     "1200w": {
       "file": "assets/images/card-arch-stilizare-tonare-vopsit-1200w.webp",
       "w": 1200,
-      "h": 1380,
-      "kb": 188.7
+      "h": 1410,
+      "kb": 206.2
     }
   },
   "card-arch-korean-lash-lift": {
     "760w": {
       "file": "assets/images/card-arch-korean-lash-lift-760w.webp",
       "w": 760,
-      "h": 950,
-      "kb": 113.4
+      "h": 893,
+      "kb": 119.3
     },
     "1200w": {
       "file": "assets/images/card-arch-korean-lash-lift-1200w.webp",
       "w": 1200,
-      "h": 1500,
-      "kb": 229.5
+      "h": 1410,
+      "kb": 239.2
     }
   },
   "card-arch-cursuri-1-on-1": {
