@@ -329,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=14">
+  <link rel="stylesheet" href="{p}assets/site.css?v=15">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -340,7 +340,7 @@ def render_shell(
         <img class="brand-arch-icon" src="{p}assets/brand/logo-ac.webp" width="44" height="44" alt="Logo Adela Czitron" decoding="sync">
         <span class="brand-text">
           <span class="brand-name">ADELA CZITRON</span>
-          <span class="brand-sub">• ATELIERUL DE SPRÂNCENE</span>
+          <span class="brand-sub"><span>•</span><span>ATELIERUL</span><span>DE</span><span>SPRÂNCENE</span></span>
         </span>
       </a>
       <nav class="main-nav" aria-label="Meniu principal" data-main-nav>

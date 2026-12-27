@@ -235,21 +235,26 @@ h1, h2, h3, .serif {
   line-height: 1.05;
   color: var(--ink);
   white-space: nowrap;
+  margin-right: -0.05em;
 }
 
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.63rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.165em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--terracotta);
   margin-top: 4px;
   white-space: nowrap;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
-  margin-right: -0.165em;
+}
+
+.brand-sub span:last-child {
+  margin-right: -0.11em;
 }
 
 .main-nav {
@@ -1621,8 +1626,10 @@ details.clean-acc[open] summary::after {
   }
   .brand-sub {
     font-size: 0.54rem;
-    letter-spacing: 0.145em;
-    margin-right: -0.145em;
+    letter-spacing: 0.09em;
+  }
+  .brand-sub span:last-child {
+    margin-right: -0.09em;
   }
   .header-cta-desktop {
     display: none;
