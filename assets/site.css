@@ -9,13 +9,13 @@
   --bg-limestone: #ECE2D6;
   --bg-card: #FAF7F3;
   --bg-elevated: #FFFFFF;
-  --terracotta: #A66D57;
-  --terracotta-hover: #8C5743;
-  --terracotta-footer: #9C6652;
-  --terracotta-soft: rgba(166, 109, 87, 0.11);
+  --terracotta: #8E5541;
+  --terracotta-hover: #764534;
+  --terracotta-footer: #7C4B39;
+  --terracotta-soft: rgba(142, 85, 65, 0.12);
   --ink: #2B211C;
-  --ink-soft: #56463D;
-  --ink-muted: #766257;
+  --ink-soft: #4F4037;
+  --ink-muted: #655248;
   --sand-line: #D8C7B7;
   --sand-strong: #C2AC98;
   --gold-star: #B57952;
@@ -932,7 +932,7 @@ details.clean-acc[open] summary::after {
 .filter-btn:hover {
   background: var(--terracotta);
   border-color: var(--terracotta);
-  color: #FFFDFB;
+  color: #FFFFFF;
 }
 
 .gallery-grid {
@@ -1253,7 +1253,7 @@ details.clean-acc[open] summary::after {
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: rgba(255, 248, 240, 0.84);
+  color: #FFF8F2;
   margin-bottom: 12px;
 }
 
@@ -1261,13 +1261,12 @@ details.clean-acc[open] summary::after {
 .footer-col a {
   display: block;
   font-size: 0.9rem;
-  color: #FAF4EE;
+  color: #FFF8F2;
   margin: 0 0 7px;
-  opacity: 0.94;
 }
 
 .footer-col a:hover {
-  opacity: 1;
+  color: #FFFFFF;
   text-decoration: underline;
 }
 
@@ -1279,7 +1278,7 @@ details.clean-acc[open] summary::after {
   gap: 12px;
   padding-top: 20px;
   font-size: 0.81rem;
-  color: rgba(255, 248, 240, 0.82);
+  color: #FAF2EA;
 }
 
 .footer-bottom a {
