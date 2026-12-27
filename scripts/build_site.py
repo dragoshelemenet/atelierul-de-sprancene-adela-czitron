@@ -329,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=18">
+  <link rel="stylesheet" href="{p}assets/site.css?v=19">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -548,7 +548,13 @@ def build_home():
         )
 
     body = f"""
-<section class="hero hero-editorial">
+<section class="hero">
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/images/blank.webp">
+    <source media="(min-width: 741px)" srcset="assets/images/hero-plaster-desktop-1024w.webp 1024w, assets/images/hero-plaster-desktop-1600w.webp 1600w" sizes="100vw" type="image/webp">
+    <img src="assets/images/hero-plaster-desktop-1600w.webp" width="1600" height="900" alt="Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești, în nișa arhitecturală din travertin" class="hero-bg-img" fetchpriority="high" decoding="sync">
+  </picture>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">★</span> TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
@@ -567,12 +573,12 @@ def build_home():
       </div>
       <p class="hero-trust-row"><span class="stars-gold" aria-hidden="true">★★★★★</span> Peste 10 ani experiență • Evaluare 5.0/5 Google Maps</p>
     </div>
-    <div class="hero-arch-wrap">
-      <div class="hero-arch-frame">
-        <div class="hero-arch-inner">
-          <img src="assets/images/hero-plaster-mobile-760w.webp" srcset="assets/images/hero-plaster-mobile-480w.webp 480w, assets/images/hero-plaster-mobile-760w.webp 760w, assets/images/hero-plaster-mobile-1080w.webp 1080w" sizes="(max-width: 740px) 84vw, 390px" width="760" height="950" alt="Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești" fetchpriority="high" decoding="sync">
-        </div>
-      </div>
+    <div class="hero-mobile-arch">
+      <picture>
+        <source media="(min-width: 741px)" srcset="assets/images/blank.webp">
+        <source media="(max-width: 740px)" srcset="assets/images/hero-plaster-mobile-480w.webp 480w, assets/images/hero-plaster-mobile-760w.webp 760w" sizes="100vw" type="image/webp">
+        <img src="assets/images/hero-plaster-mobile-760w.webp" width="760" height="950" alt="Adela Czitron în Atelierul de Sprâncene Pitești" fetchpriority="high" decoding="sync">
+      </picture>
     </div>
   </div>
 </section>
