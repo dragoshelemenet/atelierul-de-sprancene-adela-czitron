@@ -390,8 +390,8 @@ h1, h2, h3, .serif {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 28px;
-  padding: 46px 24px;
+  gap: 24px;
+  padding: 46px 20px;
 }
 
 .hero-copy {
@@ -1668,7 +1668,7 @@ details.clean-acc[open] summary::after {
     display: none;
   }
   .hero-grid {
-    padding: 0 18px;
+    padding: 0 16px;
     gap: 14px;
   }
   .hero-copy {
@@ -1684,8 +1684,8 @@ details.clean-acc[open] summary::after {
   }
   .hero-mobile-arch {
     display: block;
-    margin: 2px -18px 0;
-    width: calc(100% + 36px);
+    margin: 2px -16px 0;
+    width: calc(100% + 32px);
     line-height: 0;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%);
@@ -2368,4 +2368,67 @@ details.clean-acc[open] summary::after {
 .arch-card-before:focus-visible .arch-hover-pill {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ==========================================================================
+   STRICT GLOBAL ARCHITECTURAL GRID LOCK (0px horizontal drift top-to-bottom)
+   ========================================================================== */
+.details-stack {
+  max-width: 100%;
+  width: 100%;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.post-card-body .post-link {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.ba-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ba-caption {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.footer-grid-clean {
+  gap: 24px;
+}
+
+.academy-panel {
+  padding: 40px 32px 34px;
+}
+
+.academy-two-grid,
+.arch-cards-grid,
+.reviews-grid,
+.ba-sliders-grid,
+.cards-3-grid {
+  gap: 24px;
+}
+
+@media (max-width: 1120px) and (min-width: 741px) {
+  .academy-two-grid,
+  .arch-cards-grid,
+  .reviews-grid,
+  .ba-sliders-grid,
+  .cards-3-grid {
+    gap: 16px;
+  }
 }
