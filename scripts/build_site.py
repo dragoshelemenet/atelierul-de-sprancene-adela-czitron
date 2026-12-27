@@ -329,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=24">
+  <link rel="stylesheet" href="{p}assets/site.css?v=25">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -426,7 +426,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=3"></script>
+  <script defer src="{p}assets/site.js?v=4"></script>
 </body>
 </html>
 """
@@ -625,9 +625,11 @@ def build_home():
         </div>
       </a>
 
-      <a class="arch-card arch-card-unified" href="cursuri-academie/">
+      <a class="arch-card arch-card-unified arch-card-video" href="cursuri-academie/" data-hover-video-card>
         <div class="arch-card-photo">
           {render_img("card-arch-cursuri-1-on-1", "Cursuri fizice individuale 1-la-1 stilizare și laminare sprâncene cu Adela Czitron în Pitești", slug, sizes="(max-width: 760px) 46vw, 265px")}
+          <video class="arch-hover-video" data-src="assets/video/cursuri-1-la-1-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="arch-hover-pill" aria-hidden="true">ÎN ATELIER 1-LA-1</span>
         </div>
         <div class="arch-card-body">
           <h3 class="arch-card-title">Cursuri &amp; Masterclass 1&#8209;la&#8209;1</h3>

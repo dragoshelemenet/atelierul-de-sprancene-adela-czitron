@@ -164,4 +164,30 @@
       if (e.key === 'Escape' && !lightbox.hidden) closeLb();
     });
   }
+
+  // 6. Lazy hover B-roll video for Masterclass 1-la-1 card (0 bytes on initial load)
+  document.querySelectorAll('[data-hover-video-card]').forEach(function (card) {
+    var vid = card.querySelector('video[data-src]');
+    if (!vid) return;
+    var start = function () {
+      if (!vid.src) {
+        vid.src = vid.getAttribute('data-src');
+        vid.load();
+      }
+      var p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () { card.classList.add('is-playing'); }).catch(function () {});
+      } else {
+        card.classList.add('is-playing');
+      }
+    };
+    var stop = function () {
+      card.classList.remove('is-playing');
+      vid.pause();
+    };
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', start);
+    card.addEventListener('focusout', stop);
+  });
 })();
