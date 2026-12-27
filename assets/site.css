@@ -4,6 +4,24 @@
    Zero AI-slop · Zero CLS · Mobile-first · AAA Contrast
    ========================================================================== */
 
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 91%;
+  ascent-override: 99%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Jakarta Fallback';
+  src: local('Helvetica Neue'), local('Arial');
+  size-adjust: 101.5%;
+  ascent-override: 97%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg-cream: #F5EFE8;
   --bg-limestone: #ECE2D6;
@@ -19,8 +37,8 @@
   --sand-line: #D8C7B7;
   --sand-strong: #C2AC98;
   --gold-star: #B57952;
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Jakarta Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --max-w: 1160px;
   --radius-sm: 10px;
   --radius-md: 16px;
