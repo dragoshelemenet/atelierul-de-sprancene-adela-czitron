@@ -354,6 +354,7 @@ h1, h2, h3, .serif {
   display: flex;
   align-items: center;
   overflow: hidden;
+  border-bottom: 2.5px solid #B07964;
 }
 
 .hero-bg-img {
@@ -362,7 +363,7 @@ h1, h2, h3, .serif {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% center;
+  object-position: 68% 82%;
   z-index: 0;
   pointer-events: none;
 }
