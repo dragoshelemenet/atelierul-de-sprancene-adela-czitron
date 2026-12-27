@@ -2187,11 +2187,15 @@ details.clean-acc[open] summary::after {
 }
 
 @media (max-width: 740px) {
+  .header-cta-desktop {
+    display: none;
+  }
   .top-trust-bar {
     font-size: 0.71rem;
     padding: 6px 10px;
   }
   .hero-editorial .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
     padding: 20px 16px 28px;
     gap: 20px;
   }
