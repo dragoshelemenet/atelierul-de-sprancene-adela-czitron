@@ -329,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=25">
+  <link rel="stylesheet" href="{p}assets/site.css?v=26">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -426,7 +426,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=4"></script>
+  <script defer src="{p}assets/site.js?v=5"></script>
 </body>
 </html>
 """
@@ -592,9 +592,11 @@ def build_home():
       <p>Tratamente personalizate pentru sprâncene și gene, adaptate trăsăturilor tale.</p>
     </div>
     <div class="arch-cards-grid">
-      <a class="arch-card arch-card-unified" href="laminare-sprancene-pitesti/">
+      <a class="arch-card arch-card-unified arch-card-before" href="laminare-sprancene-pitesti/">
         <div class="arch-card-photo">
           {render_img("card-arch-laminare-sprancene", "Laminare și arhitectură sprâncene naturale în Pitești, lucrare reală Adela Czitron", slug, sizes="(max-width: 760px) 46vw, 265px")}
+          <img class="arch-hover-before" src="assets/images/card-arch-laminare-inainte.webp" width="560" height="658" alt="Sprâncene înainte de laminare" loading="lazy" decoding="async">
+          <span class="arch-hover-pill" aria-hidden="true">ÎNAINTE</span>
         </div>
         <div class="arch-card-body">
           <h3 class="arch-card-title">Laminare Sprâncene</h3>
@@ -603,9 +605,11 @@ def build_home():
         </div>
       </a>
 
-      <a class="arch-card arch-card-unified" href="laminare-sprancene-pitesti/#tonare-vopsit">
+      <a class="arch-card arch-card-unified arch-card-before" href="laminare-sprancene-pitesti/#tonare-vopsit">
         <div class="arch-card-photo">
           {render_img("card-arch-stilizare-tonare-vopsit", "Stilizare, tonare chimică și vopsire sprâncene în armonie cu părul", slug, sizes="(max-width: 760px) 46vw, 265px")}
+          <img class="arch-hover-before" src="assets/images/card-arch-vopsit-inainte.webp" width="560" height="658" alt="Sprâncene înainte de stilizare și vopsit" loading="lazy" decoding="async">
+          <span class="arch-hover-pill" aria-hidden="true">ÎNAINTE</span>
         </div>
         <div class="arch-card-body">
           <h3 class="arch-card-title">Stilizare &amp; Vopsit</h3>
@@ -614,9 +618,11 @@ def build_home():
         </div>
       </a>
 
-      <a class="arch-card arch-card-unified" href="laminare-gene-korean-pitesti/">
+      <a class="arch-card arch-card-unified arch-card-before" href="laminare-gene-korean-pitesti/">
         <div class="arch-card-photo">
           {render_img("card-arch-korean-lash-lift", "Laminare gene tehnica coreeană Korean Lash Lift în Pitești, detaliu macro", slug, sizes="(max-width: 760px) 46vw, 265px")}
+          <img class="arch-hover-before" src="assets/images/card-arch-korean-inainte.webp" width="560" height="658" alt="Gene naturale înainte de Korean Lash Lift" loading="lazy" decoding="async">
+          <span class="arch-hover-pill" aria-hidden="true">ÎNAINTE</span>
         </div>
         <div class="arch-card-body">
           <h3 class="arch-card-title">Korean Lash Lift</h3>

@@ -169,16 +169,18 @@
   document.querySelectorAll('[data-hover-video-card]').forEach(function (card) {
     var vid = card.querySelector('video[data-src]');
     if (!vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
     var start = function () {
-      if (!vid.src) {
-        vid.src = vid.getAttribute('data-src');
+      card.classList.add('is-playing');
+      if (!vid.getAttribute('src')) {
+        vid.setAttribute('src', vid.getAttribute('data-src'));
         vid.load();
       }
       var p = vid.play();
-      if (p && typeof p.then === 'function') {
-        p.then(function () { card.classList.add('is-playing'); }).catch(function () {});
-      } else {
-        card.classList.add('is-playing');
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {});
       }
     };
     var stop = function () {
