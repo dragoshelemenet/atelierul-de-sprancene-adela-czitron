@@ -3432,24 +3432,39 @@ a {
   background: var(--bg-limestone);
   pointer-events: none;
 }
-.tour-stage iframe, .tour-start { display: block; width: 100%; height: 100%; border: 0; }
+.arrival-tour { scroll-margin-top: 94px; }
+.tour-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tour-stage:has(.tour-start) { height: auto; }
 .tour-start {
-  position: relative;
-  background: linear-gradient(135deg, #f7ede0, #e1cbb4);
-  box-shadow: inset 0 0 0 1px var(--sand-line);
-}
-.tour-start:focus-visible { outline-offset: -4px; }
-.tour-start img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.tour-start .btn {
-  position: absolute;
-  bottom: 7%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 94%;
-  padding: 13px 18px;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: clamp(24px, 4vw, 52px) 10px;
+  background: linear-gradient(110deg, #f8efe2de, #eddac6b0), url('images/travertine-plaster-texture.webp') center / cover;
+  border: 1px solid var(--sand-line);
 }
+.tour-start .eyebrow { margin-bottom: 6px; }
+.tour-title { font: italic 400 clamp(1.55rem, 3vw, 2.4rem)/1.2 var(--font-serif); }
+.tour-start .btn { margin-top: 20px; }
+.tour-start:hover .btn { background: var(--terracotta-hover); }
+.tour-start:focus-visible { outline-offset: -4px; }
+.inside-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--sand-line);
+  font-size: .87rem;
+  color: var(--terracotta-hover);
+}
+.inside-link span:first-child { color: var(--ink); font: 500 1.4rem var(--font-serif); }
+.inside-link span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .tour-views {
   display: flex;
   justify-content: space-between;

@@ -349,7 +349,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=40">
+  <link rel="stylesheet" href="{p}assets/site.css?v=41">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -395,7 +395,7 @@ def render_shell(
         </div>
         <div class="footer-min-col">
           <p><a href="{esc(BRAND['maps_url'])}" target="_blank" rel="noopener noreferrer">Str. Ana Ipătescu nr. 2, Pitești</a></p>
-          <p><a href="{esc(href_to('cum-ajung/', slug_path))}">Cum ajung • Tur 360°</a></p>
+          <p><a href="{esc(href_to('cum-ajung/', slug_path))}#tur-360">Tur 360° • Google Maps</a></p>
           <p><a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a> • <a href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
         <div class="footer-min-col footer-min-right">
@@ -417,7 +417,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=11"></script>
+  <script defer src="{p}assets/site.js?v=12"></script>
 </body>
 </html>
 """
@@ -1714,18 +1714,19 @@ def build_arrival():
     slug = "cum-ajung/"
     title = "Cum ajung la Atelierul de Sprâncene Pitești | Tur 360°"
     desc = "Strada Ana Ipătescu nr. 2, bloc 2, scara A, ap. 1, Pitești. Vezi intrarea în turul 360° din stradă și deschide traseul spre atelierul Adelei Czitron."
+    interior_photo = "https://www.google.com/maps/place/Atelierul+de+Spr%C3%A2ncene+Adela+Czitron/@44.8599652,24.8693839,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDlO9_QXKUY3TUoDuipFK4P!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb7q9YpKHIvjbGy4zqJvmkG653o78Zp57gOfrvAwv-PLceZnWGVp1a_DRtW648s6_D-ZIUzevWTfXhGb0PB-fWKpTwqJHPMfx5bRzwzivQ4SBjzN_k6DdY7p_gqS41nKvjJTGyeeTvGc3r26%3Dw203-h360-k-no!7i2268!8i4032!4m9!3m8!1s0x40b2bdec6aff1837:0x4691771318e128db!8m2!3d44.8598964!4d24.8694595!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11xnn05jzq"
     # Official Maps embeds. The profile's default panorama shows staircase C.
     scenes = [
         ("Intrarea", "Caută plăcuța „BL. 2, SC. A”. Numărul afișat de Street View indică poziția camerei în stradă.",
          "https://www.google.com/maps/embed?pb=!4v1798480634042!6m8!1m7!1srjmhEEwM48zQUJIfA5Zawg!2m2!1d44.86015800582737!2d24.86971018582343!3f124.78384686985643!4f0!5f0.7820865974627469",
          "https://www.google.com/maps/@?api=1&map_action=pano&pano=rjmhEEwM48zQUJIfA5Zawg&heading=124.78&pitch=0"),
-        ("Din stradă", "Urmează fațada din dreapta până la treptele cu ușa maro.",
+        ("Din stradă", "Urmează fațada din dreapta până la copertina albă.",
          "https://www.google.com/maps/embed?pb=!4v1798480569487!6m8!1m7!1sdSgSKPa79waISmoQAADAaA!2m2!1d44.86005782049578!2d24.86949790462348!3f78.25596315789487!4f0!5f0.7820865974627469",
          "https://www.google.com/maps/@?api=1&map_action=pano&pano=dSgSKPa79waISmoQAADAaA&heading=78.26&pitch=0"),
-        ("De la colț", "Caută treptele din dreapta copertinei albe.",
+        ("De la colț", "Copertina albă „Illusion” și treptele scării A se văd una lângă alta.",
          "https://www.google.com/maps/embed?pb=!4v1798480658698!6m8!1m7!1sH1J6WWAw_BNbWsf-HIfIdA!2m2!1d44.86021286223184!2d24.86982391657314!3f201.13226792248747!4f0!5f0.7820865974627469",
          "https://www.google.com/maps/@?api=1&map_action=pano&pano=H1J6WWAw_BNbWsf-HIfIdA&heading=201.13&pitch=0"),
-        ("Hartă", "Pe hartă vezi profilul atelierului. Pentru intrare, caută scara A.",
+        ("Hartă", "Pe hartă vezi profilul atelierului. Pe stradă, caută copertina albă de lângă scara A.",
          "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2828.117809294447!2d24.8694595!3d44.8598964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b2bdec6aff1837%3A0x4691771318e128db!2sAtelierul%20de%20Spr%C3%A2ncene%20Adela%20Czitron!5e0!3m2!1sro!2sro!4v1798480508865!5m2!1sro!2sro",
          BRAND['maps_url']),
     ]
@@ -1741,20 +1742,25 @@ def build_arrival():
         <p class="eyebrow">Atelierul de Sprâncene • Pitești</p>
         <h1>Cum ajung la atelier</h1>
         <p class="arrival-address">Strada Ana Ipătescu nr. 2<br><strong>Bloc 2, scara A, apartament 1</strong></p>
-        <p>Urcă treptele până la ușa maro. Pe perete, în dreapta ușii, găsești plăcuța albastră cu „BL. 2, SC. A”.</p>
+        <p>Caută copertina albă „Illusion”. Chiar lângă ea, în dreapta, se vede plăcuța albastră „BL. 2, SC. A”.</p>
         <a class="btn btn-primary" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu spre scara A ↗</a>
         <p class="arrival-help">Ai nevoie de un reper? <a href="tel:{BRAND['phone_e164']}">Sună la {esc(BRAND['phone_display'])}</a></p>
       </div>
-      <div class="arrival-tour" data-tour>
+      <div class="arrival-tour" id="tur-360" data-tour>
         <div class="tour-stage">
           <a class="tour-start" href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">
-            <img src="../assets/brand/scara-a.svg" width="640" height="360" alt="Schiță a treptelor și a intrării de la scara A">
-            <span class="btn btn-primary">Pornește turul 360° din stradă</span>
+            <span class="eyebrow">Google Street View</span>
+            <span class="tour-title">Exteriorul atelierului</span>
+            <span class="btn btn-primary">Pornește turul 360°</span>
           </a>
         </div>
         <div class="tour-views" role="group" aria-label="Vederi din Google Maps">{links}</div>
         <p class="tour-hint" aria-live="polite">Alege o vedere pentru a încărca imaginile din Google Maps.</p>
         <a class="tour-external" hidden href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps ↗</a>
+        <a class="inside-link" href="{esc(interior_photo)}" target="_blank" rel="noopener noreferrer">
+          <span>În atelier</span>
+          <span>Vezi fotografia pe Google Maps ↗</span>
+        </a>
       </div>
     </div>
   </div>
@@ -1779,7 +1785,7 @@ def build_contact():
         ),
         (
             "Cum găsesc exact intrarea pe Strada Ana Ipătescu nr. 2 în Pitești?",
-            "Atelierul este situat central în Pitești, pe Strada Ana Ipătescu nr. 2, bloc 2, scara A, apartament 1 (cod poștal 110001). Ușa este maro. Lângă ea se află plăcuța albastră cu „BL. 2, SC. A”.",
+            "Atelierul este situat central în Pitești, pe Strada Ana Ipătescu nr. 2, bloc 2, scara A, apartament 1 (cod poștal 110001). Ca reper, caută copertina albă „Illusion” de lângă scara A.",
         ),
     ]
 
@@ -1816,10 +1822,10 @@ def build_contact():
         <span class="post-tag">LOCAȚIE CENTRALĂ ÎN PITEȘTI</span>
         <h3>Atelierul de Sprâncene Adela Czitron</h3>
         <p style="margin-top:10px"><strong>Adresă completă:</strong><br>{esc(BRAND['street'])}<br>Cod poștal {esc(BRAND['postal_code'])}, {esc(BRAND['city'])}, județul {esc(BRAND['county'])}</p>
-        <p style="margin-top:12px">Caută ușa maro și plăcuța albastră cu „BL. 2, SC. A”. Poți vedea intrarea din stradă în turul 360°.</p>
+        <p style="margin-top:12px">Caută copertina albă „Illusion” de lângă scara A. Poți vedea intrarea din stradă în turul 360°.</p>
       </div>
       <div class="hero-ctas" style="margin-bottom:0">
-        <a class="btn btn-primary" href="../cum-ajung/">Cum ajung • Tur 360°</a>
+        <a class="btn btn-primary" href="../cum-ajung/#tur-360">Tur 360° • Google Maps</a>
         <a class="btn btn-outline" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu Google Maps ↗</a>
       </div>
     </div>

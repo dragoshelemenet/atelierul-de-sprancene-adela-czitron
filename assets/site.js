@@ -42,14 +42,12 @@
     var external = tour.querySelector('.tour-external');
     var hint = tour.querySelector('.tour-hint');
     var start = tour.querySelector('.tour-start');
-    function openView(event, view) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    function openView(view) {
       var frame = document.createElement('iframe');
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.width = stage.clientWidth;
-      frame.height = stage.clientHeight;
+      frame.width = 600;
+      frame.height = 450;
       frame.title = 'Google Maps · ' + view.textContent + ' · Strada Ana Ipătescu 2, Pitești';
       var loading = document.createElement('span');
       loading.className = 'tour-loading';
@@ -65,12 +63,21 @@
       hint.textContent = view.dataset.hint;
       external.href = view.href;
       external.hidden = false;
-      if (event.currentTarget === start) view.focus({ preventScroll: true });
     }
-    start.addEventListener('click', function (event) { openView(event, views[0]); });
-    views.forEach(function (view) {
-      view.addEventListener('click', function (event) { openView(event, view); });
-    });
+    function selectView(event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var isStart = event.currentTarget === start;
+      openView(isStart ? views[0] : event.currentTarget);
+      if (isStart) views[0].focus({ preventScroll: true });
+    }
+    start.addEventListener('click', selectView);
+    views.forEach(function (view) { view.addEventListener('click', selectView); });
+    function openLinkedTour() {
+      if (window.location.hash === '#tur-360' && start.isConnected) openView(views[0]);
+    }
+    window.addEventListener('hashchange', openLinkedTour);
+    openLinkedTour();
   }
 
   // 2. Interactive Before / After comparison sliders
