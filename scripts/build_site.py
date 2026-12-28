@@ -391,7 +391,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=44">
+  <link rel="stylesheet" href="{p}assets/site.css?v=45">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -701,7 +701,7 @@ def build_home():
   <div class="container">
     <div class="training-feature">
       <div class="training-film">
-        <video id="training-video" src="assets/video/cursuri-1-la-1-hover.mp4?v=2" poster="{MANIFEST['curs-individual-demonstratie-adela']['760w']['file']}?v=6" muted playsinline loop controls preload="none" aria-label="Adela demonstrează tehnica pe model la cursul individual"></video>
+        <video id="training-video" width="720" height="900" src="assets/video/curs-individual.mp4?v=1" poster="{MANIFEST['curs-individual-demonstratie-adela']['760w']['file']}?v=6" muted playsinline loop controls preload="none" aria-label="Adela demonstrează tehnica pe model la cursul individual"></video>
         <button type="button" aria-controls="training-video" aria-label="Redă demonstrația" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path class="play-icon" d="M7 4v16l13-8Z"/>
