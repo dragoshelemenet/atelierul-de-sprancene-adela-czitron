@@ -330,7 +330,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=37">
+  <link rel="stylesheet" href="{p}assets/site.css?v=38">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -403,7 +403,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=8"></script>
+  <script defer src="{p}assets/site.js?v=9"></script>
 </body>
 </html>
 """
@@ -556,7 +556,7 @@ def build_home():
       <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
       <h1>
         <span class="hero-title-main">ADELA CZITRON</span>
-        <span class="hero-title-sub">Atelierul de Sprâncene</span>
+        <span class="hero-title-sub">Atelierul de <span class="hero-signature">Sprâncene<svg viewBox="0 0 180 12" aria-hidden="true" focusable="false"><path d="M1 10Q54 -1 122 2Q155 3 179 9Q143 4 120 4.7Q59 3 1 10Z"/></svg></span></span>
       </h1>
       <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești.</p>
       <div class="hero-ctas">

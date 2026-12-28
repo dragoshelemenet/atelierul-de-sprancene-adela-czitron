@@ -1,6 +1,8 @@
-/* Atelierul de Sprâncene Adela Czitron · Lightweight Interactive UI (<3KB, 0 dependencies) */
+/* Atelierul de Sprâncene Adela Czitron · Lightweight Interactive UI (0 dependencies) */
 (function () {
   'use strict';
+
+  var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
   // 1. Mobile navigation drawer
   var navToggle = document.querySelector('[data-nav-toggle]');
@@ -166,6 +168,7 @@
     vid.defaultMuted = true;
     vid.playsInline = true;
     var start = function () {
+      if (!motion.matches) return;
       card.classList.add('is-playing');
       if (!vid.getAttribute('src')) {
         vid.setAttribute('src', vid.getAttribute('data-src'));
@@ -180,6 +183,7 @@
       card.classList.remove('is-playing');
       vid.pause();
     };
+    if (motion.addEventListener) motion.addEventListener('change', stop);
     card.addEventListener('mouseenter', start);
     card.addEventListener('mouseleave', stop);
     card.addEventListener('focusin', start);
@@ -196,25 +200,44 @@
     onScroll();
   }
 
-  // 8. Whisper-soft editorial scroll reveal (respects prefers-reduced-motion)
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.arch-card, .academy-col, .reviews-editorial-grid .review-card-google, .ba-card, .post-card');
-    if (targets.length) {
-      document.documentElement.classList.add('js-reveal');
-      targets.forEach(function (el, idx) {
-        el.setAttribute('data-reveal', '');
-        el.style.setProperty('--reveal-delay', ((idx % 4) * 65) + 'ms');
-      });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
-      targets.forEach(function (el) { io.observe(el); });
+  // One short entrance per card. Content remains visible without JS or observation.
+  if (!motion.matches || !('IntersectionObserver' in window)) return;
+  var reveal = new IntersectionObserver(function (entries) {
+    var col = 0;
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var card = entry.target;
+      reveal.unobserve(card);
+      if (!motion.matches || card.matches(':focus-within, :target')) return;
+      card.style.setProperty('--reveal-delay', Math.min(col++, 3) * 55 + 'ms');
+      card.classList.add('entered');
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.arch-card, .academy-col, .reviews-editorial-grid .review-card-google, .ba-card, .post-card, .course').forEach(function (card) {
+    reveal.observe(card);
+  });
+
+  // Demonstrate the first comparison once, without changing the range value.
+  var demo = document.querySelector('[data-ba-slider]');
+  if (!demo) return;
+  var hint = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.intersectionRatio >= 0.45; })) return;
+    hint.disconnect();
+    var images = demo.querySelectorAll('img');
+    var ready = function () {
+      return Array.prototype.every.call(images, function (img) { return img.complete && img.naturalWidth; });
+    };
+    if (motion.matches && ready() && !demo.matches(':focus-within') && demo.querySelector('input').value === '50') {
+      demo.classList.add('compare-hint');
     }
-  }
+  }, { threshold: 0.45 });
+  var cancelHint = function () {
+    hint.disconnect();
+    demo.classList.remove('compare-hint');
+  };
+  ['pointerdown', 'focusin', 'input'].forEach(function (event) {
+    demo.addEventListener(event, cancelHint, { once: true });
+  });
+  if (motion.addEventListener) motion.addEventListener('change', cancelHint, { once: true });
+  hint.observe(demo);
 })();
