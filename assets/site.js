@@ -117,108 +117,104 @@
     }
   }
 
-  // 3. Interactive Service & Course 1-on-1 Recommender -> Pre-filled WhatsApp CTA
-  var finder = document.querySelector('[data-finder]');
-  if (finder) {
-    var goalSel = finder.querySelector('[data-finder-goal]');
-    var detailSel = finder.querySelector('[data-finder-detail]');
-    var outTitle = finder.querySelector('[data-finder-title]');
-    var outDesc = finder.querySelector('[data-finder-desc]');
-    var outLink = finder.querySelector('[data-finder-wa]');
-
-    var optionsMap = {
-      salon: [
-        {
-          val: 'laminare-sprancene',
-          label: 'Sprâncene rebele, asimetrice sau fără direcție',
-          title: 'Recomandare: Laminare & Arhitectură Sprâncene',
-          desc: 'Așezăm firele în direcția firească, corectăm simetria pe fizionomia ta și hrănim firul fără aspect rigid.',
-          msg: 'Bună, Adela! Aș dori o programare în Pitești pentru laminare și stilizare sprâncene.'
-        },
-        {
-          val: 'rarefiere-mecanica',
-          label: 'Sprâncene prea dese sau fire care se suprapun',
-          title: 'Rarefiere mecanică a sprâncenelor',
-          desc: 'Verificăm unde se suprapun firele și dacă putem reduce densitatea păstrând forma sprâncenelor.',
-          msg: 'Bună, Adela! Aș dori o programare pentru rarefierea mecanică a sprâncenelor.'
-        },
-        {
-          val: 'tonare-vopsit',
-          label: 'Sprâncene prea închise la culoare sau nearmonizate cu părul',
-          title: 'Recomandare: Tonare Chimică Blândă + Vopsire / Colorimetrie',
-          desc: 'Deschidem controlat cu 1 sau 2 tonuri fără decolorare agresivă și armonizăm nuanța sprâncenelor cu părul.',
-          msg: 'Bună, Adela! Aș dori o programare în Pitești pentru tonare și vopsire sprâncene.'
-        },
-        {
-          val: 'korean-lash-lift',
-          label: 'Gene mici, drepte sau lăsate (vreau curbură fără extensii)',
-          title: 'Recomandare: Laminare Gene Tehnica Coreeană (Korean Lash Lift)',
-          desc: 'Ridică genele direct de la bază, cu efect natural care ține până la 7 săptămâni, inclusiv pe gene scurte sau drepte.',
-          msg: 'Bună, Adela! Aș dori o programare în Pitești pentru laminare gene Korean Lash Lift.'
-        },
-        {
-          val: 'stilizare-henna',
-          label: 'Vreau o formă mai definită sau am goluri în sprâncene',
-          title: 'Stilizare și vopsire cu henna sau vopsea chimică',
-          desc: 'Alegem produsul după fir și piele. Pentru goluri, Adela aplică vopseaua fir cu fir. Rezervă 60 de minute.',
-          msg: 'Bună, Adela! Aș dori o programare în Pitești pentru stilizare și vopsit sprâncene.'
-        }
-      ],
-      curs: JSON.parse(finder.dataset.courses).concat([
-        {
-          val: 'curs-colorimetrie',
-          label: 'Am experiență și vreau să stăpânesc Colorimetria, Tonarea & Henna',
-          title: 'Recomandare: Masterclass Individual 1-la-1 Colorimetrie, Tonare & Vopsire',
-          desc: 'Înveți practic deschiderea chimică blândă (tonarea fără decolorare agresivă), corecția asimetriilor și formulele de culoare.',
-          msg: 'Bună, Adela! Vreau detalii despre cursul individual 1-la-1 pe Colorimetrie, Tonare și Vopsire sprâncene.'
-        }
-      ])
-    };
-
-    var populateDetails = function () {
-      var mode = goalSel.value || 'salon';
-      var list = optionsMap[mode] || optionsMap.salon;
-      detailSel.innerHTML = '';
-      list.forEach(function (item, idx) {
-        var opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = item.label;
-        detailSel.appendChild(opt);
+  // Follow links from the homepage straight into the selected syllabus.
+  var offers = document.querySelectorAll('details.offer');
+  var booking = document.querySelectorAll('[data-booking]');
+  if (offers.length && booking.length) {
+    var defaultRequest = booking[0].href;
+    var activeOffer = function () {
+      return Array.from(offers).find(function (item) {
+        if (!item.open) return false;
+        var bounds = item.getBoundingClientRect();
+        return bounds.bottom > 76 && bounds.top < window.innerHeight;
       });
-      renderChoice();
     };
-
-    var renderChoice = function () {
-      var mode = goalSel.value || 'salon';
-      var list = optionsMap[mode] || optionsMap.salon;
-      var chosen = list[Number(detailSel.value) || 0] || list[0];
-      outTitle.textContent = chosen.title;
-      outDesc.textContent = chosen.desc;
-      outLink.href = 'https://wa.me/40785697475?text=' + encodeURIComponent(chosen.msg);
+    var matchBooking = function () {
+      var active = activeOffer();
+      var request = active && active.querySelector('[data-request]');
+      booking.forEach(function (link) {
+        link.href = request ? request.href : defaultRequest;
+      });
     };
+    var openSelection = function () {
+      var item = document.getElementById(location.hash.slice(1));
+      if (!item || !item.matches('details.offer')) return;
+      item.open = true;
+      item.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    offers.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        matchBooking();
+        if (!item.open || !item.getClientRects().length) return;
+        var top = item.getBoundingClientRect().top;
+        if (top < 76 || top > window.innerHeight * .55) item.scrollIntoView({ block: 'start' });
+      });
+    });
+    document.querySelectorAll('.advisor input').forEach(function (input) {
+      input.addEventListener('change', matchBooking);
+    });
+    if ('IntersectionObserver' in window) {
+      var offerObserver = new IntersectionObserver(matchBooking, { rootMargin: '-76px 0px 0px' });
+      offers.forEach(function (item) { offerObserver.observe(item); });
+    }
+    window.addEventListener('hashchange', openSelection);
+    openSelection();
+  }
 
-    goalSel.addEventListener('change', populateDetails);
-    detailSel.addEventListener('change', renderChoice);
-    populateDetails();
+  // Optional mobile review controls. The full set stays visible without JS.
+  var reviewButtons = document.querySelector('.review-controls');
+  if (reviewButtons && document.querySelector('.hero')) {
+    var reviews = document.querySelectorAll('#opinii > article');
+    var mobileReviews = window.matchMedia('(max-width: 740px)');
+    var currentReview = 0;
+    var showReview = function () {
+      reviewButtons.hidden = !mobileReviews.matches;
+      reviews.forEach(function (review, index) {
+        review.hidden = mobileReviews.matches && index !== currentReview;
+      });
+      reviewButtons.querySelector('span').textContent = (currentReview + 1) + ' / ' + reviews.length;
+    };
+    if (reviews.length > 1 && mobileReviews.addEventListener) {
+      reviewButtons.querySelectorAll('button').forEach(function (button, index) {
+        button.addEventListener('click', function () {
+          currentReview = (currentReview + (index ? 1 : -1) + reviews.length) % reviews.length;
+          showReview();
+        });
+      });
+      mobileReviews.addEventListener('change', showReview);
+      showReview();
+    }
   }
 
   // 4. Gallery category filters
   var filterBtns = document.querySelectorAll('[data-filter-btn]');
   var galleryItems = document.querySelectorAll('[data-gallery-cat]');
   if (filterBtns.length && galleryItems.length) {
+    var applyCategory = function (cat) {
+      var selected = Array.from(filterBtns).find(function (btn) { return btn.dataset.filterBtn === cat; });
+      if (!selected) selected = filterBtns[0];
+      filterBtns.forEach(function (btn) {
+        btn.classList.toggle('active', btn === selected);
+        btn.setAttribute('aria-pressed', String(btn === selected));
+      });
+      var total = 0;
+      galleryItems.forEach(function (card) {
+        card.hidden = selected.dataset.filterBtn !== 'all' && selected.dataset.filterBtn !== card.dataset.galleryCat;
+        if (!card.hidden) total++;
+      });
+      document.querySelector('[data-gallery-count]').textContent = total + ' fotografii';
+    };
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var cat = btn.getAttribute('data-filter-btn');
-        filterBtns.forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-          b.setAttribute('aria-pressed', String(b === btn));
-        });
-        galleryItems.forEach(function (card) {
-          var match = cat === 'all' || card.getAttribute('data-gallery-cat') === cat;
-          card.hidden = !match;
-        });
+        var category = btn.dataset.filterBtn;
+        if (btn.classList.contains('active')) return;
+        history.pushState(null, '', location.pathname + location.search + (category === 'all' ? '' : '#' + category));
+        applyCategory(category);
       });
     });
+    var readFilter = function () { applyCategory(location.hash.slice(1)); };
+    window.addEventListener('popstate', readFilter);
+    readFilter();
   }
 
   // 5. Keep the full-size image links usable when native dialogs are unavailable.
@@ -301,6 +297,38 @@
       startPoint = null;
       slot.replaceChildren();
     });
+  }
+
+  // Keep the three arches in sync without a JavaScript frame loop.
+  var demos = document.querySelector('.section-servicii');
+  if (demos && 'IntersectionObserver' in window) {
+    var toggleDemos = demos.querySelector('.demo-toggle');
+    var photos = demos.querySelectorAll('.arch-card-before img');
+    var onScreen = false;
+    var paused = false;
+    var updateDemos = function () {
+      var ready = motion.matches && Array.from(photos).every(function (photo) {
+        return photo.complete && photo.naturalWidth;
+      });
+      demos.classList.toggle('demo-ready', ready);
+      toggleDemos.hidden = !ready;
+      var playing = ready && onScreen && !paused && !document.hidden;
+      demos.style.setProperty('--demo-state', playing ? 'running' : 'paused');
+    };
+    toggleDemos.addEventListener('click', function () {
+      paused = !paused;
+      toggleDemos.classList.toggle('paused', paused);
+      toggleDemos.setAttribute('aria-label', paused ? 'Reia animațiile serviciilor' : 'Pune pe pauză animațiile serviciilor');
+      updateDemos();
+    });
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      updateDemos();
+    }, { threshold: .12 }).observe(demos.querySelector('.arch-cards-grid'));
+    photos.forEach(function (photo) { photo.addEventListener('load', updateDemos); });
+    document.addEventListener('visibilitychange', updateDemos);
+    motion.addEventListener('change', updateDemos);
+    updateDemos();
   }
 
   // 6. Lazy hover B-roll video for Masterclass 1-la-1 card (0 bytes on initial load)
@@ -398,7 +426,7 @@
       card.classList.add('entered');
     });
   }, { threshold: 0.06 });
-  document.querySelectorAll('.arch-card, .academy-col, .reviews-editorial-grid .review-card-google, .ba-card, .post-card, .course').forEach(function (card) {
+  document.querySelectorAll('.arch-card, .academy-col, .reviews-editorial-grid .review-card-google, .ba-card, .post-card').forEach(function (card) {
     reveal.observe(card);
   });
 

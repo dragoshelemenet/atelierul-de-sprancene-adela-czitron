@@ -457,7 +457,7 @@ BLOG_POSTS = [
         "title": "Henna sau vopsea chimică pentru sprâncene? Cum aleg în funcție de fir și piele",
         "meta_title": "Henna sau vopsea chimică pentru sprâncene? | Adela Czitron",
         "meta_desc": "Cum aleg între henna și vopsea chimică în funcție de fir și piele, cum acopăr golurile fir cu fir și cum obțin un efect natural sau grafic.",
-        "hero_img": "vopsire-sprancene-dyed-brows",
+        "hero_img": "procedura-laminare-pieptanare-fire",
         "date": "2026-12-27",
         "read_min": "2 min",
         "excerpt": "Poți avea sprâncene naturale și cu henna? Da. Îți arăt cum aleg produsul după fir și piele și cum schimb efectul prin felul în care aplic culoarea.",
