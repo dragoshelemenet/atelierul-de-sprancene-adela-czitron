@@ -724,7 +724,7 @@ def build_servicii():
         ),
         (
             "Cât timp durează o programare în atelierul din Pitești?",
-            "Pentru stilizare și vopsire cu henna sau vopsea chimică rezervă 60 de minute. Laminarea sprâncenelor durează între 60 și 90 de minute. Pentru laminarea genelor prin tehnica Korean Lash Lift, rezervă între 55 și 65 de minute.",
+            "Stilizarea sprâncenelor durează 45 de minute, iar stilizarea cu vopsire durează 60 de minute. Pentru laminarea sprâncenelor rezervă între 75 și 90 de minute, iar pentru laminarea genelor (Korean Lash Lift), 90 de minute.",
         ),
         (
             "Cum mă programez și cum aflu tariful exact pentru procedura mea?",
@@ -792,7 +792,7 @@ def build_servicii():
           <tr>
             <td><strong>Stilizare și pensat</strong></td>
             <td>Stabilim forma după trăsăturile tale. Acolo unde firele sunt prea dese, putem face și rarefiere mecanică.</td>
-            <td>35-45 min</td>
+            <td>45 min</td>
             <td>3 la 4 săptămâni</td>
           </tr>
           <tr>
@@ -810,13 +810,13 @@ def build_servicii():
           <tr>
             <td><strong>Laminare sprâncene</strong></td>
             <td>Fire rebele sau ondulate care au nevoie de o așezare mai uniformă</td>
-            <td>60-90 min</td>
+            <td>75-90 min</td>
             <td>5 la 7 săptămâni</td>
           </tr>
           <tr>
             <td><strong>Laminare Gene Korean Lash Lift</strong></td>
             <td>Toate tipurile de gene, în special genele mici, drepte sau țepoase care au nevoie de ridicare de la bază</td>
-            <td>55-65 min</td>
+            <td>90 min</td>
             <td>până la 7 săptămâni</td>
           </tr>
         </tbody>
@@ -911,7 +911,7 @@ def build_sprancene():
         ),
         (
             "La cât timp se repetă laminarea sprâncenelor?",
-            "Recomandăm repetarea laminării la un interval de 6 până la 8 săptămâni, iar între timp, la 3 sau 4 săptămâni, putem face o ședință scurtă de curățare, hidratare și reîmprospătare a culorii.",
+            "Las cel puțin 8 săptămâni între două ședințe de laminare a sprâncenelor, ca firele să aibă timp să se regenereze. După 3 sau 4 săptămâni poți reveni pentru pensat, hidratare și reîmprospătarea culorii.",
         ),
     ]
 
@@ -1010,7 +1010,7 @@ def build_sprancene():
       <details class="clean-acc" open>
         <summary>Laminarea sprâncenelor: ordine și volum fără aspect rigid</summary>
         <div class="acc-body">
-          <p>La început pieptăn sprâncenele și mă uit la direcția firelor. Dacă sunt rebele sau ondulate, verific dacă le putem așeza prin laminare. Pentru această programare rezervă între 60 și 90 de minute.</p>
+          <p>La început pieptăn sprâncenele și mă uit la direcția firelor. Dacă sunt rebele sau ondulate, verific dacă le putem așeza prin laminare. Pentru această programare rezervă între 75 și 90 de minute.</p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1029,7 +1029,7 @@ def build_sprancene():
       <details class="clean-acc">
         <summary>Vopsire cu henna sau vopsea chimică</summary>
         <div class="acc-body">
-          <p>Aleg produsul după nevoile firului și ale pielii tale. Cu ambele pot obține un rezultat natural sau grafic. Diferența o face felul în care aplic culoarea. Unde sunt goluri, folosesc tehnica de vopsire fir cu fir.</p>
+          <p>Aleg produsul după nevoile firului și ale pielii tale. Și cu henna pot obține un rezultat foarte natural. În ambele cazuri, efectul natural sau grafic ține de felul în care aplic culoarea. Unde sunt goluri, folosesc tehnica de vopsire fir cu fir.</p>
         </div>
       </details>
     </div>
@@ -1072,7 +1072,7 @@ def build_korean_lash():
     ]
 
     lash_gallery = [
-        ("korean-lash-lift-macro-ochi-verzi", "Curbură uniformă de la rădăcină, detaliu macro"),
+        ("korean-lash-lift-dupa-ochi-caprui", "Curbură de la rădăcină după Korean Lash Lift"),
         ("korean-lash-lift-macro-curbura-radacina", "Separare curată și vopsire intensă a genelor naturale"),
         ("korean-lash-lift-transformare-completa", "Transformare completă înainte și după Korean Lash Lift"),
         ("stilizare-sprancene-gene-ochi-albastri", "Privire luminoasă: sprâncene stilizate și gene laminate"),
@@ -1116,7 +1116,7 @@ def build_korean_lash():
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
         <div class="hero-arch-inner">
-          {render_img("korean-lash-lift-macro-ochi-verzi", "Detaliu macro laminare gene tehnica coreeană Korean Lash Lift Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 330px")}
+          {render_img("korean-lash-lift-macro-curbura-radacina", "Gene ridicate de la rădăcină după Korean Lash Lift în atelierul din Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
     </div>

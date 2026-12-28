@@ -71,7 +71,7 @@ GALLERY_ITEMS = [
         "sub": "Armonizare cu nuanța părului fără decolorare agresivă",
     },
     {
-        "slug": "korean-lash-lift-macro-ochi-verzi",
+        "slug": "korean-lash-lift-dupa-ochi-caprui",
         "cat": "korean-lash",
         "title": "Laminare gene tehnica coreeană (Korean Lash Lift)",
         "sub": "Curbură curată de la baza genelor, efect până la 7 săptămâni",
@@ -292,7 +292,7 @@ BLOG_POSTS = [
         "title": "Laminarea coreeană de gene (Korean Lash Lift): de ce ridică de la bază și genele mici, drepte sau țepoase",
         "meta_title": "Laminare Gene Korean Lash Lift | Ghid Adela Czitron",
         "meta_desc": "Diferența dintre Korean Lash Lift și laminarea clasică: curbură de la bază, efect până la 7 săptămâni și rezultate pe gene scurte sau drepte.",
-        "hero_img": "korean-lash-lift-macro-ochi-verzi",
+        "hero_img": "korean-lash-lift-macro-curbura-radacina",
         "date": "2026-12-27",
         "read_min": "5 min",
         "excerpt": "Ai gene mici, drepte sau crescute în jos pe care bigudiurile clasice abia le ondulează la vârf? Vezi de ce tehnica Korean Lash Lift oferă ridicare de la rădăcină și rezistă până la 7 săptămâni.",
@@ -301,7 +301,7 @@ BLOG_POSTS = [
             ("korean-lash-lift-inainte-profil", "Înainte de procedură: gene naturale drepte, orientate ușor în jos, care ascund lungimea reală."),
             ("korean-lash-lift-dupa-profil", "După Korean Lash Lift: curbură pornită chiar de la baza genelor și alungire vizibilă."),
             ("bigudiuri-silicon-korean-lash-lift", "Bigudiuri anatomice din silicon moale alese în funcție de lungimea genelor și forma pleoapei."),
-            ("korean-lash-lift-macro-curbura-radacina", "Separare curată fir cu fir și luciu sănătos, fără încărcare."),
+            ("korean-lash-lift-dupa-ochi-caprui", "Separare curată fir cu fir și luciu sănătos, fără încărcare."),
         ],
         "sections": [
             (
@@ -514,7 +514,7 @@ BLOG_POSTS = [
         "date": "2026-12-27",
         "read_min": "4 min",
         "excerpt": "Jumătate din frumusețea unei laminări ține de cum este lucrată în atelier, iar cealaltă jumătate de două gesturi mărunte acasă care îți iau 20 de secunde pe zi.",
-        "quick_answer": "În primele 24 de ore după laminarea sprâncenelor evită apa, aburul, transpirația intensă, sauna și produsele uleioase pe zona arcadei. După 24 de ore, piaptănă ușor firele dimineața cu periuța curată și aplică seara un ser hidratant ca firul să rămână elastic timp de 6 până la 8 săptămâni.",
+        "quick_answer": "În primele 24 de ore după laminarea sprâncenelor evită apa, aburul, transpirația intensă, sauna și produsele uleioase pe zona arcadei. După 24 de ore, piaptănă ușor firele dimineața cu periuța curată și aplică seara un ser hidratant ca firul să rămână elastic. Lasă cel puțin 8 săptămâni între două laminări.",
         "figures": [
             ("laminare-sprancene-inainte-blonda", "Înainte de laminare: fire naturale fără o direcție unitară."),
             ("procedura-laminare-pieptanare-fire", "Așezarea firelor în unghi natural în timpul procedurii din atelier."),
@@ -539,7 +539,7 @@ BLOG_POSTS = [
             (
                 "Când revii în atelier pentru întreținere și când refacem laminarea",
                 [
-                    "Ca să ai sprâncene sănătoase an de an, nu repetăm laminarea mai repede de 6 până la 8 săptămâni. În schimb, la jumătatea intervalului, după aproximativ 3 sau 4 săptămâni, poți veni pentru o ședință scurtă de pensat, reîmprospătare a vopselei și tratament profund de hidratare. Arată din nou ca în prima zi, fără să suprasolicităm chimic firul.",
+                    "În atelier repet laminarea sprâncenelor după cel puțin 8 săptămâni, ca firele să aibă timp să se regenereze. După 3 sau 4 săptămâni poți reveni pentru pensat, hidratare și reîmprospătarea culorii.",
                 ],
             ),
         ],
