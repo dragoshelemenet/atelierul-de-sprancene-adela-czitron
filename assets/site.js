@@ -192,4 +192,36 @@
     card.addEventListener('focusin', start);
     card.addEventListener('focusout', stop);
   });
+
+  // 7. Sticky header scroll shadow
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 8. Whisper-soft editorial scroll reveal (respects prefers-reduced-motion)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll('.arch-card, .academy-col, .reviews-editorial-grid .review-card-google, .ba-card, .post-card');
+    if (targets.length) {
+      document.documentElement.classList.add('js-reveal');
+      targets.forEach(function (el, idx) {
+        el.setAttribute('data-reveal', '');
+        el.style.setProperty('--reveal-delay', ((idx % 4) * 65) + 'ms');
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+      targets.forEach(function (el) { io.observe(el); });
+    }
+  }
 })();

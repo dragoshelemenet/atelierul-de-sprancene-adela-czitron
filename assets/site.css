@@ -3062,3 +3062,136 @@ a {
     margin-right: -0.1em;
   }
 }
+
+/* ==========================================================================
+   V34 SIGNATURE ATELIER CRAFT (Proof Strip, Scroll Reveal, Tactile Polish)
+   ========================================================================== */
+/* 1. Thin Architectural Proof Strip directly below Hero */
+.atelier-proof-bar {
+  background: #FAF6F0;
+  border-bottom: 1px solid rgba(216, 199, 183, 0.75);
+}
+
+.atelier-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.atelier-proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 22px;
+  border-left: 1px solid rgba(216, 199, 183, 0.7);
+}
+
+.atelier-proof-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.atelier-proof-item strong {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.atelier-proof-item span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* 2. Refined Sticky Header Elevation on Scroll */
+.site-header {
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(248, 243, 237, 0.98);
+  box-shadow: 0 6px 24px rgba(43, 33, 28, 0.06);
+}
+
+/* 3. Whisper-Soft Editorial Scroll-Reveal Choreography */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Tactile Micro-Interactions (Sliders, Arrows, Hairline Inner Cards) */
+.ba-stage:hover .ba-knob {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 0 0 6px rgba(142, 85, 65, 0.22), 0 6px 18px rgba(43, 33, 28, 0.28);
+}
+
+.ba-knob {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.arch-card-link,
+.section-side-link,
+.post-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease, gap 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.arch-card:hover .arch-card-link,
+.section-side-link:hover,
+.post-link:hover {
+  gap: 8px;
+}
+
+/* Inner-Page Luxury Cohesion (Zero-Pill & Flat Editorial Borders) */
+.page-hero {
+  border-bottom: 1px solid rgba(216, 199, 183, 0.75);
+}
+
+.info-card,
+.price-card,
+.contact-card,
+.finder-box {
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(43, 33, 28, 0.035);
+}
+
+@media (max-width: 960px) {
+  .atelier-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+  .atelier-proof-item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 740px) {
+  .atelier-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 12px 0;
+  }
+  .atelier-proof-item {
+    padding: 2px 12px;
+  }
+  .atelier-proof-item strong {
+    font-size: 0.94rem;
+  }
+  .atelier-proof-item span {
+    font-size: 0.72rem;
+  }
+}
