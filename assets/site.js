@@ -8,11 +8,30 @@
   var navToggle = document.querySelector('[data-nav-toggle]');
   var mainNav = document.querySelector('[data-main-nav]');
   if (navToggle && mainNav) {
+    var setMenu = function (open) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+      mainNav.classList.toggle('open', open);
+    };
     navToggle.addEventListener('click', function () {
-      var expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      mainNav.classList.toggle('open', !expanded);
+      var open = !mainNav.classList.contains('open');
+      setMenu(open);
+      if (open) mainNav.querySelector('a').focus({ preventScroll: true });
     });
+    document.addEventListener('click', function (event) {
+      if (mainNav.classList.contains('open') && !navToggle.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('focusin', function (event) {
+      if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !navToggle.contains(event.target)) setMenu(false);
+    });
+    var compact = window.matchMedia('(max-width: 960px)');
+    if (compact.addEventListener) compact.addEventListener('change', function () { setMenu(false); });
   }
 
   // 2. Interactive Before / After comparison sliders
@@ -118,7 +137,10 @@
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var cat = btn.getAttribute('data-filter-btn');
-        filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
         galleryItems.forEach(function (card) {
           var match = cat === 'all' || card.getAttribute('data-gallery-cat') === cat;
           card.hidden = !match;
@@ -127,36 +149,79 @@
     });
   }
 
-  // 5. Accessible Lightbox for gallery cards (creates <img> lazily on first open so 0 empty <img> in static DOM)
+  // 5. Keep the full-size image links usable when native dialogs are unavailable.
   var lightbox = document.querySelector('[data-lightbox]');
-  if (lightbox) {
-    var lbSlot = lightbox.querySelector('[data-lightbox-slot]');
-    var lbCap = lightbox.querySelector('[data-lightbox-cap]');
-    var lbClose = lightbox.querySelector('[data-lightbox-close]');
-    var lbImg = null;
-    var closeLb = function () {
-      lightbox.hidden = true;
-      if (lbImg) lbImg.removeAttribute('src');
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    var slot = lightbox.querySelector('[data-lightbox-slot]');
+    var caption = lightbox.querySelector('[data-lightbox-cap]');
+    var count = lightbox.querySelector('[data-lightbox-count]');
+    var arrows = lightbox.querySelectorAll('[data-step]');
+    var photos = [];
+    var current = 0;
+    var startPoint = null;
+
+    var showPhoto = function (index) {
+      current = (index + photos.length) % photos.length;
+      var link = photos[current];
+      var picture = new Image();
+      picture.alt = link.querySelector('img').alt;
+      picture.draggable = false;
+      picture.onerror = function () {
+        picture.onerror = null;
+        picture.src = link.querySelector('img').currentSrc;
+      };
+      picture.src = link.href;
+      slot.replaceChildren(picture);
+      count.textContent = (current + 1) + ' / ' + photos.length;
+      caption.textContent = link.dataset.caption;
     };
-    document.querySelectorAll('[data-full-src]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        if (!lbImg) {
-          lbImg = document.createElement('img');
-          lbSlot.appendChild(lbImg);
-        }
-        lbImg.src = el.getAttribute('data-full-src');
-        lbImg.alt = el.getAttribute('data-caption') || 'Lucrare Atelierul de Sprâncene Adela Czitron';
-        lbCap.textContent = el.getAttribute('data-caption') || '';
-        lightbox.hidden = false;
-        lbClose.focus();
+
+    document.querySelectorAll('a.gallery-item').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photos = Array.from(link.closest('.gallery-grid').querySelectorAll('a.gallery-item:not([hidden])'));
+        arrows.forEach(function (button) { button.disabled = photos.length < 2; });
+        showPhoto(photos.indexOf(link));
+        lightbox.showModal();
+        document.documentElement.classList.add('gallery-open');
       });
     });
-    lbClose.addEventListener('click', closeLb);
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLb();
+    arrows.forEach(function (button) {
+      button.addEventListener('click', function () { showPhoto(current + Number(button.dataset.step)); });
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lightbox.hidden) closeLb();
+    lightbox.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || photos.length < 2) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    // A horizontal gesture changes the picture. Leave zoom and vertical scrolling to the browser.
+    slot.addEventListener('touchstart', function (event) {
+      startPoint = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    slot.addEventListener('touchcancel', function () { startPoint = null; });
+    slot.addEventListener('touchend', function (event) {
+      if (!startPoint || photos.length < 2) return;
+      var dx = event.changedTouches[0].clientX - startPoint.clientX;
+      var dy = event.changedTouches[0].clientY - startPoint.clientY;
+      startPoint = null;
+      if (window.visualViewport && window.visualViewport.scale > 1) return;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        showPhoto(current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    lightbox.querySelector('[data-lightbox-close]').addEventListener('click', function () { lightbox.close(); });
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', function () {
+      document.documentElement.classList.remove('gallery-open');
+      startPoint = null;
+      slot.replaceChildren();
     });
   }
 

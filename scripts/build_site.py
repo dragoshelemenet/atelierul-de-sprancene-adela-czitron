@@ -261,6 +261,23 @@ def render_ba_slider(
 </article>"""
 
 
+def render_lightbox():
+    return """<dialog class="lightbox" data-lightbox aria-label="Galerie foto">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span data-lightbox-count></span>
+        <button type="button" class="lightbox-close" data-lightbox-close autofocus>Închide <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="lightbox-stage" data-lightbox-slot></div>
+      <div class="lightbox-controls">
+        <button type="button" data-step="-1" aria-label="Fotografia anterioară">←</button>
+        <div class="lightbox-caption" aria-live="polite" aria-atomic="true" data-lightbox-cap></div>
+        <button type="button" data-step="1" aria-label="Fotografia următoare">→</button>
+      </div>
+    </div>
+  </dialog>"""
+
+
 def render_shell(
     slug_path: str,
     title: str,
@@ -330,7 +347,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=38">
+  <link rel="stylesheet" href="{p}assets/site.css?v=39">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -344,12 +361,12 @@ def render_shell(
           <span class="brand-sub"><span>ATELIERUL</span><span>DE</span><span>SPRÂNCENE</span></span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Meniu principal" data-main-nav>
+      <nav id="main-nav" class="main-nav" aria-label="Meniu principal" data-main-nav>
         {"".join(nav_links)}
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI • PITEȘTI</a>
-        <button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" data-nav-toggle>
+        <button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
@@ -395,15 +412,9 @@ def render_shell(
     <a class="btn btn-primary" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp Rapid</a>
   </div>
 
-  <div class="lightbox" hidden data-lightbox role="dialog" aria-modal="true" aria-label="Vizualizare fotografie">
-    <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" data-lightbox-close>Închide ✕</button>
-      <div data-lightbox-slot></div>
-      <div class="lightbox-caption" data-lightbox-cap></div>
-    </div>
-  </div>
+{render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=9"></script>
+  <script defer src="{p}assets/site.js?v=10"></script>
 </body>
 </html>
 """
@@ -948,10 +959,10 @@ def build_sprancene():
     for m_slug, cap in brow_gallery_slugs:
         full_src = f"../{MANIFEST[m_slug]['1200w']['file']}"
         g_cards.append(
-            f'<div class="gallery-item" data-full-src="{esc(full_src)}" data-caption="{esc(cap)}">'
-            f'<div class="gallery-thumb">{render_img(m_slug, cap, slug, sizes="(max-width: 760px) 46vw, 265px")}</div>'
+            f'<a class="gallery-item" aria-haspopup="dialog" href="{esc(full_src)}" data-caption="{esc(cap)}">'
+            f'<div class="gallery-thumb" aria-hidden="true">{render_img(m_slug, cap, slug, sizes="(max-width: 760px) 46vw, 265px")}</div>'
             f'<div class="gallery-meta"><strong>{esc(cap)}</strong><span>Click pentru mărire</span></div>'
-            f"</div>"
+            f"</a>"
         )
 
     extra = [
@@ -1099,10 +1110,10 @@ def build_korean_lash():
     for m_slug, cap in lash_gallery:
         full_src = f"../{MANIFEST[m_slug]['1200w']['file']}"
         g_cards.append(
-            f'<div class="gallery-item" data-full-src="{esc(full_src)}" data-caption="{esc(cap)}">'
-            f'<div class="gallery-thumb">{render_img(m_slug, cap, slug, sizes="(max-width: 760px) 46vw, 265px")}</div>'
+            f'<a class="gallery-item" aria-haspopup="dialog" href="{esc(full_src)}" data-caption="{esc(cap)}">'
+            f'<div class="gallery-thumb" aria-hidden="true">{render_img(m_slug, cap, slug, sizes="(max-width: 760px) 46vw, 265px")}</div>'
             f'<div class="gallery-meta"><strong>{esc(cap)}</strong><span>Click pentru mărire</span></div>'
-            f"</div>"
+            f"</a>"
         )
 
     extra = [
@@ -1341,22 +1352,22 @@ def build_cursuri():
       <p>Fără săli aglomerate: întâi îți arăt cum așez firele, apoi lucrezi tu, cu mine lângă tine la fiecare pas.</p>
     </div>
     <div class="gallery-grid">
-      <div class="gallery-item" data-full-src="../{MANIFEST['suport-curs-laminare-sprancene-adela']['1200w']['file']}" data-caption="Suport de curs tipărit realizat de Adela Czitron">
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['suport-curs-laminare-sprancene-adela']['1200w']['file']}" data-caption="Suport de curs tipărit realizat de Adela Czitron">
         <div class="gallery-thumb">{render_img("suport-curs-laminare-sprancene-adela", "Suport de curs tipărit în laminarea sprâncenelor Adela Czitron", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>1. Suport de curs tipărit</strong><span>Rămâne al tău pentru recapitulare în salon</span></div>
-      </div>
-      <div class="gallery-item" data-full-src="../{MANIFEST['curs-individual-explicatii-tehnica']['1200w']['file']}" data-caption="Analiza fizionomiei și explicații 1-la-1 pe model">
+      </a>
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-explicatii-tehnica']['1200w']['file']}" data-caption="Analiza fizionomiei și explicații 1-la-1 pe model">
         <div class="gallery-thumb">{render_img("curs-individual-explicatii-tehnica", "Adela Czitron explicând analiza fizionomiei la cursul individual", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>2. Înțelegi logica formei</strong><span>De ce alegem un unghi sau o formulă</span></div>
-      </div>
-      <div class="gallery-item" data-full-src="../{MANIFEST['curs-individual-demonstratie-adela']['1200w']['file']}" data-caption="Demonstrație pas cu pas realizată de Adela Czitron">
+      </a>
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-demonstratie-adela']['1200w']['file']}" data-caption="Demonstrație pas cu pas realizată de Adela Czitron">
         <div class="gallery-thumb">{render_img("curs-individual-demonstratie-adela", "Demonstrație live realizată de trainer Adela Czitron la curs 1-la-1", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>3. Demonstrație aproape de tine</strong><span>Vezi clar poziția mâinii și presiunea corectă</span></div>
-      </div>
-      <div class="gallery-item" data-full-src="../{MANIFEST['curs-individual-practica-cursanta-model']['1200w']['file']}" data-caption="Practică reală pe model asistată pas cu pas">
+      </a>
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-practica-cursanta-model']['1200w']['file']}" data-caption="Practică reală pe model asistată pas cu pas">
         <div class="gallery-thumb">{render_img("curs-individual-practica-cursanta-model", "Cursantă lucrând practic pe model real în timpul cursului individual", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>4. Lucrezi tu pe model real</strong><span>Corectăm împreună pe loc fiecare detaliu</span></div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1382,7 +1393,7 @@ def build_cursuri():
 def build_galerie():
     slug = "galerie/"
     title = "Galerie Înainte & După Sprâncene Pitești | Adela Czitron"
-    desc = "Portofoliu cu 28 de fotografii reale înainte și după din Atelierul de Sprâncene Adela Czitron Pitești: laminare sprâncene, tonare, Korean Lash Lift și cursuri."
+    desc = f"Portofoliu cu {len(GALLERY_ITEMS)} de fotografii reale înainte și după din Atelierul de Sprâncene Adela Czitron Pitești: laminare sprâncene, tonare, Korean Lash Lift și cursuri."
 
     cards = []
     for idx, item in enumerate(GALLERY_ITEMS):
@@ -1390,10 +1401,10 @@ def build_galerie():
         full_src = f"../{MANIFEST[m_slug]['1200w']['file']}"
         cap = f"{item['title']} • {item['sub']}"
         cards.append(
-            f'<div class="gallery-item" data-gallery-cat="{esc(item["cat"])}" data-full-src="{esc(full_src)}" data-caption="{esc(cap)}">'
-            f'<div class="gallery-thumb">{render_img(m_slug, item["title"], slug, priority=(idx < 2), sizes="(max-width: 760px) 46vw, 265px")}</div>'
+            f'<a class="gallery-item" aria-haspopup="dialog" data-gallery-cat="{esc(item["cat"])}" href="{esc(full_src)}" data-caption="{esc(cap)}">'
+            f'<div class="gallery-thumb" aria-hidden="true">{render_img(m_slug, item["title"], slug, priority=(idx < 2), sizes="(max-width: 760px) 46vw, 265px")}</div>'
             f'<div class="gallery-meta"><strong>{esc(item["title"])}</strong><span>{esc(item["sub"])}</span></div>'
-            f"</div>"
+            f"</a>"
         )
 
     body = f"""
@@ -1409,12 +1420,12 @@ def build_galerie():
 
 <section class="section">
   <div class="container">
-    <div class="filter-bar" role="tablist" aria-label="Filtrează lucrările din galerie">
-      <button type="button" class="filter-btn active" data-filter-btn="all">Toate lucrările ({len(GALLERY_ITEMS)})</button>
-      <button type="button" class="filter-btn" data-filter-btn="laminare">Laminare &amp; Stilizare Sprâncene</button>
-      <button type="button" class="filter-btn" data-filter-btn="tonare">Tonare &amp; Colorimetrie</button>
-      <button type="button" class="filter-btn" data-filter-btn="korean-lash">Korean Lash Lift Gene</button>
-      <button type="button" class="filter-btn" data-filter-btn="atelier">Din Atelier &amp; Cursuri 1-la-1</button>
+    <div class="filter-bar" role="group" aria-label="Filtrează lucrările din galerie">
+      <button type="button" class="filter-btn active" aria-pressed="true" data-filter-btn="all">Toate<span class="filter-detail"> lucrările</span> ({len(GALLERY_ITEMS)})</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="laminare"><span class="filter-detail">Laminare &amp; Stilizare </span>Sprâncene</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="tonare">Tonare<span class="filter-detail"> &amp; Colorimetrie</span></button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="korean-lash">Korean Lash Lift<span class="filter-detail"> Gene</span></button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter-btn="atelier"><span class="filter-detail">Din </span>Atelier &amp; Cursuri<span class="filter-detail"> 1-la-1</span></button>
     </div>
     <div class="gallery-grid">
       {"".join(cards)}
