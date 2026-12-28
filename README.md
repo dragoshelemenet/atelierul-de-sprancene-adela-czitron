@@ -2,7 +2,7 @@
 
 Website oficial de prezentare, portofoliu Înainte & După, blog educațional și pagină de înscriere la cursurile fizice individuale 1-la-1 susținute de **Adela Czitron** în Pitești (`Strada Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, 110001 Pitești, jud. Argeș`).
 
-- **Live Preview (GitHub Pages):** https://dragoshelemenet.github.io/atelierul-de-sprancene-adela-czitron/
+- **Site (GitHub Pages)** https://atelieruldesprancene.ro/
 - **Instagram:** [@adela.sprancene.pitesti](https://www.instagram.com/adela.sprancene.pitesti/)
 - **Telefon / WhatsApp:** `0785 697 475`
 

@@ -2,7 +2,7 @@
 """Verified brand facts, real Google Maps reviews, gallery items, FAQs, and blog case studies for Atelierul de Sprâncene Adela Czitron."""
 
 REPO_NAME = "atelierul-de-sprancene-adela-czitron"
-SITE_URL = f"https://dragoshelemenet.github.io/{REPO_NAME}/"
+SITE_URL = "https://atelieruldesprancene.ro/"
 
 BRAND = {
     "name": "Atelierul de Sprâncene Adela Czitron",

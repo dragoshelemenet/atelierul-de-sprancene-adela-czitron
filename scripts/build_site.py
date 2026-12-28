@@ -1828,7 +1828,9 @@ def build_legal_and_404():
 </section>
 """
     e_jld = build_json_ld("", e_title, e_desc, [])
-    (ROOT / "404.html").write_text(render_shell("", e_title, e_desc, e_body, e_jld, noindex=True), encoding="utf-8")
+    # GitHub Pages serves this file at the requested URL, including nested paths.
+    missing_page = render_shell("", e_title, e_desc, e_body, e_jld, noindex=True)
+    (ROOT / "404.html").write_text(missing_page.replace("<head>", '<head>\n  <base href="/">', 1), encoding="utf-8")
 
 
 # ==============================================================================
@@ -1997,7 +1999,7 @@ Sitemap: {SITE_URL}sitemap.xml
 
 Website oficial de prezentare, portofoliu Înainte & După, blog educațional și pagină de înscriere la cursurile fizice individuale 1-la-1 susținute de **Adela Czitron** în Pitești (`{BRAND['full_address']}`).
 
-- **Live Preview (GitHub Pages):** {SITE_URL}
+- **Site (GitHub Pages)** {SITE_URL}
 - **Instagram:** [{BRAND['instagram_handle']}]({BRAND['instagram_url']})
 - **Telefon / WhatsApp:** `{BRAND['phone_display']}`
 
