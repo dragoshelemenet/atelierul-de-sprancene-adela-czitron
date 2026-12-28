@@ -228,7 +228,7 @@ def render_faqs_html(faqs: list, heading: str = "Întrebări frecvente") -> str:
     return (
         '<section class="section section-alt">'
         '<div class="container">'
-        f'<div class="section-header"><span class="eyebrow">RĂSPUNSURI CLARE</span><h2>{esc(heading)}</h2></div>'
+        f'<div class="section-header"><h2>{esc(heading)}</h2></div>'
         f'<div class="details-stack">{"".join(items_html)}</div>'
         "</div></section>"
     )
@@ -328,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=30">
+  <link rel="stylesheet" href="{p}assets/site.css?v=31">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -557,7 +557,6 @@ def build_home():
 <section class="section section-servicii" id="servicii">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">STILIZARE NATURALĂ &amp; TEHNICI DE ULTIMĂ GENERAȚIE</span>
       <h2>Servicii &amp; Specializări</h2>
       <p>Tratamente personalizate pentru sprâncene și gene, adaptate trăsăturilor tale.</p>
     </div>
@@ -669,7 +668,6 @@ def build_home():
 <section class="section section-alt" id="transformari">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">LUCRĂRI REALE DIN ATELIER • FĂRĂ FILTRE</span>
       <h2>Transformări Înainte &amp; După</h2>
       <p>Trage cursorul stânga sau dreapta pe fiecare fotografie ca să vezi diferența reală de formă, ton și curbură.</p>
     </div>
@@ -687,7 +685,6 @@ def build_home():
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">GHIDURI PRACTICE &amp; CAZURI EXPLICATE</span>
       <h2>Din Atelier: Blog &amp; Sfaturi Utile</h2>
       <p>Explicații sincere direct din practica de zi cu zi pentru cliente și viitoare specialiste brow artist.</p>
     </div>

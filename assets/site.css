@@ -2625,3 +2625,56 @@ details.clean-acc[open] summary::after {
     margin-bottom: 28px;
   }
 }
+
+/* ==========================================================================
+   V31 IMPECCABLE CRAFT FLOOR (Browser Surfaces, Optical Type, Exp Motion)
+   ========================================================================== */
+::selection {
+  background: var(--terracotta);
+  color: #FFFDFB;
+}
+
+html {
+  caret-color: var(--terracotta);
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.btn,
+.arch-card-unified,
+.academy-card,
+.post-card {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.quick-answer-box {
+  border-left: 1px solid var(--sand-strong);
+  border: 1px solid var(--sand-strong);
+  border-radius: 8px;
+  background: var(--bg-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
