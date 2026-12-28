@@ -94,24 +94,73 @@
   // Keep the comparison slider gesture separate from choosing a procedure.
   var picker = document.querySelector('.result-picker');
   if (picker) {
-    var examples = picker.nextElementSibling.querySelectorAll('.ba-card');
+    var comparisonGrid = picker.nextElementSibling;
+    var examples = comparisonGrid.querySelectorAll('.ba-card');
     var choices = picker.querySelectorAll('button');
     var smallScreen = window.matchMedia('(max-width: 740px)');
     var activeExample = 0;
+    var inFrame = false;
+    var manual = false;
+
+    // The underline is the timer. Stop it while a visitor compares photos.
+    var updateRotation = function () {
+      var play = smallScreen.matches && motion.matches && inFrame && !manual && !document.hidden;
+      picker.classList.toggle('rotating', play);
+    };
     var displayExamples = function () {
       picker.hidden = !smallScreen.matches;
       examples.forEach(function (example, index) {
-        example.hidden = smallScreen.matches && activeExample !== index;
-        choices[index].setAttribute('aria-pressed', String(activeExample === index));
+        var selected = activeExample === index;
+        example.inert = smallScreen.matches && !selected;
+        example.classList.toggle('current-result', selected);
+        choices[index].setAttribute('aria-pressed', String(selected));
       });
+      updateRotation();
+    };
+    var selectExample = function (index) {
+      if (index === activeExample) return;
+      examples.forEach(function (example, i) {
+        example.classList.toggle('previous-result', i === activeExample);
+      });
+      comparisonGrid.classList.toggle('slide-back', manual && index < activeExample);
+      activeExample = index;
+      displayExamples();
+    };
+    var takeControl = function () {
+      if (!smallScreen.matches) return;
+      manual = true;
+      updateRotation();
     };
     if (choices.length === examples.length && smallScreen.addEventListener) {
       choices.forEach(function (choice, index) {
         choice.addEventListener('click', function () {
-          activeExample = index;
-          displayExamples();
+          takeControl();
+          selectExample(index);
         });
       });
+      picker.addEventListener('animationend', function (event) {
+        if (event.animationName !== 'result-progress' || !picker.classList.contains('rotating')) return;
+        selectExample((activeExample + 1) % examples.length);
+      });
+      [picker, comparisonGrid].forEach(function (area) {
+        area.addEventListener('focusin', takeControl);
+        area.addEventListener('pointerdown', function (event) {
+          if (event.target.closest('input, button')) takeControl();
+        });
+        area.addEventListener('input', takeControl);
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          var entry = entries[entries.length - 1];
+          inFrame = entry.intersectionRatio >= .3;
+          if (!entry.isIntersecting && !comparisonGrid.matches(':focus-within') && !picker.matches(':focus-within')) {
+            manual = false;
+          }
+          updateRotation();
+        }, { threshold: [0, .3] }).observe(comparisonGrid);
+      }
+      document.addEventListener('visibilitychange', updateRotation);
+      motion.addEventListener('change', updateRotation);
       smallScreen.addEventListener('change', displayExamples);
       displayExamples();
     }
@@ -302,25 +351,16 @@
   // Keep the three arches in sync without a JavaScript frame loop.
   var demos = document.querySelector('.section-servicii');
   if (demos && 'IntersectionObserver' in window) {
-    var toggleDemos = demos.querySelector('.demo-toggle');
     var photos = demos.querySelectorAll('.arch-card-before img');
     var onScreen = false;
-    var paused = false;
     var updateDemos = function () {
       var ready = motion.matches && Array.from(photos).every(function (photo) {
         return photo.complete && photo.naturalWidth;
       });
       demos.classList.toggle('demo-ready', ready);
-      toggleDemos.hidden = !ready;
-      var playing = ready && onScreen && !paused && !document.hidden;
+      var playing = ready && onScreen && !document.hidden;
       demos.style.setProperty('--demo-state', playing ? 'running' : 'paused');
     };
-    toggleDemos.addEventListener('click', function () {
-      paused = !paused;
-      toggleDemos.classList.toggle('paused', paused);
-      toggleDemos.setAttribute('aria-label', paused ? 'Reia animațiile serviciilor' : 'Pune pe pauză animațiile serviciilor');
-      updateDemos();
-    });
     new IntersectionObserver(function (entries) {
       onScreen = entries[0].isIntersecting;
       updateDemos();
@@ -421,6 +461,7 @@
       if (!entry.isIntersecting) return;
       var card = entry.target;
       reveal.unobserve(card);
+      if (smallScreen && smallScreen.matches && comparisonGrid.contains(card)) return;
       if (!motion.matches || card.matches(':focus-within, :target')) return;
       card.style.setProperty('--reveal-delay', Math.min(col++, 3) * 55 + 'ms');
       card.classList.add('entered');

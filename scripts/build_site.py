@@ -277,12 +277,22 @@ def render_faqs_html(faqs: list, heading: str = "Întrebări frecvente") -> str:
     )
 
 
+def treatment_icon(name):
+    strokes = {
+        "Laminare": "M2 16Q8 8 21 13M5 13l1-4m3 2 2-5m2 5 3-5m1 5 3-4",
+        "Tonare": "M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8.5 15a3.5 3.5 0 0 0 3.5 3.5",
+        "Gene": "M2 11Q12 20 22 11M5 13l-2 4m6-2-1 5m7-5 1 5m3-7 3 4M3 8Q12 1 21 8",
+    }
+    return f'<svg class="treatment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{strokes[name]}"/></svg>'
+
+
 def render_ba_slider(
     before_slug: str,
     after_slug: str,
     title: str,
     caption: str,
     current_slug: str,
+    treatment: str = "",
 ) -> str:
     img_after = render_img(after_slug, f"După: {title}", current_slug, sizes="(max-width: 760px) 92vw, 360px")
     img_before = render_img(before_slug, f"Înainte: {title}", current_slug, sizes="(max-width: 760px) 92vw, 360px")
@@ -296,7 +306,7 @@ def render_ba_slider(
     <input type="range" class="ba-range" min="5" max="95" value="50" aria-label="Compară înainte și după pentru {esc(title)}">
   </div>
   <div class="ba-caption">
-    <h3>{esc(title)}</h3>
+    <h3>{treatment_icon(treatment) if treatment else ""}{esc(title)}</h3>
     <p>{esc(caption)}</p>
   </div>
 </article>"""
@@ -395,7 +405,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=46">
+  <link rel="stylesheet" href="{p}assets/site.css?v=47">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -466,7 +476,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=15"></script>
+  <script defer src="{p}assets/site.js?v=16"></script>
 </body>
 </html>
 """
@@ -740,15 +750,7 @@ def build_home():
 <section class="section section-servicii" id="servicii">
   <div class="container">
     <div class="section-header section-header-split">
-      <div class="demo-heading">
-        <h2>În atelier</h2>
-        <button type="button" class="demo-toggle" hidden aria-label="Pune pe pauză animațiile serviciilor">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-            <path d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-            <path d="M4 2l10 6-10 6z"/>
-          </svg>
-        </button>
-      </div>
+      <h2>În atelier</h2>
       <a class="section-side-link" href="servicii/">Toate serviciile →</a>
     </div>
     <div class="arch-cards-grid">
@@ -810,14 +812,14 @@ def build_home():
       <a class="section-side-link" href="galerie/">Toată galeria →</a>
     </div>
     <div class="result-picker" role="group" aria-label="Alege procedura" hidden>
-      <button type="button" aria-pressed="true">Laminare</button>
-      <button type="button" aria-pressed="false">Tonare</button>
-      <button type="button" aria-pressed="false">Gene</button>
+      <button type="button" aria-pressed="true">{treatment_icon("Laminare")}Laminare</button>
+      <button type="button" aria-pressed="false">{treatment_icon("Tonare")}Tonare</button>
+      <button type="button" aria-pressed="false">{treatment_icon("Gene")}Gene</button>
     </div>
     <div class="ba-sliders-grid">
-      {render_ba_slider("laminare-sprancene-inainte-blonda", "laminare-sprancene-dupa-blonda", "Laminare și nuanțare", "Așezarea ordonată a firelor și definirea caldă a formei pe păr blond.", slug)}
-      {render_ba_slider("tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa", "Tonare și vopsire", "Corectarea asimetriei și aducerea sprâncenelor în ton cu șuvițele părului.", slug)}
-      {render_ba_slider("korean-lash-lift-inainte-profil", "korean-lash-lift-dupa-profil", "Korean Lash Lift", "Ridicare vizibilă direct de la baza genelor drepte, fără extensii.", slug)}
+      {render_ba_slider("laminare-sprancene-inainte-blonda", "laminare-sprancene-dupa-blonda", "Laminare și nuanțare", "Așezarea ordonată a firelor și definirea caldă a formei pe păr blond.", slug, "Laminare")}
+      {render_ba_slider("tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa", "Tonare și vopsire", "Corectarea asimetriei și aducerea sprâncenelor în ton cu șuvițele părului.", slug, "Tonare")}
+      {render_ba_slider("korean-lash-lift-inainte-profil", "korean-lash-lift-dupa-profil", "Korean Lash Lift", "Ridicare vizibilă direct de la baza genelor drepte, fără extensii.", slug, "Gene")}
     </div>
   </div>
 </section>
