@@ -80,6 +80,39 @@
     openLinkedTour();
   }
 
+  // Keep the first six Instagram covers and their original links without JS.
+  var social = document.getElementById('instagram');
+  if (social) {
+    var expandPosts = social.querySelector('.ig-toggle');
+    var topics = social.querySelector('#ig-topics');
+    var posts = social.querySelectorAll('.ig-post');
+    var previewCount = social.querySelectorAll('.ig-post:not([hidden])').length;
+    var postActions = social.querySelector('.ig-bottom');
+    var showPosts = function (expanded, topic) {
+      expandPosts.setAttribute('aria-expanded', String(expanded));
+      topics.hidden = postActions.hidden = !expanded;
+      topics.querySelectorAll('button').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+      });
+      posts.forEach(function (post, index) {
+        post.hidden = expanded ? topic !== 'all' && post.dataset.topic !== topic : index >= previewCount;
+      });
+    };
+    expandPosts.hidden = false;
+    expandPosts.addEventListener('click', function () {
+      showPosts(topics.hidden, 'all');
+    });
+    topics.addEventListener('click', function (event) {
+      var filter = event.target.closest('button');
+      if (filter) showPosts(true, filter.dataset.topic);
+    });
+    postActions.querySelector('button').addEventListener('click', function () {
+      showPosts(false, 'all');
+      expandPosts.focus({ preventScroll: true });
+      social.scrollIntoView({ block: 'start' });
+    });
+  }
+
   // 2. Interactive Before / After comparison sliders
   document.querySelectorAll('[data-ba-slider]').forEach(function (stage) {
     var input = stage.querySelector('.ba-range');

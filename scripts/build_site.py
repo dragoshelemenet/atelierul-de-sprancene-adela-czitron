@@ -4,6 +4,7 @@ import html
 import json
 from pathlib import Path
 from urllib.parse import quote
+from instagram_posts import COVER_FOCUS, INSTAGRAM_POSTS
 from content_data import COURSES, BLOG_POSTS, BRAND, GALLERY_ITEMS, REAL_REVIEWS, REPO_NAME, SITE_URL
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -405,7 +406,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=47">
+  <link rel="stylesheet" href="{p}assets/site.css?v=48">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -476,7 +477,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=16"></script>
+  <script defer src="{p}assets/site.js?v=17"></script>
 </body>
 </html>
 """
@@ -662,6 +663,50 @@ def service_demo(key, alt):
             <span class="demo-label demo-start">Înainte · simulare</span>
             <span class="demo-label demo-finish">După</span>
           </span>"""
+
+
+def render_instagram():
+    profile = esc(BRAND["instagram_url"])
+    icons = {
+        "reel": '<path fill="currentColor" d="M7 4.7a1 1 0 0 1 1.5-.9l12 7.3a1 1 0 0 1 0 1.8l-12 7.3a1 1 0 0 1-1.5-.9Z"/>',
+        "p": '<rect x="3" y="3" width="14" height="14" rx="3" fill="currentColor"/><path d="M8 21h9a4 4 0 0 0 4-4V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    }
+    tiles = []
+    for index, (post, topic, title) in enumerate(INSTAGRAM_POSTS):
+        kind, code = post.split("/")
+        label = "Reel" if kind == "reel" else "Carusel"
+        crop = f' style="object-position: center {COVER_FOCUS[code]}%"' if code in COVER_FOCUS else ""
+        hidden = " hidden" if index >= 6 else ""
+        tiles.append(f"""<a class="ig-post" data-topic="{topic}" href="{profile}{post}/" target="_blank" rel="noopener noreferrer" aria-label="{label} Instagram · {esc(title)}"{hidden}>
+          <img src="assets/instagram/{code}.webp"{crop} width="460" height="{818 if kind == 'reel' else 575}" loading="lazy" decoding="async" alt="{esc(title)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{icons[kind]}</svg>
+        </a>""")
+    return f"""
+<section id="instagram" aria-labelledby="ig-title">
+  <div class="container">
+    <div class="ig-heading">
+      <a class="ig-profile" href="{profile}" target="_blank" rel="noopener noreferrer">
+        <h2 id="ig-title"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.7" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>Instagram</h2>
+        <span>{esc(BRAND['instagram_handle'])} ↗</span>
+      </a>
+      <button type="button" class="ig-toggle" aria-expanded="false" aria-controls="ig-grid ig-topics" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+        <span>Toate <span class="ig-long">postările </span>({len(tiles)})</span><span>Restrânge</span>
+      </button>
+    </div>
+    <div id="ig-topics" role="group" aria-label="Filtrează postările" hidden>
+      <button type="button" data-topic="all" aria-pressed="true">Toate</button>
+      <button type="button" data-topic="sprancene" aria-pressed="false">Sprâncene</button>
+      <button type="button" data-topic="gene" aria-pressed="false">Gene</button>
+      <button type="button" data-topic="cursuri" aria-pressed="false">Cursuri</button>
+    </div>
+    <div id="ig-grid">{"".join(tiles)}</div>
+    <div class="ig-bottom" hidden>
+      <a href="{profile}" target="_blank" rel="noopener noreferrer">Vezi profilul pe Instagram ↗</a>
+      <button type="button">Restrânge ↑</button>
+    </div>
+  </div>
+</section>"""
 
 
 def build_home():
@@ -868,6 +913,7 @@ def build_home():
 </section>
 
 {render_faqs_html(faqs, "Întrebări frecvente")}
+{render_instagram()}
 """
     jld = build_json_ld(slug, title, desc, [("Acasă", "")], faqs=faqs, include_reviews=True)
     write_page(slug, render_shell(slug, title, desc, body, jld, active_nav=""))

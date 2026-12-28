@@ -1,0 +1,41 @@
+# Newest first. The first six covers form the homepage preview.
+INSTAGRAM_POSTS = [
+    ("reel/Dhc8sXRpLbr", "cursuri", "Ce înveți la cursul individual de laminare"),
+    ("reel/DhSx2LxJOla", "sprancene", "Cum influențează tehnica de aplicare rezultatul vopsirii"),
+    ("reel/DhNQObUJO7Y", "sprancene", "Cum alegi un aspect natural pentru sprâncene"),
+    ("p/DhKyjNwl6x0", "cursuri", "Cum decurge cursul de bază de stilizare, pas cu pas"),
+    ("reel/DhILcbUp2jH", "sprancene", "Cum adaptăm forma și culoarea din fotografia de inspirație"),
+    ("reel/Dg7sbMxpIb7", "gene", "Pot folosi rimel după laminarea genelor?"),
+    ("reel/Dg2a0zSJvsy", "sprancene", "Cum alegi nuanța creionului de sprâncene"),
+    ("reel/DgdCMy7sSxt", "sprancene", "De ce se estompează conturul după câteva zile"),
+    ("reel/DgUpdYUo-r8", "sprancene", "Vopsea lichidă sau cremă?"),
+    ("reel/DgMcqIcolO-", "gene", "Laminarea coreeană pe gene naturale"),
+    ("p/DgFp8iBBvvS", "gene", "Etapele laminării coreene și alegerea bigudiurilor"),
+    ("reel/Df_tQxZBztU", "sprancene", "Produsele folosite la o stilizare completă"),
+    ("reel/Df6f08qI6-X", "cursuri", "Ce poți exersa la un curs individual"),
+    ("reel/Df1QZuYBScQ", "sprancene", "Când alegem să deschidem nuanța firelor"),
+    ("reel/Df1Pzt6IU_P", "sprancene", "Ceară sau ață pentru stilizare?"),
+    ("reel/DfwPVo6Bo8I", "cursuri", "A doua zi de curs și alegerea formulei potrivite"),
+    ("reel/Dfl6CQ_ICL1", "cursuri", "Primul curs de sprâncene fără experiență"),
+    ("reel/Dfh-OxAJExi", "cursuri", "Cum trasăm forma sprâncenelor în prima zi de curs"),
+    ("reel/DfgyZAOpXin", "cursuri", "Ce să întrebi înainte de înscriere"),
+    ("reel/DfRojgzJLvv", "sprancene", "Henna sau vopsea pentru sprâncene?"),
+    ("reel/DfHm5vypno4", "sprancene", "De ce măsurăm înainte de pensat"),
+    ("reel/DfCLiqFoPrg", "sprancene", "Când este suficientă o stilizare fără laminare"),
+    ("reel/De1DSA5JuBb", "cursuri", "Cât contează talentul când înveți să stilizezi sprâncene"),
+    ("reel/DezP_fdMM4n", "sprancene", "Sprâncene mai închise decât părul"),
+    ("reel/DembCt6Jql-", "cursuri", "Prima clientă după terminarea cursului"),
+    ("reel/DeYdqTvIkTJ", "gene", "Korean Lash Lift înainte și după"),
+    ("reel/DeWzwANCKUQ", "gene", "Laminarea coreeană și tehnica clasică"),
+    ("reel/DePDmMqATRe", "sprancene", "Cum corectăm asimetria sprâncenelor"),
+    ("reel/DeHDvDFI8u4", "sprancene", "Când sprâncenele au fost pensate prea subțire"),
+    ("reel/Dd_8oncIXHI", "sprancene", "Ce să eviți imediat după laminarea sprâncenelor"),
+]
+
+# Vertical focus for tall covers with lettering near the top or bottom.
+COVER_FOCUS = {
+    "Dg7sbMxpIb7": 67, "DgMcqIcolO-": 62, "Df6f08qI6-X": 31,
+    "Dfl6CQ_ICL1": 44, "Dfh-OxAJExi": 36, "DfHm5vypno4": 30,
+    "DfCLiqFoPrg": 37, "DezP_fdMM4n": 37, "DeWzwANCKUQ": 37,
+    "DePDmMqATRe": 63, "DeHDvDFI8u4": 36,
+}
