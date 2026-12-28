@@ -477,7 +477,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=17"></script>
+  <script defer src="{p}assets/site.js?v=18"></script>
 </body>
 </html>
 """
@@ -651,7 +651,7 @@ def service_demo(key, alt):
     )
     return f"""<span class="service-demo" aria-hidden="true">
             <svg viewBox="0 0 500 480" preserveAspectRatio="none" fill="none">{lines}</svg>
-            <img class="demo-before" src="assets/images/card-arch-{key}-inainte.webp" width="560" height="658" alt="{esc(alt)}" loading="lazy" decoding="async">
+            <img class="demo-before" src="assets/images/card-arch-{key}-inainte.webp" width="560" height="658" alt="{esc(alt)}" loading="eager" fetchpriority="low" decoding="async">
             <svg class="demo-blade" viewBox="0 0 500 480" preserveAspectRatio="none">
               <defs><linearGradient id="sweep-{key}">
                 <stop stop-color="white" stop-opacity="0"/>

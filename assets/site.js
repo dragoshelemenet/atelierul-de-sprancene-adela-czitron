@@ -384,21 +384,30 @@
   // Keep the three arches in sync without a JavaScript frame loop.
   var demos = document.querySelector('.section-servicii');
   if (demos && 'IntersectionObserver' in window) {
-    var photos = demos.querySelectorAll('.arch-card-before img');
     var onScreen = false;
     var updateDemos = function () {
-      var ready = motion.matches && Array.from(photos).every(function (photo) {
-        return photo.complete && photo.naturalWidth;
-      });
-      demos.classList.toggle('demo-ready', ready);
-      var playing = ready && onScreen && !document.hidden;
+      var playing = motion.matches && onScreen && !document.hidden;
       demos.style.setProperty('--demo-state', playing ? 'running' : 'paused');
     };
+    // A clipped "before" image must load before its wipe can begin. Each
+    // pair becomes ready independently so one slow photo cannot block all three.
+    demos.querySelectorAll('.arch-card-before').forEach(function (card) {
+      var photos = Array.from(card.querySelectorAll('img'));
+      var checkPair = function () {
+        card.classList.toggle('demo-ready', photos.every(function (photo) {
+          return photo.complete && photo.naturalWidth > 0;
+        }));
+      };
+      photos.forEach(function (photo) {
+        photo.addEventListener('load', checkPair);
+        photo.addEventListener('error', checkPair);
+      });
+      checkPair();
+    });
     new IntersectionObserver(function (entries) {
-      onScreen = entries[0].isIntersecting;
+      onScreen = entries[entries.length - 1].isIntersecting;
       updateDemos();
-    }, { threshold: .12 }).observe(demos.querySelector('.arch-cards-grid'));
-    photos.forEach(function (photo) { photo.addEventListener('load', updateDemos); });
+    }).observe(demos.querySelector('.arch-cards-grid'));
     document.addEventListener('visibilitychange', updateDemos);
     motion.addEventListener('change', updateDemos);
     updateDemos();
