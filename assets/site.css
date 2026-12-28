@@ -221,41 +221,30 @@ h1, h2, h3, .serif {
   flex-shrink: 0;
 }
 
+/* Both lines share the same visible edges, including each font's side bearings. */
 .brand-text {
-  display: inline-flex;
-  flex-direction: column;
-  width: fit-content;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  line-height: 1.05;
-  color: var(--ink);
+  display: inline-grid;
+  grid-template-columns: max-content;
   white-space: nowrap;
-  margin-right: -0.05em;
 }
-
+.brand-name {
+  font: 400 1.18rem/1.05 var(--font-display);
+  letter-spacing: .05em;
+  color: var(--ink);
+  margin-inline: -.042em -.092em;
+}
 .brand-sub {
-  font-family: var(--font-sans);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  --tracking: .18em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 .56rem/1.65 var(--font-sans);
+  letter-spacing: var(--tracking);
   color: var(--terracotta);
   margin-top: 4px;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
 }
-
-.brand-sub span:last-child {
-  margin-right: -0.08em;
-}
+.brand-sub span:first-child { margin-inline-start: -.011em; }
+.brand-sub span:last-child { margin-inline-end: calc(-.028em - var(--tracking)); }
 
 .main-nav {
   display: flex;
@@ -1687,13 +1676,7 @@ html.gallery-open { overflow: hidden; }
   .brand-name {
     font-size: 1.04rem;
   }
-  .brand-sub {
-    font-size: 0.5rem;
-    letter-spacing: 0.06em;
-  }
-  .brand-sub span:last-child {
-    margin-right: -0.06em;
-  }
+  .brand-sub { font-size: .5rem; }
   .header-cta-desktop {
     display: none;
   }
@@ -3069,14 +3052,6 @@ a {
   letter-spacing: 0.01em;
 }
 
-.brand-sub {
-  letter-spacing: 0.13em;
-}
-
-.brand-sub span:last-child {
-  margin-right: -0.13em;
-}
-
 .post-card-body h3 {
   font-size: 1.24rem;
   line-height: 1.28;
@@ -3092,15 +3067,6 @@ a {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 0.9rem;
-}
-
-@media (max-width: 740px) {
-  .brand-sub {
-    letter-spacing: 0.1em;
-  }
-  .brand-sub span:last-child {
-    margin-right: -0.1em;
-  }
 }
 
 /* ==========================================================================
@@ -3229,12 +3195,12 @@ a {
   @keyframes atelier-photo {
     from { opacity: .1; scale: .98; }
   }
-  .lightbox[open] .lightbox-stage img { animation: atelier-photo .24s var(--atelier-ease); }
+  .lightbox[open] .lightbox-stage > :is(img, .eye-pair) { animation: atelier-photo .24s var(--atelier-ease); }
   .lightbox button { transition: background-color .18s ease; }
   .nav-toggle line { transition: transform .22s var(--atelier-ease), opacity .14s ease; }
   @media (hover: hover) and (pointer: fine) {
-    .gallery-thumb img { transition: scale .55s var(--atelier-ease); }
-    .gallery-item:hover .gallery-thumb img { scale: 1.035; }
+    .gallery-thumb > :is(img, .eye-pair) { transition: scale .55s var(--atelier-ease); }
+    .gallery-item:hover .gallery-thumb > :is(img, .eye-pair) { scale: 1.035; }
   }
 }
 
@@ -3552,14 +3518,37 @@ a {
   gap: clamp(32px, 6vw, 90px);
   align-items: center;
 }
-.training-feature > img {
-  width: 100%;
+.training-film {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 4 / 5;
-  height: auto;
-  object-fit: cover;
-  object-position: center 38%;
   border-radius: 48% 48% 5px 5px / 39% 39% 5px 5px;
 }
+.training-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+.training-film button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #fffaf3;
+  background: #291c16b8;
+  border-radius: 50%;
+  border: 1px solid #fffaf375;
+  cursor: pointer;
+}
+.training-film button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.training-film .pause-icon, .training-film .is-playing .play-icon { display: none; }
+.training-film .is-playing .pause-icon { display: block; }
 .training-feature .eyebrow { color: #e4b79e; }
 .training-feature p { color: #e3d5ca; margin: 14px 0 24px; }
 .training-list { margin-bottom: 24px; }
@@ -3673,7 +3662,7 @@ details.clean-acc[open] summary::after { color: var(--terracotta); background: t
   .arch-card-unified .arch-card-title { font-size: .88rem; line-height: 1.32; }
   .arch-card-unified .arch-card-body { padding-top: 8px; }
   .training-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .training-feature > img { aspect-ratio: 16 / 9; border-radius: 4px; object-position: center 40%; }
+  .training-film { aspect-ratio: 1; border-radius: 4px; }
   .training-feature p { margin: 10px 0 18px; font-size: .94rem; }
   .training-list a { padding-block: 12px; }
   .training-list { margin-bottom: 18px; }
@@ -3720,4 +3709,71 @@ details.clean-acc[open] summary::after { color: var(--terracotta); background: t
 }
 @media (max-width: 515px) {
   .filter-bar { max-width: 310px; margin-inline: auto; gap: 0 28px; }
+}
+
+/* One rigid crop per client on both sides of the comparison. */
+.portrait-lamination img {
+  transform-origin: 0 0;
+  transform: translate(50%, 36.5%) rotate(7.5deg) scale(1.31) translate(-52.5%, -33.5%);
+}
+.portrait-tint img {
+  transform-origin: 0 0;
+  transform: translate(50%, 36.5%) rotate(-2.6deg) scale(1.47) translate(-49.5%, -50.2%);
+}
+
+/* Keep offsets relative to the original photograph at every card ratio. */
+.eye-pair {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.eye-source {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.eye-pair .eye-source img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.eye-right {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+  mask-image: linear-gradient(transparent var(--start), black calc(var(--start) + 2%),
+                              black max(59%, calc(var(--end) - var(--fade, 9%))), transparent var(--end));
+}
+/* The gap between this neckline and its printed label is narrow. */
+.caption-collar { --fade: 1.5%; }
+.cropped-pair .eye-right { mask-image: none; }
+.cropped-pair .eye-source {
+  transform: translate(-50%, -50%) scale(var(--trim)) translateY(calc(var(--offset) / -2));
+}
+.eye-right img { transform: translateY(var(--offset)); }
+.article-figure .eye-pair { height: auto; aspect-ratio: 4 / 5; }
+.hero-arch-inner .eye-source { width: 103%; }
+/* Keep the original lettering in frame on wide editorial covers. */
+.post-card-img .eye-source { top: 55%; }
+.post-card-img .portrait-lamination .eye-source { top: 61%; }
+.post-card-img .caption-top .eye-source { top: 80%; }
+.post-card-img .caption-middle .eye-source { top: 46%; }
+.post-card-img .cropped-pair .eye-source { transform: translate(-50%, -50%); }
+@media (max-width: 740px) {
+  .journal-preview .post-card-img .eye-source { top: 50%; }
+  .journal-preview .post-card-img .cropped-pair .eye-source {
+    transform: translate(-50%, -50%) scale(var(--trim)) translateY(calc(var(--offset) / -2));
+  }
+}
+.lightbox-stage:has(.eye-pair) { container-type: size; display: grid; place-items: center; }
+.lightbox-stage .eye-pair {
+  width: min(100%, 100cqh * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
 }

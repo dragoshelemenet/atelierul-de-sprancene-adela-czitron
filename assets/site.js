@@ -235,15 +235,21 @@
     var showPhoto = function (index) {
       current = (index + photos.length) % photos.length;
       var link = photos[current];
-      var picture = new Image();
-      picture.alt = link.querySelector('img').alt;
-      picture.draggable = false;
-      picture.onerror = function () {
-        picture.onerror = null;
-        picture.src = link.querySelector('img').currentSrc;
-      };
-      picture.src = link.href;
-      slot.replaceChildren(picture);
+      var pair = link.querySelector('.eye-pair');
+      var enlarged = pair ? pair.cloneNode(true) : new Image();
+      var layers = pair ? enlarged.querySelectorAll('img') : [enlarged];
+      layers.forEach(function (img) {
+        img.removeAttribute('srcset');
+        img.loading = 'eager';
+        img.alt = link.querySelector('img').alt;
+        img.draggable = false;
+        img.onerror = function () {
+          img.onerror = null;
+          img.src = link.querySelector('img').currentSrc;
+        };
+        img.src = link.href;
+      });
+      slot.replaceChildren(enlarged);
       count.textContent = (current + 1) + ' / ' + photos.length;
       caption.textContent = link.dataset.caption;
     };
@@ -326,6 +332,48 @@
     card.addEventListener('focusin', start);
     card.addEventListener('focusout', stop);
   });
+
+  // The full course demonstration plays in view. A visitor's pause takes priority.
+  var film = document.querySelector('.training-film video');
+  if (film) {
+    var toggleFilm = film.parentElement.querySelector('button');
+    var inView = !('IntersectionObserver' in window);
+    var manualPlay = null;
+    film.muted = true;
+    film.controls = false;
+    toggleFilm.hidden = false;
+    var reflectPlayback = function () {
+      toggleFilm.classList.toggle('is-playing', !film.paused);
+      toggleFilm.setAttribute('aria-label', film.paused ? 'Redă demonstrația' : 'Pauză demonstrație');
+    };
+    var syncFilm = function () {
+      var shouldPlay = manualPlay === null ? motion.matches && 'IntersectionObserver' in window : manualPlay;
+      if (!inView || document.hidden || !shouldPlay) {
+        film.pause();
+      } else if (film.paused) {
+        var request = film.play();
+        if (request) request.catch(reflectPlayback);
+      }
+    };
+    film.addEventListener('play', reflectPlayback);
+    film.addEventListener('pause', reflectPlayback);
+    toggleFilm.addEventListener('click', function () {
+      manualPlay = film.paused;
+      if (manualPlay) inView = true;
+      syncFilm();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].intersectionRatio >= 0.2;
+        syncFilm();
+      }, { threshold: [0, 0.2] }).observe(film);
+    }
+    document.addEventListener('visibilitychange', syncFilm);
+    if (motion.addEventListener) motion.addEventListener('change', function () {
+      if (manualPlay !== false) manualPlay = null;
+      syncFilm();
+    });
+  }
 
   // 7. Sticky header scroll shadow
   var header = document.querySelector('.site-header');

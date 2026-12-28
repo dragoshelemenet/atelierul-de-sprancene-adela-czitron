@@ -36,6 +36,30 @@ def href_to(target_slug: str, current_slug: str) -> str:
     return f"{p}{target_slug}"
 
 
+PORTRAIT_CROPS = {
+    "laminare-sprancene-inainte-blonda": "lamination",
+    "laminare-sprancene-dupa-blonda": "lamination",
+    "tonare-vopsire-sprancene-inainte": "tint",
+    "tonare-vopsire-sprancene-dupa": "tint",
+}
+
+# Vertical offset of the right-hand portrait as a percentage of the source
+# height. Keep lettering that spans the two portraits in its original place.
+PAIR_CROPS = {
+    # slug: (offset, start of photo area, end of photo area)
+    "tonare-mecanica-si-chimica-sprancene": (1.9, 0, 100),
+    "tonare-asimetrie-sprancene-before-after": (-5.1, 0, 100),
+    "armonizare-sprancene-satena-before-after": (-8.7, 0, 78),
+    "vopsire-sprancene-dyed-brows": (-6.7, 24, 72),
+    "korean-lash-lift-transformare-completa": (2, 0, 62),
+    "tonare-chimica-rezultat-natural": (1.9, 0, 77),
+    "stilizare-sprancene-blonda-before-after": (1.7, 0, 78),
+    "simetrie-sprancene-stilizare-pitesti": (1.2, 0, 78),
+    "corectie-forma-sprancene-pitesti": (-1.6, 0, 78),
+    "stilizare-sprancene-gene-ochi-albastri": (1.1, 0, 68),
+}
+
+
 def render_img(
     media_slug: str,
     alt: str,
@@ -53,9 +77,30 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
-    return (
+    image = (
         f'<img src="{esc(src)}" srcset="{esc(srcset)}" sizes="{esc(sizes)}" '
         f'width="{s760["w"]}" height="{s760["h"]}" alt="{esc(alt)}" {load_attr}{cls_attr}>'
+    )
+    if media_slug in PORTRAIT_CROPS:
+        crop = PORTRAIT_CROPS[media_slug]
+        return f'<span class="eye-pair portrait-{crop}" style="--ratio:.8"><span class="eye-source">{image}</span></span>'
+    if media_slug not in PAIR_CROPS:
+        return image
+    offset, start, end = PAIR_CROPS[media_slug]
+    ratio = s760["w"] / s760["h"]
+    # Trim the newly exposed strip on pairs with no printed labels.
+    pair_class = "eye-pair cropped-pair" if end == 100 else "eye-pair"
+    if media_slug == "armonizare-sprancene-satena-before-after":
+        pair_class += " caption-collar"
+    if media_slug == "vopsire-sprancene-dyed-brows":
+        pair_class += " caption-top"
+    if media_slug == "korean-lash-lift-transformare-completa":
+        pair_class += " caption-middle"
+    trim = 1 / (1 - abs(offset) / 100) + .008 if end == 100 else 1
+    duplicate = image.replace("<img ", '<img aria-hidden="true" ', 1)
+    return (
+        f'<span class="{pair_class}" style="--ratio:{ratio:.6f};--trim:{trim:.4f};--offset:{offset}%;--start:{start}%;--end:{end}%">'
+        f'<span class="eye-source">{image}<span class="eye-right">{duplicate}</span></span></span>'
     )
 
 
@@ -346,7 +391,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=43">
+  <link rel="stylesheet" href="{p}assets/site.css?v=44">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -415,7 +460,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=13"></script>
+  <script defer src="{p}assets/site.js?v=14"></script>
 </body>
 </html>
 """
@@ -655,7 +700,15 @@ def build_home():
 <section class="section section-espresso" id="academie">
   <div class="container">
     <div class="training-feature">
-      {render_img("curs-individual-demonstratie-adela", "Adela demonstrează tehnica pe model la cursul individual", slug, sizes="(max-width: 740px) 94vw, 450px")}
+      <div class="training-film">
+        <video id="training-video" src="assets/video/cursuri-1-la-1-hover.mp4?v=2" poster="{MANIFEST['curs-individual-demonstratie-adela']['760w']['file']}?v=6" muted playsinline loop controls preload="none" aria-label="Adela demonstrează tehnica pe model la cursul individual"></video>
+        <button type="button" aria-controls="training-video" aria-label="Redă demonstrația" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="play-icon" d="M7 4v16l13-8Z"/>
+            <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          </svg>
+        </button>
+      </div>
       <div>
         <span class="eyebrow">Academie • Pitești</span>
         <h2>Cursuri individuale</h2>
