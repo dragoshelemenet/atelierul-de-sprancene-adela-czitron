@@ -3,7 +3,8 @@
 import html
 import json
 from pathlib import Path
-from content_data import BLOG_POSTS, BRAND, GALLERY_ITEMS, REAL_REVIEWS, REPO_NAME, SITE_URL
+from urllib.parse import quote
+from content_data import COURSES, BLOG_POSTS, BRAND, GALLERY_ITEMS, REAL_REVIEWS, REPO_NAME, SITE_URL
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encoding="utf-8"))
@@ -329,7 +330,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=36">
+  <link rel="stylesheet" href="{p}assets/site.css?v=37">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -402,7 +403,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=7"></script>
+  <script defer src="{p}assets/site.js?v=8"></script>
 </body>
 </html>
 """
@@ -414,15 +415,32 @@ def write_page(slug_path: str, content: str):
     out_file.write_text(content, encoding="utf-8")
 
 
+def course_price(course):
+    return f"{course['price']:,} lei".replace(",", ".")
+
+
+def course_message(course):
+    return f"Bună, Adela! Ce date ai disponibile pentru cursul individual «{course['name']}» în Pitești?"
+
+
 def render_finder_widget() -> str:
-    return """<section class="section">
+    choices = [
+        {
+            "label": course["label"],
+            "title": course["name"],
+            "desc": f"{course['duration']} • {course['hours']} • {course_price(course)}. {course['summary']}",
+            "msg": course_message(course),
+        }
+        for course in COURSES
+    ]
+    return f"""<section class="section">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">ALEGE POTRIVIT PENTRU TINE</span>
       <h2>Ce procedură sau curs ți se potrivește?</h2>
       <p>Selectează ce îți dorești și primești pe loc recomandarea din atelier împreună cu mesajul pregătit pentru WhatsApp.</p>
     </div>
-    <div class="finder-box" data-finder>
+    <div class="finder-box" data-finder data-courses="{esc(json.dumps(choices, ensure_ascii=False))}">
       <div class="finder-grid">
         <div class="finder-field">
           <label for="finder-goal">1. Ce te interesează în atelier?</label>
@@ -635,32 +653,32 @@ def build_home():
     <div class="section-header section-header-split">
       <div>
         <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
-        <p>Formare profesională individuală, 100% fizică în Pitești, cu practică pe model real.</p>
+        <p>Lucrăm 1-la-1 în atelierul din Pitești. Stabilim împreună data cursului.</p>
       </div>
       <a class="section-side-link section-side-link-light" href="cursuri-academie/">Vezi detaliile academiei →</a>
     </div>
     <div class="academy-editorial-split">
       <article class="academy-col">
-        <span class="academy-pill-tag">Formare Individuală • Model Real</span>
-        <h3>Curs de bază pentru sprâncene și gene</h3>
-        <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
+        <span class="academy-pill-tag">Curs de bază • 2 zile • 1.750 lei</span>
+        <h3>Stilizarea sprâncenelor de la A la Z</h3>
+        <p>Primești suportul tipărit cu două săptămâni înainte de curs. În atelier lucrezi pe câte două modele în fiecare zi.</p>
         <ul class="academy-checks">
-          <li>Arhitectură, pensat și rarefiere mecanică</li>
-          <li>Colorimetrie, vopsire cu henna sau vopsea chimică și laminare</li>
-          <li>Suport de curs tipărit și mentorat 1-la-1</li>
+          <li>Prima zi include măsurători, mapping și pensat</li>
+          <li>A doua zi exersezi vopsirea și corecția formei</li>
+          <li>Materiale incluse și diplomă de participare</li>
         </ul>
-        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă →</a>
+        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Vezi programa pe zile →</a>
       </article>
       <article class="academy-col">
-        <span class="academy-pill-tag">Nivel Avansat • 1-la-1</span>
-        <h3>Masterclass Perfecționare Trainer</h3>
-        <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat pe tema aleasă.</p>
+        <span class="academy-pill-tag">Cursuri de laminare • 1 sau 2 zile</span>
+        <h3>Laminare sprâncene și Korean Lash Lift</h3>
+        <p>Poți alege un singur curs sau le poți urma pe amândouă. Fiecare zi include teorie, demonstrație și practică.</p>
         <ul class="academy-checks">
-          <li>Deschidere chimică blândă (tonare)</li>
-          <li>Korean Lash Lift pentru gene dificile</li>
-          <li>Sesiune adaptată exact pe nevoile tale</li>
+          <li>Laminare sprâncene • 1 zi • 950 lei</li>
+          <li>Laminare gene (Korean Lash Lift) • 1 zi • 950 lei</li>
+          <li>Pachet gene și sprâncene • 2 zile • 1.750 lei</li>
         </ul>
-        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#masterclass-perfectionare">Află programa completă →</a>
+        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-laminare-sprancene">Vezi cursurile de laminare →</a>
       </article>
     </div>
     <div class="academy-espresso-foot">
@@ -1204,130 +1222,113 @@ def build_korean_lash():
 # ==============================================================================
 # 5. CURSURI ACADEMIE 1-LA-1 (/cursuri-academie/)
 # ==============================================================================
+def render_course(course):
+    topics = "".join(
+        f"<h4>{esc(title)}</h4><ul>" + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>"
+        for title, items in course["topics"]
+    )
+    wa = f"{BRAND['whatsapp_url']}?text={quote(course_message(course))}"
+    return f"""
+      <article class="academy-card course" id="{course['id']}">
+        <div>
+          <span class="post-tag">{esc(course['type'])}</span>
+          <h3>{esc(course['name'])}</h3>
+          <div class="course-facts">
+            <span>{course['duration']} • {course['hours']}</span>
+            <strong>{course_price(course)}</strong>
+          </div>
+          <p>{esc(course['summary'])}</p>
+          <details class="clean-acc">
+            <summary>Vezi programa</summary>
+            <div class="acc-body">{topics}</div>
+          </details>
+        </div>
+        <div><a class="btn btn-primary" href="{esc(wa)}" target="_blank" rel="noopener noreferrer"
+          aria-label="Întreabă pe WhatsApp despre datele pentru {esc(course['name'])}">Verifică datele pe WhatsApp</a></div>
+      </article>"""
+
+
 def build_cursuri():
     slug = "cursuri-academie/"
     title = "Cursuri Sprâncene & Laminare Pitești 1-la-1 | Adela Czitron"
-    desc = "Curs de bază 1-la-1 în Pitești cu Adela Czitron. Înveți stilizare, rarefiere mecanică, colorimetrie, vopsire și laminare pe model real."
+    desc = "Cursuri individuale în Pitești cu Adela Czitron. Stilizare sprâncene în două zile, laminare sprâncene sau Korean Lash Lift. Vezi programa, orele și prețurile."
     faqs = [
         (
             "Cursurile se țin în grup sau individual?",
-            "Toate cursurile din atelier sunt 100% individuale (1-la-1). Lucrez cu o singură cursantă odată, astfel încât toată atenția mea să fie pe mâna ta, pe întrebările tale și pe înțelegerea fiecărui pas.",
+            "Lucrez cu o singură cursantă la fiecare curs. Ne întâlnim în atelierul din Pitești, pe strada Ana Ipătescu nr. 2.",
         ),
         (
-            "Ce include practica la cursul fizic din Pitești?",
-            "Primești suportul de curs tipărit, parcurgem teoria aplicată pe fizionomii, urmărești demonstrația făcută de mine pas cu pas, iar apoi lucrezi tu pe model real cu mine lângă tine la fiecare ajustare.",
+            "Cum mă pregătesc pentru cursul de bază?",
+            "Poți începe de la zero. Îți trimit suportul tipărit cu două săptămâni înainte, ca să te familiarizezi cu termenii. Apoi lucrăm două zile în atelier, pe câte două modele pe zi. Asigur toate materialele.",
         ),
         (
-            "Dacă am deja experiență, pot alege doar o anumită tehnică la perfecționare?",
-            "Da. Dacă lucrezi deja în domeniu, nu repetăm ce stăpânești, ci alegi exact tema pe care vrei să o aprofundezi: arhitectură și stilizare, colorimetrie și tonare chimică, Henna Brows, laminare sprâncene sau Korean Lash Lift.",
+            "Cât costă cursurile individuale?",
+            "Cursul de bază pentru stilizarea sprâncenelor costă 1.750 lei pentru două zile. Laminarea sprâncenelor și Korean Lash Lift sunt cursuri separate, de câte o zi, la 950 lei fiecare. Pachetul cu ambele cursuri de laminare costă 1.750 lei pentru două zile.",
         ),
         (
-            "Cum aflu prețul și datele disponibile pentru cursul individual?",
-            "Scrie-mi cuvântul CURS pe WhatsApp la 0785 697 475 și spune-mi dacă ești la început sau cauți perfecționare. Îți trimit structura completă, tariful variantei tale și alegem împreună zilele potrivite.",
+            "Cum aleg data cursului?",
+            "Scrie-mi pe WhatsApp la 0785 697 475 ce curs te interesează și când ai putea veni. Stabilim împreună zilele în funcție de programul tău și de locurile disponibile în atelier.",
         ),
     ]
 
-    extra = [
-        {
+    extra = []
+    for course in COURSES:
+        url = f"{SITE_URL}{slug}#{course['id']}"
+        extra.append({
             "@type": "Course",
-            "@id": f"{SITE_URL}{slug}#curs-baza-schema",
-            "name": "Curs Fizic Individual 1-la-1 de Bază: Stilizare și Laminare Sprâncene Pitești",
-            "description": "Formare individuală 1-la-1 pentru începătoare în Pitești: arhitectură pe fizionomie, pensat, rarefiere mecanică, colorimetrie, vopsire cu henna sau vopsea chimică și laminare sprâncene pe model real.",
+            "@id": url + "-schema",
+            "url": url,
+            "name": course["name"],
+            "description": course["summary"],
             "provider": {"@id": f"{SITE_URL}#salon"},
-            "instructor": {"@id": f"{SITE_URL}#adela-czitron"},
             "inLanguage": "ro",
+            "offers": {"@type": "Offer", "price": course["price"], "priceCurrency": "RON", "url": url},
             "hasCourseInstance": {
                 "@type": "CourseInstance",
+                "instructor": {"@id": f"{SITE_URL}#adela-czitron"},
                 "courseMode": "onsite",
-                "location": {
-                    "@type": "Place",
-                    "name": BRAND["name"],
-                    "address": BRAND["full_address"],
-                },
+                "location": {"@type": "Place", "name": BRAND["name"], "address": BRAND["full_address"]},
             },
-        },
-        {
-            "@type": "Course",
-            "@id": f"{SITE_URL}{slug}#curs-perfectionare-schema",
-            "name": "Masterclass Individual 1-la-1 de Perfecționare Brow & Lash Artist Pitești",
-            "description": "Curs individual de perfecționare pe temă aleasă cu Adela Czitron: colorimetrie și tonare chimică, laminare sprâncene, Henna Brows sau Korean Lash Lift.",
-            "provider": {"@id": f"{SITE_URL}#salon"},
-            "instructor": {"@id": f"{SITE_URL}#adela-czitron"},
-            "inLanguage": "ro",
-            "hasCourseInstance": {
-                "@type": "CourseInstance",
-                "courseMode": "onsite",
-                "location": {
-                    "@type": "Place",
-                    "name": BRAND["name"],
-                    "address": BRAND["full_address"],
-                },
-            },
-        },
-    ]
+        })
 
     body = f"""
 <section class="page-hero">
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Cursuri Academie 1-la-1</span></nav>
-      <h1>Cursuri Fizice Individuale (1-la-1) de Sprâncene și Laminare în Pitești</h1>
+      <h1>Cursuri individuale de stilizare și laminare în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>De ce 1-la-1 cu Adela Czitron:</strong> Cu peste 10 ani de experiență în beauty și arta sprâncenelor, țin cursurile exclusiv individual. Nu doar îți arăt o tehnică, ci te ajut să înțelegi de ce o folosim și cum alegi forma potrivită pentru fiecare fizionomie, ca să pleci cu siguranță în mâna ta.
+        <strong>Lucrăm 1-la-1.</strong> Dacă ești la început, îți arăt cum alegi forma sprâncenelor și cum o corectezi prin pensat și vopsire. Pentru laminare poți alege sprâncenele, genele sau ambele tehnici.
       </div>
       <div class="hero-ctas">
+        <a class="btn btn-outline" href="#programa">Vezi programa și prețurile</a>
         <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20CURS%20-%20A%C8%99%20dori%20detalii%20despre%20cursurile%20individuale%201-la-1%20din%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Scrie „CURS” pe WhatsApp</a>
-        <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">Discută telefonic: {esc(BRAND['phone_display'])}</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:340px">
         <div class="hero-arch-inner">
-          {render_img("adela-czitron-trainer-costum-alb", "Adela Czitron, Trainer Brow Artist cursuri individuale Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 340px")}
+          {render_img("adela-czitron-trainer-costum-alb", "Adela Czitron, trainer pentru cursurile individuale din Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 340px")}
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="programa">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">DOUĂ DIRECȚII DE FORMARE INDIVIDUALĂ</span>
-      <h2>Alege programul potrivit nivelului tău</h2>
-      <p>Fie că pornești de la zero, fie că lucrezi deja în salon și vrei să clarifici o tehnică anume, programul se adaptează 100% pe tine.</p>
+      <span class="eyebrow">CURSURI 1-LA-1 ÎN PITEȘTI</span>
+      <h2>Programă și prețuri</h2>
+      <p>Stabilim împreună data. În fiecare zi avem o pauză de masă de 30 de minute. La toate cursurile primești suport tipărit și poți să-mi scrii pe WhatsApp și după curs.</p>
     </div>
-
     <div class="academy-two-grid">
-      <article class="academy-card" id="curs-baza">
-        <div>
-          <span class="post-tag">NIVEL 1 • DE LA ZERO LA PRIMELE CLIENTE</span>
-          <h3>Curs Individual de Bază (1-la-1)</h3>
-          <p style="margin-top:10px">Începem cu igiena și organizarea mesei de lucru. Pe model real înveți cum alegi forma sprâncenelor, cum pensezi și când folosești <strong>rarefierea mecanică</strong> pentru zonele prea dese.</p>
-          <p style="margin-top:10px">Lucrăm apoi la colorimetrie, vopsire și laminare. Îți arăt cum alegi între henna și vopsea chimică în funcție de fir și piele și cum aplici culoarea pentru un efect natural sau grafic.</p>
-          <p style="margin-top:10px"><strong>Include:</strong> Suport de curs tipărit Adela Czitron, demonstrație completă explicată pas cu pas, practică pe model real asistată 1-la-1, diplomă de participare și ghidare pentru prima trusă de produse (cu 10% reducere prin codul ADELA10 pe beautyandart.ro).</p>
-        </div>
-        <div>
-          <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20detalii%20despre%20Cursul%20Individual%201-la-1%20de%20Baz%C4%83%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Cere oferta pentru Cursul de Bază</a>
-        </div>
-      </article>
-
-      <article class="academy-card" id="masterclass-perfectionare">
-        <div>
-          <span class="post-tag">NIVEL 2 • PENTRU SPECIALISTE CU EXPERIENȚĂ</span>
-          <h3>Masterclass Perfecționare pe Temă Aleasă</h3>
-          <p style="margin-top:10px">Dacă ai deja experiență, alegi exact tema pe care simți că vrei să o aprofundezi și lucrăm țintit pe cazurile care îți pun probleme în salon:</p>
-          <p style="margin-top:10px"><strong>Module disponibile la alegere:</strong><br>
-          • Stilizare avansată și corectarea asimetriilor pe fizionomie<br>
-          • Colorimetrie, tehnici de vopsire și deschidere chimică (tonare)<br>
-          • Aplicarea corectă a Hennei (Henna Brows)<br>
-          • Laminarea sprâncenelor (direcționare fără supraprocesare)<br>
-          • Laminarea genelor în Tehnica Coreeană (Korean Lash Lift)</p>
-        </div>
-        <div>
-          <a class="btn btn-outline" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20detalii%20despre%20cursul%20individual%201-la-1%20de%20perfec%C8%9Bionare%20pe%20tem%C4%83%20aleas%C4%83." target="_blank" rel="noopener noreferrer">Alege tema ta pe WhatsApp</a>
-        </div>
-      </article>
+{"".join(render_course(course) for course in COURSES)}
+    </div>
+    <div class="section-header" id="masterclass-perfectionare">
+      <h3>Masterclass de perfecționare pe o temă aleasă</h3>
+      <p>Dacă lucrezi deja în salon, putem aprofunda corectarea asimetriilor, colorimetria, tonarea chimică sau vopsirea cu henna. Spune-mi unde întâmpini dificultăți și îți propun o temă de lucru.</p>
+      <a class="btn btn-outline" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20detalii%20despre%20masterclassul%20de%20perfec%C8%9Bionare." target="_blank" rel="noopener noreferrer">Discută tema pe WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1931,7 +1932,7 @@ Sitemap: {SITE_URL}sitemap.xml
 - [Servicii Salon Pitești]({SITE_URL}servicii/): Comparație completă între procedurile pentru sprâncene și gene.
 - [Laminare, Tonare și Stilizare Sprâncene Pitești]({SITE_URL}laminare-sprancene-pitesti/): Rarefiere mecanică, tonare, laminare și vopsire fir cu fir.
 - [Laminare Gene Tehnica Coreeană (Korean Lash Lift) Pitești]({SITE_URL}laminare-gene-korean-pitesti/): Curbură de la baza genelor timp de până la 7 săptămâni, ideală și pentru gene scurte sau drepte.
-- [Cursuri Fizice Individuale 1-la-1 Pitești]({SITE_URL}cursuri-academie/): Curs de bază cu rarefiere mecanică pentru începătoare și Masterclass de perfecționare pe temă aleasă.
+- [Cursuri Fizice Individuale 1-la-1 Pitești]({SITE_URL}cursuri-academie/): Stilizare de bază în 2 zile (1.750 lei), laminare sprâncene sau Korean Lash Lift (950 lei fiecare), pachet de laminare în 2 zile (1.750 lei) și masterclass de perfecționare.
 - [Galerie Foto Înainte și După]({SITE_URL}galerie/): 28 de fotografii reale din atelier, fără filtre.
 - [Despre Adela Czitron]({SITE_URL}despre-adela/): Experiență, filosofie de lucru și formare individuală.
 - [Recenzii Cliente]({SITE_URL}recenzii/): Evaluări reale 5.0 / 5 pe Google Maps.

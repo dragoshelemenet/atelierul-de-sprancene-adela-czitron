@@ -71,21 +71,7 @@
           msg: 'Bună, Adela! Aș dori o programare în Pitești pentru stilizare și vopsit sprâncene.'
         }
       ],
-      curs: [
-        {
-          val: 'curs-baza',
-          label: 'Sunt la început și vreau o bază solidă pas cu pas',
-          title: 'Recomandare: Curs Fizic Individual 1-la-1 de Bază (Pitești)',
-          desc: 'Lucrezi individual cu Adela pe suport de curs tipărit și model real: arhitectură, stilizare, rarefiere mecanică, colorimetrie, vopsire și laminare.',
-          msg: 'Bună, Adela! Vreau detalii despre Cursul Fizic Individual 1-la-1 de Bază în Pitești.'
-        },
-        {
-          val: 'curs-laminare',
-          label: 'Am experiență și vreau perfecționare pe Laminare Sprâncene & Korean Lash Lift',
-          title: 'Recomandare: Masterclass Individual 1-la-1 Laminare & Korean Lash Lift',
-          desc: 'Aprofundăm exact direcționarea firelor dificile, timpii de acțiune și tehnica coreeană de ridicare de la baza genelor.',
-          msg: 'Bună, Adela! Vreau detalii despre cursul individual 1-la-1 de perfecționare pe Laminare Sprâncene și Korean Lash Lift.'
-        },
+      curs: JSON.parse(finder.dataset.courses).concat([
         {
           val: 'curs-colorimetrie',
           label: 'Am experiență și vreau să stăpânesc Colorimetria, Tonarea & Henna',
@@ -93,7 +79,7 @@
           desc: 'Înveți practic deschiderea chimică blândă (tonarea fără decolorare agresivă), corecția asimetriilor și formulele de culoare.',
           msg: 'Bună, Adela! Vreau detalii despre cursul individual 1-la-1 pe Colorimetrie, Tonare și Vopsire sprâncene.'
         }
-      ]
+      ])
     };
 
     var populateDetails = function () {

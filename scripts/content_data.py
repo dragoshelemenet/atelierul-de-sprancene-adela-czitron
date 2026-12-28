@@ -400,7 +400,7 @@ BLOG_POSTS = [
         "tag": "Academie & Cursuri 1-la-1",
         "title": "Curs individual 1-la-1 vs curs de grup la sprâncene și laminare: cum scapi de emoția primei cliente",
         "meta_title": "Curs Individual 1-la-1 Sprâncene & Laminare Pitești | Ghid",
-        "meta_desc": "De ce contează practica 1-la-1 cu trainerul lângă tine la un curs fizic de stilizare și laminare sprâncene în Pitești, la bază sau perfecționare.",
+        "meta_desc": "Cum alegi între cursul de bază pentru stilizarea sprâncenelor și cursurile de laminare din Pitești. Vezi cum se desfășoară practica individuală.",
         "hero_img": "curs-individual-demonstratie-adela",
         "date": "2026-12-27",
         "read_min": "5 min",
@@ -430,7 +430,7 @@ BLOG_POSTS = [
             (
                 "Curs de bază sau perfecționare pe o singură temă",
                 [
-                    "La cursul de bază începem cu igiena și organizarea postului de lucru. Pe model înveți cum alegi forma și cum pensezi. Îți arăt unde poți folosi rarefierea mecanică și unde e mai bine să păstrezi firele. Exersăm și alegerea culorii, vopsirea și laminarea.",
+                    "La cursul de bază începem cu igiena și organizarea postului de lucru. Pe model înveți cum alegi forma și cum pensezi. Îți arăt unde poți folosi rarefierea mecanică și unde e mai bine să păstrezi firele. În a doua zi exersăm alegerea culorii și corecția formei prin vopsire. Pentru laminarea sprâncenelor și a genelor poți alege cursuri separate sau pachetul de două zile.",
                     "Dacă lucrezi deja în salon dar simți că o anumită procedură îți dă bătăi de cap, nu are rost să plătești și să repeți teoria pe care o știi deja. Îți alegi exact tema pe care vrei să o aprofundezi, fie că este laminarea sprâncenelor, laminarea coreeană a genelor, aplicarea hennei sau colorimetria și tonarea sprâncenelor închise, și lucrăm intens doar pe ea. În plus, ca ambasador oficial @beautyandart.ro, îți arăt exact produsele cu care lucrez zi de zi în atelier și ai 10% reducere cu codul ADELA10 atunci când îți formezi trusa.",
                 ],
             ),
@@ -500,7 +500,7 @@ BLOG_POSTS = [
             ),
             (
                 "Se predă diferența dintre henna și vopsea și la cursurile individuale?",
-                "Da, atât la cursul individual de bază cât și la modulul dedicat de perfecționare lucrăm practic ambele variante și înveți cum să alegi formula după tipul de piele și subton.",
+                "Da. La cursul de bază lucrăm cu vopsele chimice. La masterclassul de perfecționare putem compara henna cu vopseaua chimică și alegem formula în funcție de piele și subton.",
             ),
         ],
     },
@@ -556,6 +556,89 @@ BLOG_POSTS = [
                 "Pot face exfoliere sau acizi (retinol, AHA/BHA) în zona sprâncenelor?",
                 "Evită aplicarea acizilor exfolianți și a retinolului cu 5 zile înainte și cel puțin 5 zile după laminare în zona arcadei, deoarece pielea devine mai sensibilă.",
             ),
+        ],
+    },
+]
+
+
+# Individual courses taught in Pitești. Prices cover the entire selected course.
+COURSES = [
+    {
+        "id": "curs-baza",
+        "name": "Stilizarea sprâncenelor de la A la Z",
+        "label": "Încep de la zero cu stilizarea sprâncenelor",
+        "type": "Curs de bază • Format hibrid",
+        "price": 1750,
+        "duration": "2 zile",
+        "hours": "10:00 - 18:30",
+        "summary": "Primești suportul tipărit cu două săptămâni înainte, ca să te familiarizezi cu termenii. În atelier lucrezi pe câte două modele în fiecare zi.",
+        "topics": [
+            ("Ziua 1. Forma și stilizarea", [
+                "Studiem structura, anatomia, chimia și porozitatea firului de păr. Înveți să observi de ce are nevoie fiecare tip de fir.",
+                "Măsurăm sprâncenele și trasăm forma în funcție de trăsăturile feței (mapping).",
+                "Îți arăt cum fac rarefierea mecanică și cum lucrez cu ceară, pensetă și ață.",
+                "După demonstrație, exersezi pe o fișă de desen (face chart), apoi stilizezi sprâncenele pe două modele.",
+            ]),
+            ("Ziua 2. Vopsirea și corecția formei", [
+                "Comparăm vopsele chimice de la două sau trei mărci. Alegi textura și formula în funcție de rezultatul dorit.",
+                "Pregătești pielea și trasezi conturul cu pastă sau creion. Îți arăt tehnici de aplicare, cum obții o linie grafică și cum corectezi forma prin vopsire.",
+                "Urmărești demonstrația, lucrezi pe două modele și înveți cum să explici clientei îngrijirea de acasă.",
+            ]),
+            ("Ce primești", [
+                "Asigur toate materialele de lucru. La final primești o diplomă de participare și poți pune întrebări în grupul de WhatsApp al cursantelor.",
+            ]),
+        ],
+    },
+    {
+        "id": "curs-laminare-sprancene",
+        "name": "Laminarea sprâncenelor",
+        "label": "Vreau să învăț laminarea sprâncenelor",
+        "type": "Curs individual",
+        "price": 950,
+        "duration": "1 zi",
+        "hours": "10:00 - 18:00",
+        "summary": "Înveți când se potrivește laminarea, cum alegi produsele după fir și cum vopsești sprâncenele fără să le închizi prea mult.",
+        "topics": [
+            ("Teorie, demonstrație și practică", [
+                "Analizăm firul și discutăm cui i se potrivește procedura. Îți explic chimia produselor și cum le alegi în funcție de fir și de felul în care lucrezi.",
+                "Îți arăt unde apar greșelile la laminare. Exersezi așezarea firelor și vopsirea, cu atenție la intensitatea culorii.",
+                "Înveți ce recomandări de îngrijire să îi dai clientei pentru acasă.",
+            ]),
+        ],
+    },
+    {
+        "id": "curs-laminare-gene",
+        "name": "Laminarea genelor (Korean Lash Lift)",
+        "label": "Vreau să învăț laminarea coreeană a genelor",
+        "type": "Curs individual",
+        "price": 950,
+        "duration": "1 zi",
+        "hours": "10:00 - 18:00",
+        "summary": "Înveți să alegi produsele pentru genele clientei, urmărești demonstrația și exersezi tehnica de laminare coreeană și vopsirea genelor.",
+        "topics": [
+            ("Teorie, demonstrație și practică", [
+                "Discutăm cui i se potrivește Korean Lash Lift. Studiem chimia produselor și alegem formula în funcție de fir și de modul tău de lucru.",
+                "Îți arăt cum să recunoști și să eviți greșelile frecvente. Exersezi laminarea și vopsirea genelor în cadrul aceleiași proceduri.",
+                "Înveți cum să îi explici clientei îngrijirea genelor acasă.",
+            ]),
+        ],
+    },
+    {
+        "id": "curs-laminare",
+        "name": "Laminarea sprâncenelor și a genelor",
+        "label": "Vreau ambele cursuri de laminare",
+        "type": "Pachet individual • Două cursuri",
+        "price": 1750,
+        "duration": "2 zile",
+        "hours": "10:00 - 18:00",
+        "summary": "Ai o zi pentru sprâncene și o zi pentru Korean Lash Lift. Cele două cursuri luate separat costă 1.900 lei. Cu pachetul economisești 150 lei.",
+        "topics": [
+            ("Laminarea sprâncenelor", [
+                "Parcurgem programa completă pentru sprâncene, de la alegerea produselor și așezarea firelor până la vopsire și îngrijirea de acasă.",
+            ]),
+            ("Laminarea genelor", [
+                "Parcurgem programa completă de Korean Lash Lift. Urmărești demonstrația, exersezi și înveți să eviți greșelile de laminare și vopsire.",
+            ]),
         ],
     },
 ]

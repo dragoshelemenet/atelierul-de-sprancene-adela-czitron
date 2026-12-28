@@ -3248,3 +3248,28 @@ a {
     font-weight: 600;
   }
 }
+
+/* Course dates, prices and syllabuses */
+#programa, #programa [id] { scroll-margin-top: 100px; }
+.course h3 { margin-top: 6px; }
+.course-facts {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  margin: 14px 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--sand-line);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.course-facts strong { font-size: 1.25rem; color: var(--ink); }
+.course details.clean-acc { padding: 0; border: 0; box-shadow: none; }
+.course details.clean-acc summary { padding: 16px 0 4px; }
+.course .acc-body { border: 0; padding: 0 0 8px; }
+.course h4 { margin: 16px 0 6px; color: var(--ink); }
+.course ul { padding-left: 1.2em; list-style: disc; }
+.course li + li { margin-top: 6px; }
+#masterclass-perfectionare { margin: 40px 0 0; }
+#masterclass-perfectionare .btn { margin-top: 16px; }
