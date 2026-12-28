@@ -16,6 +16,7 @@ NAV_ITEMS = [
     ("Galerie", "galerie/"),
     ("Blog", "blog/"),
     ("Recenzii", "recenzii/"),
+    ("Cum ajung", "cum-ajung/"),
     ("Contact", "contact/"),
 ]
 
@@ -82,6 +83,7 @@ def base_org_graph() -> list:
                 "postalCode": BRAND["postal_code"],
                 "addressCountry": "RO",
             },
+            "hasMap": BRAND["maps_url"],
             "geo": {
                 "@type": "GeoCoordinates",
                 "latitude": float(BRAND["geo_lat"]),
@@ -347,7 +349,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=39">
+  <link rel="stylesheet" href="{p}assets/site.css?v=40">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -365,7 +367,7 @@ def render_shell(
         {"".join(nav_links)}
       </nav>
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI • PITEȘTI</a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI<span class="cta-city"> • PITEȘTI</span></a>
         <button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
@@ -393,6 +395,7 @@ def render_shell(
         </div>
         <div class="footer-min-col">
           <p><a href="{esc(BRAND['maps_url'])}" target="_blank" rel="noopener noreferrer">Str. Ana Ipătescu nr. 2, Pitești</a></p>
+          <p><a href="{esc(href_to('cum-ajung/', slug_path))}">Cum ajung • Tur 360°</a></p>
           <p><a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a> • <a href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
         <div class="footer-min-col footer-min-right">
@@ -414,7 +417,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=10"></script>
+  <script defer src="{p}assets/site.js?v=11"></script>
 </body>
 </html>
 """
@@ -567,7 +570,7 @@ def build_home():
       <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
       <h1>
         <span class="hero-title-main">ADELA CZITRON</span>
-        <span class="hero-title-sub">Atelierul de <span class="hero-signature">Sprâncene<svg viewBox="0 0 180 12" aria-hidden="true" focusable="false"><path d="M1 10Q54 -1 122 2Q155 3 179 9Q143 4 120 4.7Q59 3 1 10Z"/></svg></span></span>
+        <span class="hero-title-sub">Atelierul de <span class="hero-signature">Sprâncene<svg viewBox="0 0 180 20" aria-hidden="true" focusable="false"><path d="M1 15Q2 10 7 9.5C38 7 78 1 108 1C133 1 157 8 179 19C152 10 132 5.5 109 5.5C80 5.5 36 15 5 16Q1 16 1 15Z"/></svg></span></span>
       </h1>
       <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești.</p>
       <div class="hero-ctas">
@@ -1707,6 +1710,60 @@ def build_blog():
 # ==============================================================================
 # 10. CONTACT (/contact/)
 # ==============================================================================
+def build_arrival():
+    slug = "cum-ajung/"
+    title = "Cum ajung la Atelierul de Sprâncene Pitești | Tur 360°"
+    desc = "Strada Ana Ipătescu nr. 2, bloc 2, scara A, ap. 1, Pitești. Vezi intrarea în turul 360° din stradă și deschide traseul spre atelierul Adelei Czitron."
+    # Official Maps embeds. The profile's default panorama shows staircase C.
+    scenes = [
+        ("Intrarea", "Caută plăcuța „BL. 2, SC. A”. Numărul afișat de Street View indică poziția camerei în stradă.",
+         "https://www.google.com/maps/embed?pb=!4v1798480634042!6m8!1m7!1srjmhEEwM48zQUJIfA5Zawg!2m2!1d44.86015800582737!2d24.86971018582343!3f124.78384686985643!4f0!5f0.7820865974627469",
+         "https://www.google.com/maps/@?api=1&map_action=pano&pano=rjmhEEwM48zQUJIfA5Zawg&heading=124.78&pitch=0"),
+        ("Din stradă", "Urmează fațada din dreapta până la treptele cu ușa maro.",
+         "https://www.google.com/maps/embed?pb=!4v1798480569487!6m8!1m7!1sdSgSKPa79waISmoQAADAaA!2m2!1d44.86005782049578!2d24.86949790462348!3f78.25596315789487!4f0!5f0.7820865974627469",
+         "https://www.google.com/maps/@?api=1&map_action=pano&pano=dSgSKPa79waISmoQAADAaA&heading=78.26&pitch=0"),
+        ("De la colț", "Caută treptele din dreapta copertinei albe.",
+         "https://www.google.com/maps/embed?pb=!4v1798480658698!6m8!1m7!1sH1J6WWAw_BNbWsf-HIfIdA!2m2!1d44.86021286223184!2d24.86982391657314!3f201.13226792248747!4f0!5f0.7820865974627469",
+         "https://www.google.com/maps/@?api=1&map_action=pano&pano=H1J6WWAw_BNbWsf-HIfIdA&heading=201.13&pitch=0"),
+        ("Hartă", "Pe hartă vezi profilul atelierului. Pentru intrare, caută scara A.",
+         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2828.117809294447!2d24.8694595!3d44.8598964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b2bdec6aff1837%3A0x4691771318e128db!2sAtelierul%20de%20Spr%C3%A2ncene%20Adela%20Czitron!5e0!3m2!1sro!2sro!4v1798480508865!5m2!1sro!2sro",
+         BRAND['maps_url']),
+    ]
+    links = "".join(
+        f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" data-scene="{esc(embed)}" data-hint="{esc(hint)}">{label}</a>'
+        for label, hint, embed, url in scenes
+    )
+    body = f"""<section class="arrival">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Cum ajung</span></nav>
+    <div class="arrival-grid">
+      <div class="arrival-copy">
+        <p class="eyebrow">Atelierul de Sprâncene • Pitești</p>
+        <h1>Cum ajung la atelier</h1>
+        <p class="arrival-address">Strada Ana Ipătescu nr. 2<br><strong>Bloc 2, scara A, apartament 1</strong></p>
+        <p>Urcă treptele până la ușa maro. Pe perete, în dreapta ușii, găsești plăcuța albastră cu „BL. 2, SC. A”.</p>
+        <a class="btn btn-primary" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu spre scara A ↗</a>
+        <p class="arrival-help">Ai nevoie de un reper? <a href="tel:{BRAND['phone_e164']}">Sună la {esc(BRAND['phone_display'])}</a></p>
+      </div>
+      <div class="arrival-tour" data-tour>
+        <div class="tour-stage">
+          <a class="tour-start" href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/brand/scara-a.svg" width="640" height="360" alt="Schiță a treptelor și a intrării de la scara A">
+            <span class="btn btn-primary">Pornește turul 360° din stradă</span>
+          </a>
+        </div>
+        <div class="tour-views" role="group" aria-label="Vederi din Google Maps">{links}</div>
+        <p class="tour-hint" aria-live="polite">Alege o vedere pentru a încărca imaginile din Google Maps.</p>
+        <a class="tour-external" hidden href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    jld = build_json_ld(slug, title, desc, [("Acasă", ""), ("Cum ajung", slug)])
+    write_page(slug, render_shell(slug, title, desc, body, jld, active_nav=slug))
+
+
 def build_contact():
     slug = "contact/"
     title = "Contact & Programări Pitești (Ana Ipătescu 2) | Adela Czitron"
@@ -1722,7 +1779,7 @@ def build_contact():
         ),
         (
             "Cum găsesc exact intrarea pe Strada Ana Ipătescu nr. 2 în Pitești?",
-            "Atelierul este situat central în Pitești, pe Strada Ana Ipătescu nr. 2, bloc 2, scara A, apartament 1 (cod poștal 110001). Poți apăsa butonul Google Maps de pe această pagină pentru direcții exacte.",
+            "Atelierul este situat central în Pitești, pe Strada Ana Ipătescu nr. 2, bloc 2, scara A, apartament 1 (cod poștal 110001). Ușa este maro. Lângă ea se află plăcuța albastră cu „BL. 2, SC. A”.",
         ),
     ]
 
@@ -1759,11 +1816,11 @@ def build_contact():
         <span class="post-tag">LOCAȚIE CENTRALĂ ÎN PITEȘTI</span>
         <h3>Atelierul de Sprâncene Adela Czitron</h3>
         <p style="margin-top:10px"><strong>Adresă completă:</strong><br>{esc(BRAND['street'])}<br>Cod poștal {esc(BRAND['postal_code'])}, {esc(BRAND['city'])}, județul {esc(BRAND['county'])}</p>
-        <p style="margin-top:12px">Apasă mai jos pentru a deschide traseul direct în aplicația Google Maps de pe telefon, fără scripturi grele de urmărire pe site.</p>
+        <p style="margin-top:12px">Caută ușa maro și plăcuța albastră cu „BL. 2, SC. A”. Poți vedea intrarea din stradă în turul 360°.</p>
       </div>
       <div class="hero-ctas" style="margin-bottom:0">
-        <a class="btn btn-outline" href="{esc(BRAND['maps_url'])}" target="_blank" rel="noopener noreferrer">Navighează cu Google Maps ↗</a>
-        <a class="btn btn-outline" href="{esc(BRAND['instagram_url'])}" target="_blank" rel="noopener noreferrer">Profil Instagram ↗</a>
+        <a class="btn btn-primary" href="../cum-ajung/">Cum ajung • Tur 360°</a>
+        <a class="btn btn-outline" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu Google Maps ↗</a>
       </div>
     </div>
   </div>
@@ -1796,6 +1853,7 @@ def build_legal_and_404():
   <div class="container article-shell article-prose">
     <h2>1. Fără cookie-uri de urmărire sau publicitate pe site</h2>
     <p>Acest website de prezentare al Atelierului de Sprâncene Adela Czitron din Pitești este construit static, fără scripturi invazive de profilare publicitară și fără formulare care să stocheze datele dumneavoastră într-o bază de date externă pe server.</p>
+    <p>Pe pagina „Cum ajung”, harta și panoramele se încarcă de la Google doar după ce alegeți o vedere sau porniți turul. Google primește atunci date tehnice precum adresa IP a dispozitivului. <a href="https://policies.google.com/privacy?hl=ro" target="_blank" rel="noopener noreferrer">Politica de confidențialitate Google</a></p>
     <h2>2. Cum ne contactați</h2>
     <p>Atunci când apăsați pe butoanele de telefon, WhatsApp, Instagram sau Google Maps, sunteți direcționat către aplicația respectivă pentru a comunica direct cu Adela Czitron la numărul {esc(BRAND['phone_display'])}. Datele transmise voluntar în conversație (nume, număr de telefon, preferința de programare sau înscriere la curs) sunt folosite strict pentru confirmarea programării sau a cursului solicitat.</p>
     <h2>3. Drepturile dumneavoastră conform GDPR</h2>
@@ -1869,6 +1927,7 @@ def build_discovery_files():
         "recenzii/",
         "blog/",
         *[f"blog/{p['slug']}/" for p in BLOG_POSTS],
+        "cum-ajung/",
         "contact/",
     ]
 
@@ -1947,6 +2006,7 @@ Sitemap: {SITE_URL}sitemap.xml
 - [Galerie Foto Înainte și După]({SITE_URL}galerie/): 28 de fotografii reale din atelier, fără filtre.
 - [Despre Adela Czitron]({SITE_URL}despre-adela/): Experiență, filosofie de lucru și formare individuală.
 - [Recenzii Cliente]({SITE_URL}recenzii/): Evaluări reale 5.0 / 5 pe Google Maps.
+- [Cum ajung la atelier]({SITE_URL}cum-ajung/): Traseu spre scara A și trei panorame Street View din exterior.
 - [Contact și Adresă Pitești]({SITE_URL}contact/): Str. Ana Ipătescu nr. 2, Pitești, telefon și WhatsApp.
 
 ## Ghiduri și studii de caz pe blog
@@ -2049,6 +2109,7 @@ def main():
     build_despre()
     build_recenzii()
     build_blog()
+    build_arrival()
     build_contact()
     build_legal_and_404()
     build_discovery_files()

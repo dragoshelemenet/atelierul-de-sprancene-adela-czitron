@@ -22,6 +22,7 @@ BRAND = {
     "instagram_handle": "@adela.sprancene.pitesti",
     "instagram_url": "https://www.instagram.com/adela.sprancene.pitesti/",
     "threads_url": "https://www.threads.net/@adela.sprancene.pitesti",
+    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=44.860158%2C24.8697102",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Atelierul+de+Spr%C3%A2ncene+Adela+Czitron+Strada+Ana+Ip%C4%83tescu+2+Pite%C8%99ti",
     "firmadeaur_url": "https://www.firmadeaur.ro/company/atelierul-de-sprancene-adela-czitron-4427868",
     "ambassador_brand": "@beautyandart.ro",
@@ -29,8 +30,8 @@ BRAND = {
     "ambassador_code": "ADELA10",
     "rating_value": "5.0",
     "rating_count": "11",
-    "geo_lat": "44.8565",
-    "geo_lng": "24.8692",
+    "geo_lat": "44.8598964",
+    "geo_lng": "24.8694595",
     "date_published": "2026-12-27",
 }
 
