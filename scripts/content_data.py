@@ -29,7 +29,7 @@ BRAND = {
     "ambassador_url": "https://www.instagram.com/beautyandart.ro/",
     "ambassador_code": "ADELA10",
     "rating_value": "5.0",
-    "rating_count": "11",
+    "rating_count": "15",
     "geo_lat": "44.8598964",
     "geo_lng": "24.8694595",
     "date_published": "2026-12-27",

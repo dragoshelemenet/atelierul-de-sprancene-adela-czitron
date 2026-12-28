@@ -91,6 +91,32 @@
     update();
   });
 
+  // Keep the comparison slider gesture separate from choosing a procedure.
+  var picker = document.querySelector('.result-picker');
+  if (picker) {
+    var examples = picker.nextElementSibling.querySelectorAll('.ba-card');
+    var choices = picker.querySelectorAll('button');
+    var smallScreen = window.matchMedia('(max-width: 740px)');
+    var activeExample = 0;
+    var displayExamples = function () {
+      picker.hidden = !smallScreen.matches;
+      examples.forEach(function (example, index) {
+        example.hidden = smallScreen.matches && activeExample !== index;
+        choices[index].setAttribute('aria-pressed', String(activeExample === index));
+      });
+    };
+    if (choices.length === examples.length && smallScreen.addEventListener) {
+      choices.forEach(function (choice, index) {
+        choice.addEventListener('click', function () {
+          activeExample = index;
+          displayExamples();
+        });
+      });
+      smallScreen.addEventListener('change', displayExamples);
+      displayExamples();
+    }
+  }
+
   // 3. Interactive Service & Course 1-on-1 Recommender -> Pre-filled WhatsApp CTA
   var finder = document.querySelector('[data-finder]');
   if (finder) {

@@ -227,9 +227,9 @@ def render_faqs_html(faqs: list, heading: str = "Întrebări frecvente") -> str:
             f"</details>"
         )
     return (
-        '<section class="section section-alt">'
-        '<div class="container">'
-        f'<div class="section-header section-header-split"><h2>{esc(heading)}</h2><p>Răspunsuri clare din practica zilnică a atelierului din Pitești.</p></div>'
+        '<section class="section section-alt faq-section">'
+        '<div class="container faq-layout">'
+        f'<div class="section-header"><h2>{esc(heading)}</h2></div>'
         f'<div class="details-stack">{"".join(items_html)}</div>'
         "</div></section>"
     )
@@ -346,7 +346,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=42">
+  <link rel="stylesheet" href="{p}assets/site.css?v=43">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -409,13 +409,13 @@ def render_shell(
   </footer>
 
   <div class="mobile-sticky-bar" aria-label="Contact rapid pe mobil">
-    <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">Sună: {esc(BRAND['phone_display'])}</a>
-    <a class="btn btn-primary" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp Rapid</a>
+    <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}" aria-label="Sună la {esc(BRAND['phone_display'])}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h3l2 5-2 2c1 2.7 3.3 5 6 6l2-2 5 2v3c0 1.1-.9 2-2 2C10 20 4 14 3 5c0-1.1.9-2 2-2Z"/></svg>Sună</a>
+    <a class="btn btn-primary" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </div>
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=12"></script>
+  <script defer src="{p}assets/site.js?v=13"></script>
 </body>
 </html>
 """
@@ -492,21 +492,14 @@ def render_reviews_block(current_slug: str, show_more_link: bool = True, open_ed
             f"{google_g}"
             f"</div></article>"
         )
-    more_btn = ""
-    if show_more_link:
-        more_btn = (
-            f'<div style="text-align:center;margin-top:26px">'
-            f'<a class="post-link" href="{esc(href_to("recenzii/", current_slug))}">Vezi toate recenziile pe Google Maps (11 recenzii) →</a>'
-            f"</div>"
-        )
     return f"""<section class="section section-card-bg" id="recenzii">
   <div class="container">
     <div class="section-header section-header-split">
       <div>
-        <div class="reviews-eyebrow">5.0 <span class="stars-gold" aria-label="5 din 5 stele">★★★★★</span> • 11 RECENZII GOOGLE MAPS</div>
-        <h2>Ce spun clientele noastre</h2>
+        <div class="reviews-eyebrow">5.0 <span class="stars-gold" aria-label="5 din 5 stele">★★★★★</span> • {BRAND['rating_count']} RECENZII GOOGLE</div>
+        <h2>Ce spun clientele</h2>
       </div>
-      {f'<a class="section-side-link" href="{esc(href_to("recenzii/", current_slug))}">Toate recenziile Google Maps →</a>' if show_more_link else ''}
+      {f'<a class="section-side-link" href="{esc(href_to("recenzii/", current_slug))}">Vezi recenziile →</a>' if show_more_link else ''}
     </div>
     <div class="reviews-editorial-grid">{"".join(cards)}</div>
   </div>
@@ -539,6 +532,12 @@ def build_home():
         ),
     ]
 
+    course_rows = "".join(
+        f'<a href="cursuri-academie/#{course["id"]}">'
+        f'<span>{esc(course["name"])}<small>{esc(course["duration"])}</small></span>'
+        f'<strong>{course_price(course)}</strong><span aria-hidden="true">→</span></a>'
+        for course in COURSES
+    )
     post_cards = []
     for post in BLOG_POSTS[:3]:
         p_slug = f"blog/{post['slug']}/"
@@ -550,8 +549,6 @@ def build_home():
             f'<div class="post-card-body">'
             f'<span class="post-tag">{esc(post["tag"])} • {esc(post["read_min"])}</span>'
             f'<h3><a href="{esc(href_to(p_slug, slug))}">{esc(post["title"])}</a></h3>'
-            f'<p>{esc(post["excerpt"])}</p>'
-            f'<a class="post-link" href="{esc(href_to(p_slug, slug))}">Citește articolul complet →</a>'
             f"</div></article>"
         )
 
@@ -570,10 +567,10 @@ def build_home():
         <span class="hero-title-main">ADELA CZITRON</span>
         <span class="hero-title-sub">Atelierul de <span class="hero-signature">Sprâncene<svg viewBox="0 0 180 20" aria-hidden="true" focusable="false"><path d="M1 15Q2 10 7 9.5C38 7 78 1 108 1C133 1 157 8 179 19C152 10 132 5.5 109 5.5C80 5.5 36 15 5 16Q1 16 1 15Z"/></svg></span></span>
       </h1>
-      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești.</p>
+      <p class="hero-lead">Stilizare și laminare de sprâncene, Korean Lash Lift și cursuri individuale în Pitești.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="servicii/">Vezi Serviciile →</a>
-        <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
+        <a class="btn btn-primary" href="servicii/">Vezi serviciile</a>
+        <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1 <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="hero-mobile-arch">
@@ -588,10 +585,10 @@ def build_home():
 
 <div class="atelier-proof-bar" aria-label="Repere Atelierul de Sprâncene Adela Czitron">
   <div class="container atelier-proof-grid">
-    <div class="atelier-proof-item"><strong>10+ ani</strong><span>Experiență în Pitești</span></div>
-    <div class="atelier-proof-item"><strong>100% 1-la-1</strong><span>Cursuri fizice individuale</span></div>
-    <div class="atelier-proof-item"><strong>5.0 ★</strong><span>Evaluare Google Maps</span></div>
-    <div class="atelier-proof-item"><strong>Cod ADELA10</strong><span>Ambasador @beautyandart.ro</span></div>
+    <a class="atelier-proof-item" href="despre-adela/"><strong>10+ ani</strong><span>Despre Adela →</span></a>
+    <a class="atelier-proof-item" href="cursuri-academie/#programa"><strong>Cursuri 1-la-1</strong><span>Programă și prețuri →</span></a>
+    <a class="atelier-proof-item" href="recenzii/"><strong>5.0 ★</strong><span>Recenzii Google →</span></a>
+    <a class="atelier-proof-item" href="cum-ajung/"><strong>Pitești</strong><span>Str. Ana Ipătescu 2 →</span></a>
   </div>
 </div>
 
@@ -599,8 +596,7 @@ def build_home():
   <div class="container">
     <div class="section-header section-header-split">
       <div>
-        <h2>Servicii &amp; Specializări</h2>
-        <p>Tratamente personalizate pentru sprâncene și gene, adaptate trăsăturilor tale.</p>
+        <h2>În atelier</h2>
       </div>
       <a class="section-side-link" href="servicii/">Vezi toate serviciile →</a>
     </div>
@@ -612,9 +608,8 @@ def build_home():
           <span class="arch-hover-pill" aria-hidden="true">ÎNAINTE</span>
         </div>
         <div class="arch-card-body">
-          <h3 class="arch-card-title">Laminare Sprâncene</h3>
-          <p class="arch-card-sub">Așezarea ordonată a firelor și definirea formei naturale.</p>
-          <span class="arch-card-link">Rezervă sau detalii →</span>
+          <h3 class="arch-card-title">Laminare sprâncene</h3>
+          <span class="arch-card-link" aria-hidden="true">↗</span>
         </div>
       </a>
 
@@ -625,9 +620,8 @@ def build_home():
           <span class="arch-hover-pill" aria-hidden="true">ÎNAINTE</span>
         </div>
         <div class="arch-card-body">
-          <h3 class="arch-card-title">Stilizare &amp; Vopsit</h3>
-          <p class="arch-card-sub">Corectarea asimetriei, vopsire și tonare în armonie cu părul.</p>
-          <span class="arch-card-link">Rezervă sau detalii →</span>
+          <h3 class="arch-card-title">Stilizare și vopsit</h3>
+          <span class="arch-card-link" aria-hidden="true">↗</span>
         </div>
       </a>
 
@@ -639,8 +633,7 @@ def build_home():
         </div>
         <div class="arch-card-body">
           <h3 class="arch-card-title">Korean Lash Lift</h3>
-          <p class="arch-card-sub">Ridicare de la rădăcină și curbură naturală de lungă durată.</p>
-          <span class="arch-card-link">Rezervă sau detalii →</span>
+          <span class="arch-card-link" aria-hidden="true">↗</span>
         </div>
       </a>
 
@@ -651,9 +644,8 @@ def build_home():
           <span class="arch-hover-pill" aria-hidden="true">ÎN ATELIER 1-LA-1</span>
         </div>
         <div class="arch-card-body">
-          <h3 class="arch-card-title">Cursuri &amp; Masterclass 1&#8209;la&#8209;1</h3>
-          <p class="arch-card-sub">Formare practică individuală pentru viitoare specialiste.</p>
-          <span class="arch-card-link">Rezervă sau detalii →</span>
+          <h3 class="arch-card-title">Cursuri 1&#8209;la&#8209;1</h3>
+          <span class="arch-card-link" aria-hidden="true">↗</span>
         </div>
       </a>
     </div>
@@ -662,36 +654,15 @@ def build_home():
 
 <section class="section section-espresso" id="academie">
   <div class="container">
-    <div class="section-header section-header-split">
+    <div class="training-feature">
+      {render_img("curs-individual-demonstratie-adela", "Adela demonstrează tehnica pe model la cursul individual", slug, sizes="(max-width: 740px) 94vw, 450px")}
       <div>
-        <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
-        <p>Lucrăm 1-la-1 în atelierul din Pitești. Stabilim împreună data cursului.</p>
+        <span class="eyebrow">Academie • Pitești</span>
+        <h2>Cursuri individuale</h2>
+        <p>Lucrăm 1-la-1, pe modele reale. Alegem împreună data cursului.</p>
+        <div class="training-list">{course_rows}</div>
+        <a class="section-side-link section-side-link-light" href="cursuri-academie/">Programă și înscrieri →</a>
       </div>
-      <a class="section-side-link section-side-link-light" href="cursuri-academie/">Vezi detaliile academiei →</a>
-    </div>
-    <div class="academy-editorial-split">
-      <article class="academy-col">
-        <span class="academy-pill-tag">Curs de bază • 2 zile • 1.750 lei</span>
-        <h3>Stilizarea sprâncenelor de la A la Z</h3>
-        <p>Primești suportul tipărit cu două săptămâni înainte de curs. În atelier lucrezi pe câte două modele în fiecare zi.</p>
-        <ul class="academy-checks">
-          <li>Prima zi include măsurători, mapping și pensat</li>
-          <li>A doua zi exersezi vopsirea și corecția formei</li>
-          <li>Materiale incluse și diplomă de participare</li>
-        </ul>
-        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Vezi programa pe zile →</a>
-      </article>
-      <article class="academy-col">
-        <span class="academy-pill-tag">Cursuri de laminare • 1 sau 2 zile</span>
-        <h3>Laminare sprâncene și Korean Lash Lift</h3>
-        <p>Poți alege un singur curs sau le poți urma pe amândouă. Fiecare zi include teorie, demonstrație și practică.</p>
-        <ul class="academy-checks">
-          <li>Laminare sprâncene • 1 zi • 950 lei</li>
-          <li>Laminare gene (Korean Lash Lift) • 1 zi • 950 lei</li>
-          <li>Pachet gene și sprâncene • 2 zile • 1.750 lei</li>
-        </ul>
-        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-laminare-sprancene">Vezi cursurile de laminare →</a>
-      </article>
     </div>
     <div class="academy-espresso-foot">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
@@ -706,15 +677,20 @@ def build_home():
   <div class="container">
     <div class="section-header section-header-split">
       <div>
-        <h2>Transformări Înainte &amp; După</h2>
-        <p>Trage cursorul stânga sau dreapta pe fiecare fotografie ca să vezi diferența reală.</p>
+        <h2>Înainte și după</h2>
+        <p>Glisează linia de pe fotografie ca să compari rezultatul.</p>
       </div>
-      <a class="section-side-link" href="galerie/">Vezi toate cele 28 de lucrări →</a>
+      <a class="section-side-link" href="galerie/">Toată galeria →</a>
+    </div>
+    <div class="result-picker" role="group" aria-label="Alege procedura" hidden>
+      <button type="button" aria-pressed="true">Laminare</button>
+      <button type="button" aria-pressed="false">Tonare</button>
+      <button type="button" aria-pressed="false">Gene</button>
     </div>
     <div class="ba-sliders-grid">
-      {render_ba_slider("laminare-sprancene-inainte-blonda", "laminare-sprancene-dupa-blonda", "Laminare & Nuanțare Sprâncene", "Așezarea ordonată a firelor și definirea caldă a formei pe păr blond.", slug)}
-      {render_ba_slider("tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa", "Tonare + Vopsire & Simetrie", "Corectarea asimetriei și aducerea sprâncenelor în ton cu șuvițele părului.", slug)}
-      {render_ba_slider("korean-lash-lift-inainte-profil", "korean-lash-lift-dupa-profil", "Laminare Gene Korean Lash Lift", "Ridicare vizibilă direct de la baza genelor drepte, fără extensii.", slug)}
+      {render_ba_slider("laminare-sprancene-inainte-blonda", "laminare-sprancene-dupa-blonda", "Laminare și nuanțare", "Așezarea ordonată a firelor și definirea caldă a formei pe păr blond.", slug)}
+      {render_ba_slider("tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa", "Tonare și vopsire", "Corectarea asimetriei și aducerea sprâncenelor în ton cu șuvițele părului.", slug)}
+      {render_ba_slider("korean-lash-lift-inainte-profil", "korean-lash-lift-dupa-profil", "Korean Lash Lift", "Ridicare vizibilă direct de la baza genelor drepte, fără extensii.", slug)}
     </div>
   </div>
 </section>
@@ -723,18 +699,17 @@ def build_home():
   <div class="container">
     <div class="section-header section-header-split">
       <div>
-        <h2>Din Atelier: Blog &amp; Sfaturi Utile</h2>
-        <p>Explicații sincere din practica de zi cu zi pentru cliente și viitoare specialiste.</p>
+        <h2>Sfaturi de la Adela</h2>
       </div>
       <a class="section-side-link" href="blog/">Toate articolele →</a>
     </div>
-    <div class="cards-3-grid">
+    <div class="cards-3-grid journal-preview">
       {"".join(post_cards)}
     </div>
   </div>
 </section>
 
-{render_faqs_html(faqs, "Întrebări Frecvente")}
+{render_faqs_html(faqs, "Întrebări frecvente")}
 """
     jld = build_json_ld(slug, title, desc, [("Acasă", "")], faqs=faqs, include_reviews=True)
     write_page(slug, render_shell(slug, title, desc, body, jld, active_nav=""))
@@ -782,19 +757,19 @@ def build_servicii():
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Servicii</span></nav>
-      <h1>Servicii de Stilizare Sprâncene și Laminare Gene în Pitești</h1>
+      <h1>Sprâncene și gene în Pitești</h1>
       <div class="quick-answer-box">
-        În atelierul din Pitești poți alege stilizarea sprâncenelor, rarefierea mecanică, tonarea sau vopsirea cu henna ori cu vopsea chimică. Fac și laminare de sprâncene și de gene (Korean Lash Lift).
+        De la pensat și stilizare până la tonare, laminare și Korean Lash Lift. Alegem împreună forma și nuanța potrivite pentru tine.
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20pentru%20spr%C3%A2ncene%20%2F%20gene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programează-te pe WhatsApp</a>
-        <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">Sună: {esc(BRAND['phone_display'])}</a>
+        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20pentru%20spr%C3%A2ncene%20%2F%20gene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Scrie pe WhatsApp</a>
+        <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
         <div class="hero-arch-inner">
-          {render_img("adela-czitron-penseta-brow-artist", "Adela Czitron în atelierul de stilizare sprâncene din Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 330px")}
+          {render_img("adela-czitron-penseta-brow-artist", "Adela Czitron în atelierul de stilizare sprâncene din Pitești", slug, sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
     </div>
@@ -804,9 +779,7 @@ def build_servicii():
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">ALEGE PROCEDURA POTRIVITĂ</span>
-      <h2>Comparație clară între procedurile din atelier</h2>
-      <p>Fiecare fir reacționează diferit, așa că alegem tehnica în funcție de densitate, culoarea părului și rezultatul pe care vrei să îl vezi dimineața în oglindă.</p>
+      <h2>Compară procedurile</h2>
     </div>
     <div class="table-wrap">
       <table class="clean-table service-times">
@@ -885,7 +858,7 @@ def build_servicii():
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">DETALII PRACTICE</span>
-      <h2>Cum decurge vizita în atelier și ce recomandăm după</h2>
+      <h2>Vizita în atelier și îngrijirea de acasă</h2>
     </div>
     <div class="details-stack">
       <details class="clean-acc" open>
@@ -989,14 +962,14 @@ def build_sprancene():
         Pentru vopsire aleg henna sau vopsea chimică în funcție de fir și de piele. În atelier fac și laminare de sprâncene și <a href="../laminare-gene-korean-pitesti/">laminare de gene</a>.
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20o%20programare%20pentru%20stilizare%20%2F%20laminare%20spr%C3%A2ncene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programare Sprâncene WhatsApp</a>
-        <a class="btn btn-outline" href="../cursuri-academie/">Vreau să învăț la Curs 1-la-1</a>
+        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20o%20programare%20pentru%20stilizare%20%2F%20laminare%20spr%C3%A2ncene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programare pe WhatsApp</a>
+        <a class="btn btn-outline" href="../cursuri-academie/">Cursuri 1-la-1 →</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
         <div class="hero-arch-inner">
-          {render_img("card-arch-laminare-sprancene", "Rezultat real laminare și stilizare sprâncene Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 330px")}
+          {render_img("card-arch-laminare-sprancene", "Rezultat real laminare și stilizare sprâncene Pitești", slug, sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
     </div>
@@ -1134,19 +1107,19 @@ def build_korean_lash():
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <a href="../servicii/">Servicii</a> <span>/</span> <span>Korean Lash Lift Pitești</span></nav>
-      <h1>Laminare Gene Tehnica Coreeană (Korean Lash Lift) în Pitești</h1>
+      <h1>Laminare de gene în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>De ce Korean Lash Lift:</strong> Spre deosebire de laminarea clasică, tehnica coreeană oferă curbură ridicată chiar de la baza genelor, cu efect care rezistă până la 7 săptămâni. Este destinată tuturor tipurilor de gene și în special genelor mici, drepte sau țepoase.
+        <strong>Korean Lash Lift</strong> ridică genele de la rădăcină, inclusiv pe cele scurte sau drepte. Efectul poate dura până la 7 săptămâni.
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20pentru%20Laminare%20Gene%20Korean%20Lash%20Lift%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programează Korean Lash Lift</a>
-        <a class="btn btn-outline" href="../cursuri-academie/">Învăță tehnica la Curs 1-la-1</a>
+        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20pentru%20Laminare%20Gene%20Korean%20Lash%20Lift%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programare pe WhatsApp</a>
+        <a class="btn btn-outline" href="../cursuri-academie/">Cursuri 1-la-1 →</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
         <div class="hero-arch-inner">
-          {render_img("korean-lash-lift-macro-curbura-radacina", "Gene ridicate de la rădăcină după Korean Lash Lift în atelierul din Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 330px")}
+          {render_img("korean-lash-lift-macro-curbura-radacina", "Gene ridicate de la rădăcină după Korean Lash Lift în atelierul din Pitești", slug, sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
     </div>
@@ -1307,20 +1280,20 @@ def build_cursuri():
 <section class="page-hero">
   <div class="container page-hero-split">
     <div>
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Cursuri Academie 1-la-1</span></nav>
-      <h1>Cursuri individuale de stilizare și laminare în Pitești</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Cursuri</span></nav>
+      <h1>Cursuri de stilizare și laminare în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>Lucrăm 1-la-1.</strong> Dacă ești la început, îți arăt cum alegi forma sprâncenelor și cum o corectezi prin pensat și vopsire. Pentru laminare poți alege sprâncenele, genele sau ambele tehnici.
+        Lucrăm <strong>1-la-1</strong>, pe modele reale. Poți începe cu stilizarea sprâncenelor sau poți alege un curs de laminare pentru sprâncene, gene ori ambele.
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-outline" href="#programa">Vezi programa și prețurile</a>
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20CURS%20-%20A%C8%99%20dori%20detalii%20despre%20cursurile%20individuale%201-la-1%20din%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Scrie „CURS” pe WhatsApp</a>
+        <a class="btn btn-outline" href="#programa">Vezi prețuri ↓</a>
+        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20CURS%20-%20A%C8%99%20dori%20detalii%20despre%20cursurile%20individuale%201-la-1%20din%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Înscriere pe WhatsApp</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:340px">
         <div class="hero-arch-inner">
-          {render_img("adela-czitron-trainer-costum-alb", "Adela Czitron, trainer pentru cursurile individuale din Pitești", slug, priority=True, sizes="(max-width: 760px) 80vw, 340px")}
+          {render_img("adela-czitron-trainer-costum-alb", "Adela Czitron, trainer pentru cursurile individuale din Pitești", slug, sizes="(max-width: 760px) 80vw, 340px")}
         </div>
       </div>
     </div>
@@ -1330,7 +1303,6 @@ def build_cursuri():
 <section class="section" id="programa">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">CURSURI 1-LA-1 ÎN PITEȘTI</span>
       <h2>Programă și prețuri</h2>
       <p>Stabilim împreună data. În fiecare zi avem o pauză de masă de 30 de minute. La toate cursurile primești suport tipărit și poți să-mi scrii pe WhatsApp și după curs.</p>
     </div>
@@ -1409,13 +1381,11 @@ def build_galerie():
         )
 
     body = f"""
-<section class="page-hero">
+<section class="page-hero gallery-intro">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Galerie Lucrări</span></nav>
-    <h1>Galerie Foto Înainte și După: Lucrări Reale din Atelier</h1>
-    <div class="quick-answer-box" style="max-width:780px">
-      <strong>100% lucrări reale:</strong> Toate fotografiile de mai jos sunt realizate de Adela Czitron în atelierul din Pitești, fără filtre de înfrumusețare. Filtrează după procedură sau apasă pe orice imagine ca să o vezi mărită.
-    </div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Galerie</span></nav>
+    <h1>Lucrări din atelier</h1>
+    <p>Fotografii înainte și după, fără filtre de înfrumusețare.</p>
   </div>
 </section>
 
@@ -1447,17 +1417,17 @@ def build_despre():
     desc = "Cunoaște-o pe Adela Czitron, trainer brow artist cu peste 10 ani de experiență în Pitești, fondatoarea Atelierului de Sprâncene și ambasador @beautyandart.ro."
 
     body = f"""
-<section class="page-hero">
+<section class="page-hero profile-intro">
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Despre Adela Czitron</span></nav>
-      <h1>Adela Czitron, Trainer Brow Artist cu peste 10 ani de experiență în Pitești</h1>
+      <h1>Adela Czitron, trainer în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>Filosofia mea de lucru:</strong> Fie că ești clientă în scaun, fie că vii la un curs individual 1-la-1, nu lucrez niciodată după șabloane fixe. Citesc structura firului, subtonul pielii și mimica feței ca rezultatul să pară firesc și ușor de purtat în fiecare zi.
+        Aleg forma și nuanța sprâncenelor în funcție de firul de păr, de subtonul pielii și de mimica feței. La cursurile individuale îți arăt cum fac aceste alegeri, pas cu pas, pe un model real.
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="../cursuri-academie/">Vezi Cursurile 1-la-1</a>
-        <a class="btn btn-outline" href="{BRAND['instagram_url']}" target="_blank" rel="noopener noreferrer">Urmărește pe Instagram</a>
+        <a class="btn btn-primary" href="../cursuri-academie/">Cursuri 1-la-1</a>
+        <a class="btn btn-outline" href="{BRAND['instagram_url']}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       </div>
     </div>
     <div class="hero-arch-wrap">
@@ -1512,9 +1482,9 @@ def build_recenzii():
 <section class="page-hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Recenzii Cliente</span></nav>
-    <h1>Recenzii Reale și Reputație în Pitești (5.0 / 5 pe Google Maps)</h1>
+    <h1>Recenziile atelierului din Pitești</h1>
     <div class="quick-answer-box" style="max-width:780px">
-      <strong>Evaluare verificată public:</strong> Atelierul de Sprâncene Adela Czitron are nota maximă <strong>5.0 din 5</strong> pe Google Maps (pe baza a 11 evaluări publice) și este laureat al proiectului <strong>Firma de Aur</strong> în Pitești.
+      <strong>{BRAND['rating_value']} din 5</strong> pe Google Maps, din {BRAND['rating_count']} evaluări. Atelierul este laureat <strong>Firma de Aur</strong> în Pitești.
     </div>
   </div>
 </section>
@@ -1569,9 +1539,9 @@ def build_blog():
 <section class="page-hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Blog &amp; Studii de Caz</span></nav>
-    <h1>Blog &amp; Studii de Caz Reale din Atelierul de Sprâncene</h1>
+    <h1>Jurnalul atelierului</h1>
     <div class="quick-answer-box" style="max-width:780px">
-      <strong>Explicații aplicate pe cazuri reale:</strong> Fiecare articol pornește dintr-o procedură lucrată în atelierul din Pitești, cu fotografii reale și răspunsuri clare pentru cliente și viitoare cursante.
+      Sfaturi de îngrijire și tehnici pentru sprâncene și gene, explicate pe cazuri din atelier.
     </div>
   </div>
 </section>
@@ -1636,14 +1606,14 @@ def build_blog():
         ]
 
         a_body = f"""
-<section class="page-hero">
+<section class="page-hero article-intro">
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Acasă</a> <span>/</span> <a href="../">Blog</a> <span>/</span> <span>{esc(post['tag'])}</span></nav>
       <span class="eyebrow">{esc(post['tag'])} • DE ADELA CZITRON • LECTURĂ {esc(post['read_min'])}</span>
       <h1>{esc(post['title'])}</h1>
       <div class="quick-answer-box">
-        <strong>Esențial de reținut:</strong> {esc(post['quick_answer'])}
+        {esc(post['quick_answer'])}
       </div>
     </div>
     <div class="hero-arch-wrap">
@@ -1668,7 +1638,7 @@ def build_blog():
       </div>
       <div class="hero-ctas" style="margin-bottom:0">
         <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Am%20citit%20articolul%20de%20pe%20site%20%C8%99i%20a%C8%99%20dori%20mai%20multe%20detalii." target="_blank" rel="noopener noreferrer">Scrie-i Adelei pe WhatsApp</a>
-        <a class="btn btn-outline" href="../../cursuri-academie/">Vezi Cursurile 1-la-1</a>
+        <a class="btn btn-outline" href="../../cursuri-academie/">Cursuri 1-la-1</a>
       </div>
     </div>
 
@@ -1783,43 +1753,32 @@ def build_contact():
     ]
 
     body = f"""
-<section class="page-hero">
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Contact &amp; Locație Pitești</span></nav>
-    <h1>Contact, Adresă și Programări în Pitești</h1>
-    <div class="quick-answer-box" style="max-width:780px">
-      <strong>Adresă verificată:</strong> Strada Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, 110001 Pitești, jud. Argeș • <strong>Telefon &amp; WhatsApp:</strong> <a href="tel:{BRAND['phone_e164']}" style="text-decoration:underline">{esc(BRAND['phone_display'])}</a> • <strong>Instagram:</strong> <a href="{esc(BRAND['instagram_url'])}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">{esc(BRAND['instagram_handle'])}</a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container academy-two-grid">
-    <div class="academy-card">
-      <div>
-        <span class="post-tag">PROGRAMĂRI SALON &amp; CURSURI 1-LA-1</span>
-        <h3>Scrie direct pe WhatsApp sau sună</h3>
-        <p style="margin-top:10px">Pentru o programare rapidă în salon, scrie-mi ce procedură îți dorești și în ce interval orar îți este mai comod. Pentru cursurile individuale 1-la-1, scrie cuvântul <strong>CURS</strong> și nivelul tău actual.</p>
-        <p style="margin-top:12px"><strong>Telefon:</strong> {esc(BRAND['phone_display'])}<br>
-        <strong>Instagram:</strong> {esc(BRAND['instagram_handle'])}<br>
-        <strong>Program:</strong> Pe bază de programare (Luni până Sâmbătă)</p>
+<section class="page-hero contact-intro">
+  <div class="container page-hero-split">
+    <div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Contact</span></nav>
+      <h1>Programări în Pitești</h1>
+      <p>Lucrez de luni până sâmbătă, cu programare. Scrie-mi ce procedură te interesează și când poți veni. Pentru înscrieri la cursuri, trimite-mi „CURS” și spune-mi ce experiență ai.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20%C3%AEn%20atelierul%20din%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Scrie pe WhatsApp</a>
+        <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>
       </div>
-      <div class="hero-ctas" style="margin-bottom:0">
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20%C3%AEn%20atelierul%20din%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Deschide WhatsApp</a>
-        <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}">Apelează {esc(BRAND['phone_display'])}</a>
+      <div class="studio-address">
+        <h2>Atelierul de Sprâncene</h2>
+        <p>{esc(BRAND['street'])}<br>{esc(BRAND['postal_code'])} Pitești, Argeș</p>
+        <p>Ca reper, caută copertina albă „Illusion” de lângă scara A.</p>
+        <div class="studio-links">
+          <a href="../cum-ajung/#tur-360">Tur 360°</a>
+          <a href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu Google Maps ↗</a>
+          <a href="{esc(BRAND['instagram_url'])}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
       </div>
     </div>
-
-    <div class="academy-card">
-      <div>
-        <span class="post-tag">LOCAȚIE CENTRALĂ ÎN PITEȘTI</span>
-        <h3>Atelierul de Sprâncene Adela Czitron</h3>
-        <p style="margin-top:10px"><strong>Adresă completă:</strong><br>{esc(BRAND['street'])}<br>Cod poștal {esc(BRAND['postal_code'])}, {esc(BRAND['city'])}, județul {esc(BRAND['county'])}</p>
-        <p style="margin-top:12px">Caută copertina albă „Illusion” de lângă scara A. Poți vedea intrarea din stradă în turul 360°.</p>
-      </div>
-      <div class="hero-ctas" style="margin-bottom:0">
-        <a class="btn btn-primary" href="../cum-ajung/#tur-360">Tur 360° • Google Maps</a>
-        <a class="btn btn-outline" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu Google Maps ↗</a>
+    <div class="hero-arch-wrap">
+      <div class="hero-arch-frame">
+        <div class="hero-arch-inner">
+          {render_img("adela-czitron-zambet-atelier", "Adela Czitron, Atelierul de Sprâncene din Pitești", slug)}
+        </div>
       </div>
     </div>
   </div>
@@ -1899,7 +1858,7 @@ def build_legal_and_404():
     <p style="color:var(--ink-soft);margin-bottom:24px">Linkul poate fi vechi sau scris incomplet. Poți reveni oricând la pagina principală, la lista de servicii sau la cursurile individuale 1-la-1 din Pitești.</p>
     <div class="hero-ctas" style="justify-content:center">
       <a class="btn btn-primary" href="./">Înapoi la Pagina Principală</a>
-      <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
+      <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1 <span aria-hidden="true">→</span></a>
       <a class="btn btn-outline" href="contact/">Contact Pitești</a>
     </div>
   </div>
