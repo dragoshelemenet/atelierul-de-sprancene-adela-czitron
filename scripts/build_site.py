@@ -406,7 +406,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=49">
+  <link rel="stylesheet" href="{p}assets/site.css?v=50">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -709,6 +709,42 @@ def render_instagram():
 </section>"""
 
 
+def hero_butterfly(mobile=False):
+    # Match each photograph's original coordinates. The cutout follows the
+    # hairline where the flight crosses behind the portrait.
+    if mobile:
+        key, size = "phone", "480 600"
+        edge = "M148 207Q146 139 185 132L251 92Q283 101 311 189Q353 196 331 250L274 308L149 288Z"
+        route = "M47 292C85 268 51 203 103 184S136 211 171 224S267 149 310 170S366 225 395 193S380 136 341 104"
+    else:
+        key, size = "wide", "1024 576"
+        edge = "M644 195Q640 142 666 131L746 85Q792 107 811 183Q842 197 816 250L763 304L650 289Z"
+        route = "M546 315C572 282 534 225 573 195S625 211 674 226S761 145 810 166S853 223 889 193S885 120 841 97"
+    return f"""<svg class="hero-flight flight-{key}" viewBox="0 0 {size}" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="behind-{key}"><path clip-rule="evenodd" d="M0 0H1200V700H0Z{edge}"/></clipPath>
+        <linearGradient id="silk-{key}" x1="0" y1="1" x2=".8" y2="0">
+          <stop stop-color="#f2e3cd"/><stop offset=".54" stop-color="#fffdf8"/><stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <g id="wing-{key}" fill="url(#silk-{key})" stroke="white" stroke-width=".55">
+          <path d="M0 1C-5-7-15-6-14 3C-14 9-10 13-7 11Q-2 10 0 1Z"/>
+          <path d="M0 2C-2-6-12-17-19-16C-22-15-18-5-15-2C-11 2-6 3 0 2Z"/>
+          <path d="M-1 1Q-9-5-18-14M-2 2L-15-3M-1 2L-11 8" fill="none" stroke="#dac6af" stroke-width=".5" opacity=".66"/>
+        </g>
+      </defs>
+      <g clip-path="url(#behind-{key})">
+        <g class="flight-track" style="offset-path:path('{route}')">
+          <g class="flight-bank">
+            <use class="silk-wing" href="#wing-{key}"/>
+            <g transform="scale(-1 1)"><use class="silk-wing" href="#wing-{key}"/></g>
+            <path d="M0-4Q-1-8-4-10M0-4Q1-8 4-10" fill="none" stroke="white" stroke-width=".65"/>
+            <path d="M0-5C2-5 1 5 0 8C-1 5-2-5 0-5Z" fill="#fffdf6"/>
+          </g>
+        </g>
+      </g>
+    </svg>"""
+
+
 def build_home():
     slug = ""
     title = "Adela Czitron Pitești | Atelierul de Sprâncene & Cursuri 1-la-1"
@@ -759,7 +795,7 @@ def build_home():
     <source media="(min-width: 741px)" srcset="assets/images/hero-plaster-desktop-1024w.webp 1024w, assets/images/hero-plaster-desktop-1600w.webp 1600w" sizes="100vw" type="image/webp">
     <img src="assets/images/hero-plaster-desktop-1600w.webp" width="1600" height="900" alt="Adela Czitron, Trainer Brow Artist și fondatoare Atelierul de Sprâncene Pitești, în nișa arhitecturală din travertin" class="hero-bg-img" fetchpriority="high" decoding="sync">
   </picture>
-  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true">{hero_butterfly()}</div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
@@ -779,6 +815,7 @@ def build_home():
         <source media="(max-width: 740px)" srcset="assets/images/hero-plaster-mobile-480w.webp 480w, assets/images/hero-plaster-mobile-760w.webp 760w" sizes="100vw" type="image/webp">
         <img src="assets/images/hero-plaster-mobile-760w.webp" width="760" height="950" alt="Adela Czitron în Atelierul de Sprâncene Pitești" fetchpriority="high" decoding="sync">
       </picture>
+      {hero_butterfly(mobile=True)}
     </div>
   </div>
 </section>
@@ -877,7 +914,6 @@ def build_home():
         <button type="button" aria-controls="training-video" aria-label="Redă demonstrația" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path class="play-icon" d="M7 4v16l13-8Z"/>
-            <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
           </svg>
         </button>
       </div>

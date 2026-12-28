@@ -3411,20 +3411,25 @@ a {
   display: grid;
   place-items: center;
   position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
   color: #fffaf3;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.training-film button:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+.training-film button svg {
+  box-sizing: content-box;
   background: #291c16b8;
   border-radius: 50%;
   border: 1px solid #fffaf375;
-  cursor: pointer;
+  padding: 12px;
 }
-.training-film button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.training-film .pause-icon, .training-film .is-playing .play-icon { display: none; }
-.training-film .is-playing .pause-icon { display: block; }
+.training-film .is-playing svg { display: none; }
 .training-feature .eyebrow { color: #e4b79e; }
 .training-feature p { color: #e3d5ca; margin: 14px 0 24px; }
 .training-list { margin-bottom: 24px; }
@@ -3591,7 +3596,7 @@ details.clean-acc[open] summary::after { color: var(--terracotta); background: t
       box-shadow: inset 0 -2px rgb(142 85 65 / 18%);
     }
     .result-picker.rotating [aria-pressed="true"]::after {
-      animation: result-progress 6s linear;
+      animation: result-progress 5s linear;
     }
     @keyframes result-in {
       from { transform: translateX(var(--travel)); }
@@ -4090,4 +4095,64 @@ html { scroll-padding-block: 92px 20px; }
   .ig-toggle:not([hidden]) { gap: 6px; }
   .ig-post svg { width: 16px; height: 16px; }
   #ig-topics:not([hidden]) { justify-content: space-between; gap: 6px; }
+}
+
+/* Position the butterfly in the same coordinate system as the portrait. */
+.hero-flight { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path('M0 0L1 1')) {
+    .hero-mobile-arch { position: relative; }
+    .hero-flight {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: 18%;
+      transform: translate(-50%, -18%);
+      width: 100%;
+      max-width: 1480px;
+      height: auto;
+      color-scheme: only light;
+    }
+    @media (min-width: 741px) and (max-width: 1120px) {
+      .flight-wide { top: 50%; transform: translate(-50%, -50%); }
+    }
+    @media (min-width: 741px) and (max-width: 764px) {
+      .flight-wide { width: 764px; left: 72%; transform: translate(-72%, -50%); }
+    }
+    .flight-track {
+      offset-rotate: 0deg;
+      offset-anchor: 0 0;
+      animation: drift-behind 13s linear infinite;
+    }
+    .flight-bank {
+      transform-origin: 0 0;
+      animation: flight-bank 13s ease-in-out infinite;
+    }
+    .silk-wing {
+      transform-origin: 0 0;
+      animation: flutter .41s ease-in-out infinite;
+    }
+    @keyframes drift-behind {
+      0%, 5% { offset-distance: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      24% { offset-distance: 24%; }
+      31% { offset-distance: 33%; }
+      43% { offset-distance: 64%; }
+      58% { offset-distance: 83%; opacity: 1; }
+      70%, 100% { offset-distance: 100%; opacity: 0; }
+    }
+    @keyframes flight-bank {
+      0%, 5% { transform: rotate(14deg) scale(.67); }
+      19% { transform: rotate(32deg) scale(.96); }
+      29% { transform: rotate(64deg) scale(.8); }
+      39% { transform: rotate(35deg) scale(.67); }
+      48% { transform: rotate(61deg) scale(.82); }
+      57% { transform: rotate(16deg) scale(.92); }
+      70%, 100% { transform: rotate(-37deg) scale(.53); }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: scaleX(.24) skewY(16deg); }
+      44%, 58% { transform: scaleX(1) skewY(0); }
+    }
+  }
 }
