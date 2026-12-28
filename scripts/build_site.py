@@ -10,12 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encoding="utf-8"))
 
 NAV_ITEMS = [
-    ("Acasă", ""),
     ("Servicii", "servicii/"),
-    ("Cursuri Academie", "cursuri-academie/"),
+    ("Cursuri", "cursuri-academie/"),
     ("Galerie", "galerie/"),
-    ("Blog", "blog/"),
-    ("Recenzii", "recenzii/"),
     ("Cum ajung", "cum-ajung/"),
     ("Contact", "contact/"),
 ]
@@ -349,7 +346,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=41">
+  <link rel="stylesheet" href="{p}assets/site.css?v=42">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -367,7 +364,7 @@ def render_shell(
         {"".join(nav_links)}
       </nav>
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI<span class="cta-city"> • PITEȘTI</span></a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">Programări</a>
         <button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
@@ -390,6 +387,7 @@ def render_shell(
             <div>
               <div class="footer-title">ADELA CZITRON</div>
               <p class="footer-min-sub">Atelierul de Sprâncene • Pitești</p>
+              <p class="footer-reading"><a href="{esc(href_to('blog/', slug_path))}">Blog</a> • <a href="{esc(href_to('recenzii/', slug_path))}">Recenzii</a></p>
             </div>
           </div>
         </div>
@@ -1717,21 +1715,20 @@ def build_arrival():
     interior_photo = "https://www.google.com/maps/place/Atelierul+de+Spr%C3%A2ncene+Adela+Czitron/@44.8599652,24.8693839,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDlO9_QXKUY3TUoDuipFK4P!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb7q9YpKHIvjbGy4zqJvmkG653o78Zp57gOfrvAwv-PLceZnWGVp1a_DRtW648s6_D-ZIUzevWTfXhGb0PB-fWKpTwqJHPMfx5bRzwzivQ4SBjzN_k6DdY7p_gqS41nKvjJTGyeeTvGc3r26%3Dw203-h360-k-no!7i2268!8i4032!4m9!3m8!1s0x40b2bdec6aff1837:0x4691771318e128db!8m2!3d44.8598964!4d24.8694595!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11xnn05jzq"
     # Official Maps embeds. The profile's default panorama shows staircase C.
     scenes = [
-        ("Intrarea", "Caută plăcuța „BL. 2, SC. A”. Numărul afișat de Street View indică poziția camerei în stradă.",
+        ("Intrarea", "Atelierul e la nr. 2. Street View afișează numărul din dreptul camerei.",
          "https://www.google.com/maps/embed?pb=!4v1798480634042!6m8!1m7!1srjmhEEwM48zQUJIfA5Zawg!2m2!1d44.86015800582737!2d24.86971018582343!3f124.78384686985643!4f0!5f0.7820865974627469",
          "https://www.google.com/maps/@?api=1&map_action=pano&pano=rjmhEEwM48zQUJIfA5Zawg&heading=124.78&pitch=0"),
-        ("Din stradă", "Urmează fațada din dreapta până la copertina albă.",
-         "https://www.google.com/maps/embed?pb=!4v1798480569487!6m8!1m7!1sdSgSKPa79waISmoQAADAaA!2m2!1d44.86005782049578!2d24.86949790462348!3f78.25596315789487!4f0!5f0.7820865974627469",
-         "https://www.google.com/maps/@?api=1&map_action=pano&pano=dSgSKPa79waISmoQAADAaA&heading=78.26&pitch=0"),
-        ("De la colț", "Copertina albă „Illusion” și treptele scării A se văd una lângă alta.",
-         "https://www.google.com/maps/embed?pb=!4v1798480658698!6m8!1m7!1sH1J6WWAw_BNbWsf-HIfIdA!2m2!1d44.86021286223184!2d24.86982391657314!3f201.13226792248747!4f0!5f0.7820865974627469",
-         "https://www.google.com/maps/@?api=1&map_action=pano&pano=H1J6WWAw_BNbWsf-HIfIdA&heading=201.13&pitch=0"),
-        ("Hartă", "Pe hartă vezi profilul atelierului. Pe stradă, caută copertina albă de lângă scara A.",
+        ("Hartă", "Strada Ana Ipătescu nr. 2, Pitești",
          "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2828.117809294447!2d24.8694595!3d44.8598964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b2bdec6aff1837%3A0x4691771318e128db!2sAtelierul%20de%20Spr%C3%A2ncene%20Adela%20Czitron!5e0!3m2!1sro!2sro!4v1798480508865!5m2!1sro!2sro",
          BRAND['maps_url']),
     ]
+    icons = {
+        "Intrarea": "M3 21h18M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M9 21V7h6v14m-2.5-7h.25",
+        "Hartă": "m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17",
+    }
     links = "".join(
-        f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" data-scene="{esc(embed)}" data-hint="{esc(hint)}">{label}</a>'
+        f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" data-scene="{esc(embed)}" data-hint="{esc(hint)}">'
+        f'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[label]}"/></svg>{label}</a>'
         for label, hint, embed, url in scenes
     )
     body = f"""<section class="arrival">
@@ -1745,22 +1742,18 @@ def build_arrival():
         <p>Caută copertina albă „Illusion”. Chiar lângă ea, în dreapta, se vede plăcuța albastră „BL. 2, SC. A”.</p>
         <a class="btn btn-primary" href="{esc(BRAND['directions_url'])}" target="_blank" rel="noopener noreferrer">Traseu spre scara A ↗</a>
         <p class="arrival-help">Ai nevoie de un reper? <a href="tel:{BRAND['phone_e164']}">Sună la {esc(BRAND['phone_display'])}</a></p>
+        <a class="inside-link" href="{esc(interior_photo)}" target="_blank" rel="noopener noreferrer">Fotografie din atelier ↗</a>
       </div>
       <div class="arrival-tour" id="tur-360" data-tour>
+        <div class="tour-views" role="group" aria-label="Vederi din Google Maps">{links}</div>
         <div class="tour-stage">
           <a class="tour-start" href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">
             <span class="eyebrow">Google Street View</span>
-            <span class="tour-title">Exteriorul atelierului</span>
             <span class="btn btn-primary">Pornește turul 360°</span>
           </a>
         </div>
-        <div class="tour-views" role="group" aria-label="Vederi din Google Maps">{links}</div>
-        <p class="tour-hint" aria-live="polite">Alege o vedere pentru a încărca imaginile din Google Maps.</p>
+        <p class="tour-hint" aria-live="polite">Imaginile din Google Maps se încarcă la alegerea unei vederi.</p>
         <a class="tour-external" hidden href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps ↗</a>
-        <a class="inside-link" href="{esc(interior_photo)}" target="_blank" rel="noopener noreferrer">
-          <span>În atelier</span>
-          <span>Vezi fotografia pe Google Maps ↗</span>
-        </a>
       </div>
     </div>
   </div>
@@ -2012,7 +2005,7 @@ Sitemap: {SITE_URL}sitemap.xml
 - [Galerie Foto Înainte și După]({SITE_URL}galerie/): 28 de fotografii reale din atelier, fără filtre.
 - [Despre Adela Czitron]({SITE_URL}despre-adela/): Experiență, filosofie de lucru și formare individuală.
 - [Recenzii Cliente]({SITE_URL}recenzii/): Evaluări reale 5.0 / 5 pe Google Maps.
-- [Cum ajung la atelier]({SITE_URL}cum-ajung/): Traseu spre scara A și trei panorame Street View din exterior.
+- [Cum ajung la atelier]({SITE_URL}cum-ajung/): Traseu spre scara A și vederea intrării în Google Street View.
 - [Contact și Adresă Pitești]({SITE_URL}contact/): Str. Ana Ipătescu nr. 2, Pitești, telefon și WhatsApp.
 
 ## Ghiduri și studii de caz pe blog
