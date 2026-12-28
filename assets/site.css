@@ -3188,8 +3188,11 @@ a {
   .atelier-proof-item {
     padding: 2px 12px;
   }
+  .atelier-proof-item:nth-child(odd) {
+    padding-left: 0;
+  }
   .atelier-proof-item strong {
-    font-size: 0.94rem;
+    font-size: 0.9rem;
   }
   .atelier-proof-item span {
     font-size: 0.72rem;

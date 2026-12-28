@@ -328,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=34">
+  <link rel="stylesheet" href="{p}assets/site.css?v=35">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -560,7 +560,7 @@ def build_home():
     <div class="atelier-proof-item"><strong>10+ ani</strong><span>Experiență în Pitești</span></div>
     <div class="atelier-proof-item"><strong>100% 1-la-1</strong><span>Cursuri fizice individuale</span></div>
     <div class="atelier-proof-item"><strong>5.0 ★</strong><span>Evaluare Google Maps</span></div>
-    <div class="atelier-proof-item"><strong>@beautyandart.ro</strong><span>Ambasador • Cod ADELA10</span></div>
+    <div class="atelier-proof-item"><strong>Cod ADELA10</strong><span>Ambasador @beautyandart.ro</span></div>
   </div>
 </div>
 
