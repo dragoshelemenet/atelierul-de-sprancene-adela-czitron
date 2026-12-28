@@ -219,9 +219,8 @@ def build_json_ld(
 def render_faqs_html(faqs: list, heading: str = "Întrebări frecvente") -> str:
     items_html = []
     for idx, (q, a) in enumerate(faqs):
-        open_attr = " open" if idx == 0 else ""
         items_html.append(
-            f'<details class="clean-acc"{open_attr}>'
+            f'<details class="clean-acc">'
             f"<summary>{esc(q)}</summary>"
             f'<div class="acc-body"><p>{esc(a)}</p></div>'
             f"</details>"
@@ -329,16 +328,11 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=29">
+  <link rel="stylesheet" href="{p}assets/site.css?v=30">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
   <a class="skip-link" href="#continut">Sari la conținutul principal</a>
-  <div class="top-trust-bar">
-    <div class="container">
-      <span class="top-star" aria-hidden="true">★</span> 5.0 Google Reviews • Peste 10 ani de experiență în Pitești
-    </div>
-  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="{esc(href_to('', slug_path))}" aria-label="Adela Czitron Atelierul de Sprâncene, pagina principală">
@@ -352,10 +346,7 @@ def render_shell(
         {"".join(nav_links)}
       </nav>
       <div class="header-actions">
-        <div class="header-cta-stack header-cta-desktop">
-          <a class="btn btn-primary btn-sm" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI • PITEȘTI</a>
-          <a class="header-phone-sub" href="tel:{BRAND['phone_e164']}">Telefon: {esc(BRAND['phone_display'])}</a>
-        </div>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{esc(wa_programare)}" target="_blank" rel="noopener noreferrer">PROGRAMĂRI • PITEȘTI</a>
         <button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" data-nav-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
@@ -542,21 +533,16 @@ def build_home():
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">★</span> TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
+      <p class="eyebrow">TRAINER SPRÂNCENE &amp; LAMINARE • PITEȘTI</p>
       <h1>
         <span class="hero-title-main">ADELA CZITRON</span>
         <span class="hero-title-sub">Atelierul de Sprâncene</span>
       </h1>
-      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești. Redescoperă-ți simetria naturală.</p>
+      <p class="hero-lead">Arta sprâncenelor naturale, sculptate cu precizie și pasiune în Pitești.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="servicii/">Vezi Serviciile →</a>
         <a class="btn btn-outline" href="cursuri-academie/">Cursuri 1-la-1</a>
       </div>
-      <div class="ambassador-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
-        <span>Ambasador oficial <strong>@beautyandart.ro</strong> • Cod: <strong>ADELA10</strong> (10% reducere)</span>
-      </div>
-      <p class="hero-trust-row"><span class="stars-gold" aria-hidden="true">★★★★★</span> Peste 10 ani experiență • Evaluare 5.0/5 Google Maps</p>
     </div>
     <div class="hero-mobile-arch">
       <picture>
@@ -631,51 +617,49 @@ def build_home():
   </div>
 </section>
 
-<section class="section" id="academie">
+<section class="section section-plaster" id="academie">
   <div class="container">
-    <div class="academy-panel">
-      <div class="section-header section-header-compact">
-        <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
-        <p>Formare profesională individuală, 100% fizică în Pitești</p>
-      </div>
-      <div class="academy-two-grid">
-        <article class="academy-card academy-card-detail">
-          <div>
-            <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
-            <span class="academy-pill-tag">Formare Individuală • Model Real</span>
-            <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
-            <ul class="academy-checks">
-              <li>Arhitectură pe fizionomie și pensat corect</li>
-              <li>Vopsire, colorimetrie, henna și laminare</li>
-              <li>Suport de curs tipărit și mentorat 1-la-1</li>
-            </ul>
-          </div>
-          <div>
-            <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă</a>
-          </div>
-        </article>
-        <article class="academy-card academy-card-detail">
-          <div>
-            <h3>Masterclass Perfecționare Trainer</h3>
-            <span class="academy-pill-tag">Nivel Avansat • 1-la-1</span>
-            <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat pe tema aleasă.</p>
-            <ul class="academy-checks">
-              <li>Deschidere chimică blândă (tonare)</li>
-              <li>Korean Lash Lift pentru gene dificile</li>
-              <li>Sesiune adaptată exact pe nevoile tale</li>
-            </ul>
-          </div>
-          <div>
-            <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#masterclass-perfectionare">Află programa completă</a>
-          </div>
-        </article>
-      </div>
-      <div class="academy-badge-center">
-        <span class="ambassador-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
-          <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
-        </span>
-      </div>
+    <div class="section-header section-header-compact">
+      <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
+      <p>Formare profesională individuală, 100% fizică în Pitești</p>
+    </div>
+    <div class="academy-two-grid">
+      <article class="academy-card academy-card-detail">
+        <div>
+          <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
+          <span class="academy-pill-tag">Formare Individuală • Model Real</span>
+          <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
+          <ul class="academy-checks">
+            <li>Arhitectură pe fizionomie și pensat corect</li>
+            <li>Vopsire, colorimetrie, henna și laminare</li>
+            <li>Suport de curs tipărit și mentorat 1-la-1</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă</a>
+        </div>
+      </article>
+      <article class="academy-card academy-card-detail">
+        <div>
+          <h3>Masterclass Perfecționare Trainer</h3>
+          <span class="academy-pill-tag">Nivel Avansat • 1-la-1</span>
+          <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat pe tema aleasă.</p>
+          <ul class="academy-checks">
+            <li>Deschidere chimică blândă (tonare)</li>
+            <li>Korean Lash Lift pentru gene dificile</li>
+            <li>Sesiune adaptată exact pe nevoile tale</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#masterclass-perfectionare">Află programa completă</a>
+        </div>
+      </article>
+    </div>
+    <div class="academy-badge-center">
+      <span class="ambassador-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
+        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
+      </span>
     </div>
   </div>
 </section>

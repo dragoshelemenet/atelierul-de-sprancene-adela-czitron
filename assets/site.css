@@ -2591,3 +2591,37 @@ details.clean-acc[open] summary::after {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   V30 CALM EDITORIAL RHYTHM & FLAT ARCHITECTURAL ELEVATION
+   ========================================================================== */
+.section {
+  padding: 76px 0;
+}
+
+.section-header {
+  margin-bottom: 42px;
+}
+
+.arch-card-unified,
+.academy-card-detail,
+.review-card-google,
+.ba-card,
+.post-card,
+.clean-acc {
+  box-shadow: 0 4px 16px rgba(43, 33, 28, 0.035);
+}
+
+.section-plaster {
+  border-top: 1px solid rgba(216, 199, 183, 0.7);
+  border-bottom: 1px solid rgba(216, 199, 183, 0.7);
+}
+
+@media (max-width: 740px) {
+  .section {
+    padding: 48px 0;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+}
