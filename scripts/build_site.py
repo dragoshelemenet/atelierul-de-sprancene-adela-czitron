@@ -228,7 +228,7 @@ def render_faqs_html(faqs: list, heading: str = "Întrebări frecvente") -> str:
     return (
         '<section class="section section-alt">'
         '<div class="container">'
-        f'<div class="section-header"><h2>{esc(heading)}</h2></div>'
+        f'<div class="section-header section-header-split"><h2>{esc(heading)}</h2><p>Răspunsuri clare din practica zilnică a atelierului din Pitești.</p></div>'
         f'<div class="details-stack">{"".join(items_html)}</div>'
         "</div></section>"
     )
@@ -328,7 +328,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=31">
+  <link rel="stylesheet" href="{p}assets/site.css?v=32">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -470,13 +470,14 @@ def render_reviews_block(current_slug: str, show_more_link: bool = True, open_ed
         )
     return f"""<section class="section section-card-bg" id="recenzii">
   <div class="container">
-    <div class="section-header">
-      <div class="reviews-eyebrow">5.0 <span class="stars-gold" aria-label="5 din 5 stele">★★★★★</span> GOOGLE REVIEWS</div>
-      <h2>Ce spun clientele noastre</h2>
-      <p>11 recenzii verificate pe Google Maps • Evaluare maximă 5/5</p>
+    <div class="section-header section-header-split">
+      <div>
+        <div class="reviews-eyebrow">5.0 <span class="stars-gold" aria-label="5 din 5 stele">★★★★★</span> • 11 RECENZII GOOGLE MAPS</div>
+        <h2>Ce spun clientele noastre</h2>
+      </div>
+      {f'<a class="section-side-link" href="{esc(href_to("recenzii/", current_slug))}">Toate recenziile Google Maps →</a>' if show_more_link else ''}
     </div>
-    <div class="reviews-grid">{"".join(cards)}</div>
-    {more_btn}
+    <div class="reviews-editorial-grid">{"".join(cards)}</div>
   </div>
 </section>"""
 
@@ -556,9 +557,12 @@ def build_home():
 
 <section class="section section-servicii" id="servicii">
   <div class="container">
-    <div class="section-header">
-      <h2>Servicii &amp; Specializări</h2>
-      <p>Tratamente personalizate pentru sprâncene și gene, adaptate trăsăturilor tale.</p>
+    <div class="section-header section-header-split">
+      <div>
+        <h2>Servicii &amp; Specializări</h2>
+        <p>Tratamente personalizate pentru sprâncene și gene, adaptate trăsăturilor tale.</p>
+      </div>
+      <a class="section-side-link" href="servicii/">Vezi toate serviciile →</a>
     </div>
     <div class="arch-cards-grid">
       <a class="arch-card arch-card-unified arch-card-before" href="laminare-sprancene-pitesti/">
@@ -616,49 +620,42 @@ def build_home():
   </div>
 </section>
 
-<section class="section section-plaster" id="academie">
+<section class="section section-espresso" id="academie">
   <div class="container">
-    <div class="section-header section-header-compact">
-      <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
-      <p>Formare profesională individuală, 100% fizică în Pitești</p>
+    <div class="section-header section-header-split">
+      <div>
+        <h2>ACADEMIE &amp; CURSURI 1&#8209;LA&#8209;1</h2>
+        <p>Formare profesională individuală, 100% fizică în Pitești, cu practică pe model real.</p>
+      </div>
+      <a class="section-side-link section-side-link-light" href="cursuri-academie/">Vezi detaliile academiei →</a>
     </div>
-    <div class="academy-two-grid">
-      <article class="academy-card academy-card-detail">
-        <div>
-          <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
-          <span class="academy-pill-tag">Formare Individuală • Model Real</span>
-          <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
-          <ul class="academy-checks">
-            <li>Arhitectură pe fizionomie și pensat corect</li>
-            <li>Vopsire, colorimetrie, henna și laminare</li>
-            <li>Suport de curs tipărit și mentorat 1-la-1</li>
-          </ul>
-        </div>
-        <div>
-          <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă</a>
-        </div>
+    <div class="academy-editorial-split">
+      <article class="academy-col">
+        <span class="academy-pill-tag">Formare Individuală • Model Real</span>
+        <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
+        <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
+        <ul class="academy-checks">
+          <li>Arhitectură pe fizionomie și pensat corect</li>
+          <li>Vopsire, colorimetrie, henna și laminare</li>
+          <li>Suport de curs tipărit și mentorat 1-la-1</li>
+        </ul>
+        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă →</a>
       </article>
-      <article class="academy-card academy-card-detail">
-        <div>
-          <h3>Masterclass Perfecționare Trainer</h3>
-          <span class="academy-pill-tag">Nivel Avansat • 1-la-1</span>
-          <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat pe tema aleasă.</p>
-          <ul class="academy-checks">
-            <li>Deschidere chimică blândă (tonare)</li>
-            <li>Korean Lash Lift pentru gene dificile</li>
-            <li>Sesiune adaptată exact pe nevoile tale</li>
-          </ul>
-        </div>
-        <div>
-          <a class="btn btn-outline btn-sm-pill" href="cursuri-academie/#masterclass-perfectionare">Află programa completă</a>
-        </div>
+      <article class="academy-col">
+        <span class="academy-pill-tag">Nivel Avansat • 1-la-1</span>
+        <h3>Masterclass Perfecționare Trainer</h3>
+        <p>Tehnici avansate, colorimetrie, tonare chimică și mentorat personalizat pe tema aleasă.</p>
+        <ul class="academy-checks">
+          <li>Deschidere chimică blândă (tonare)</li>
+          <li>Korean Lash Lift pentru gene dificile</li>
+          <li>Sesiune adaptată exact pe nevoile tale</li>
+        </ul>
+        <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#masterclass-perfectionare">Află programa completă →</a>
       </article>
     </div>
-    <div class="academy-badge-center">
-      <span class="ambassador-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
-        <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10%: <strong>ADELA10</strong></span>
-      </span>
+    <div class="academy-espresso-foot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/></svg>
+      <span>Ambasador Oficial <strong>@beautyandart.ro</strong> • Cod 10% reducere: <strong>ADELA10</strong></span>
     </div>
   </div>
 </section>
@@ -667,26 +664,29 @@ def build_home():
 
 <section class="section section-alt" id="transformari">
   <div class="container">
-    <div class="section-header">
-      <h2>Transformări Înainte &amp; După</h2>
-      <p>Trage cursorul stânga sau dreapta pe fiecare fotografie ca să vezi diferența reală de formă, ton și curbură.</p>
+    <div class="section-header section-header-split">
+      <div>
+        <h2>Transformări Înainte &amp; După</h2>
+        <p>Trage cursorul stânga sau dreapta pe fiecare fotografie ca să vezi diferența reală.</p>
+      </div>
+      <a class="section-side-link" href="galerie/">Vezi toate cele 28 de lucrări →</a>
     </div>
     <div class="ba-sliders-grid">
       {render_ba_slider("laminare-sprancene-inainte-blonda", "laminare-sprancene-dupa-blonda", "Laminare & Nuanțare Sprâncene", "Așezarea ordonată a firelor și definirea caldă a formei pe păr blond.", slug)}
       {render_ba_slider("tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa", "Tonare + Vopsire & Simetrie", "Corectarea asimetriei și aducerea sprâncenelor în ton cu șuvițele părului.", slug)}
       {render_ba_slider("korean-lash-lift-inainte-profil", "korean-lash-lift-dupa-profil", "Laminare Gene Korean Lash Lift", "Ridicare vizibilă direct de la baza genelor drepte, fără extensii.", slug)}
     </div>
-    <div style="text-align:center;margin-top:30px">
-      <a class="btn btn-outline" href="galerie/">Vezi toate cele 28 de lucrări în Galerie →</a>
-    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-header">
-      <h2>Din Atelier: Blog &amp; Sfaturi Utile</h2>
-      <p>Explicații sincere direct din practica de zi cu zi pentru cliente și viitoare specialiste brow artist.</p>
+    <div class="section-header section-header-split">
+      <div>
+        <h2>Din Atelier: Blog &amp; Sfaturi Utile</h2>
+        <p>Explicații sincere din practica de zi cu zi pentru cliente și viitoare specialiste.</p>
+      </div>
+      <a class="section-side-link" href="blog/">Toate articolele →</a>
     </div>
     <div class="cards-3-grid">
       {"".join(post_cards)}
