@@ -116,7 +116,8 @@ def base_org_graph() -> list:
                 "Laminare sprâncene",
                 "Laminare gene tehnica coreeană (Korean Lash Lift)",
                 "Colorimetrie și tonare chimică sprâncene",
-                "Aplicare Henna Brows",
+                "Rarefiere mecanică a sprâncenelor",
+                "Vopsire cu henna sau vopsea chimică",
                 "Cursuri individuale 1-la-1 brow artist",
             ],
             "sameAs": [BRAND["instagram_url"], BRAND["threads_url"]],
@@ -328,7 +329,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=35">
+  <link rel="stylesheet" href="{p}assets/site.css?v=36">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
@@ -401,7 +402,7 @@ def render_shell(
     </div>
   </div>
 
-  <script defer src="{p}assets/site.js?v=6"></script>
+  <script defer src="{p}assets/site.js?v=7"></script>
 </body>
 </html>
 """
@@ -641,11 +642,11 @@ def build_home():
     <div class="academy-editorial-split">
       <article class="academy-col">
         <span class="academy-pill-tag">Formare Individuală • Model Real</span>
-        <h3>Curs de Bază: Laminare Sprâncene &amp; Gene</h3>
+        <h3>Curs de bază pentru sprâncene și gene</h3>
         <p>Suport de curs tipărit, teorie clară și practică asistată pas cu pas pe model real.</p>
         <ul class="academy-checks">
-          <li>Arhitectură pe fizionomie și pensat corect</li>
-          <li>Vopsire, colorimetrie, henna și laminare</li>
+          <li>Arhitectură, pensat și rarefiere mecanică</li>
+          <li>Colorimetrie, vopsire cu henna sau vopsea chimică și laminare</li>
           <li>Suport de curs tipărit și mentorat 1-la-1</li>
         </ul>
         <a class="btn btn-light-outline btn-sm-pill" href="cursuri-academie/#curs-baza">Află programa completă →</a>
@@ -715,15 +716,15 @@ def build_home():
 def build_servicii():
     slug = "servicii/"
     title = "Servicii Sprâncene & Laminare Pitești | Adela Czitron"
-    desc = "Servicii în Atelierul de Sprâncene Adela Czitron Pitești: stilizare pe fizionomie, tonare, vopsit, henna, laminare sprâncene și Korean Lash Lift."
+    desc = "Stilizare sprâncene în Pitești cu Adela Czitron. Rarefiere mecanică, tonare, vopsire cu henna sau vopsea chimică și laminare de sprâncene și gene."
     faqs = [
         (
             "Cum știu dacă am nevoie de laminare sprâncene sau doar de stilizare și vopsit?",
-            "La începutul programării analizăm direcția de creștere și textura firului. Dacă firele cresc în jos, sunt rigide sau au vârtejuri, laminarea ajută mult la ordonare. Dacă firul este deja așezat frumos, o arhitectură din pensat și vopsire sau henna este suficientă.",
+            "La începutul programării mă uit la direcția de creștere și la textura firelor. Dacă se așază bine după ce le pieptăn, putem păstra forma prin pensat și vopsire. Pentru firele rebele sau ondulate, verific dacă se potrivesc pentru laminare.",
         ),
         (
             "Cât timp durează o programare în atelierul din Pitești?",
-            "O stilizare cu pensat și vopsit durează aproximativ 35 până la 45 de minute, iar ședințele de laminare sprâncene, tonare complexă sau Korean Lash Lift durează în jur de 50 până la 65 de minute.",
+            "Pentru stilizare și vopsire cu henna sau vopsea chimică rezervă 60 de minute. Laminarea sprâncenelor durează între 60 și 90 de minute. Pentru laminarea genelor prin tehnica Korean Lash Lift, rezervă între 55 și 65 de minute.",
         ),
         (
             "Cum mă programez și cum aflu tariful exact pentru procedura mea?",
@@ -737,9 +738,9 @@ def build_servicii():
             "@id": f"{SITE_URL}{slug}#lista-servicii",
             "name": "Servicii Atelierul de Sprâncene Adela Czitron Pitești",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Arhitectură, Pensat și Stilizare Sprâncene pe Fizionomie"},
-                {"@type": "ListItem", "position": 2, "name": "Tonare Chimică Blândă, Colorimetrie și Vopsire Sprâncene"},
-                {"@type": "ListItem", "position": 3, "name": "Stilizare și Nuanțare cu Henna Brows"},
+                {"@type": "ListItem", "position": 1, "name": "Stilizare, pensat și rarefiere mecanică a sprâncenelor"},
+                {"@type": "ListItem", "position": 2, "name": "Decolorare chimică (tonare) și vopsire"},
+                {"@type": "ListItem", "position": 3, "name": "Stilizare și vopsire cu henna sau vopsea chimică"},
                 {"@type": "ListItem", "position": 4, "name": "Laminare Sprâncene cu Tratament Nutritiv"},
                 {"@type": "ListItem", "position": 5, "name": "Laminare Gene Tehnica Coreeană (Korean Lash Lift)"},
             ],
@@ -753,7 +754,7 @@ def build_servicii():
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Servicii</span></nav>
       <h1>Servicii de Stilizare Sprâncene și Laminare Gene în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>Pe scurt:</strong> În Atelierul de Sprâncene Adela Czitron (Str. Ana Ipătescu nr. 2, Pitești) lucrăm fiecare formă individual, pe fizionomia și mimica ta reală, fără șabloane standard: stilizare, vopsit, henna, deschidere chimică blândă (tonare), laminare sprâncene și laminare gene Korean Lash Lift.
+        În atelierul din Pitești poți alege stilizarea sprâncenelor, rarefierea mecanică, tonarea sau vopsirea cu henna ori cu vopsea chimică. Fac și laminare de sprâncene și de gene (Korean Lash Lift).
       </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20A%C8%99%20dori%20o%20programare%20pentru%20spr%C3%A2ncene%20%2F%20gene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programează-te pe WhatsApp</a>
@@ -778,7 +779,7 @@ def build_servicii():
       <p>Fiecare fir reacționează diferit, așa că alegem tehnica în funcție de densitate, culoarea părului și rezultatul pe care vrei să îl vezi dimineața în oglindă.</p>
     </div>
     <div class="table-wrap">
-      <table class="clean-table">
+      <table class="clean-table service-times">
         <thead>
           <tr>
             <th>Procedură</th>
@@ -789,34 +790,34 @@ def build_servicii():
         </thead>
         <tbody>
           <tr>
-            <td><strong>Arhitectură, Pensat &amp; Vopsit Clasic</strong></td>
-            <td>Sprâncene cu formă crescută neuniform care au nevoie de simetrie și definire naturală pe fir</td>
-            <td>~35 la 45 min</td>
+            <td><strong>Stilizare și pensat</strong></td>
+            <td>Stabilim forma după trăsăturile tale. Acolo unde firele sunt prea dese, putem face și rarefiere mecanică.</td>
+            <td>35-45 min</td>
             <td>3 la 4 săptămâni</td>
           </tr>
           <tr>
-            <td><strong>Tonare Chimică + Vopsire Armonizată</strong></td>
+            <td><strong>Decolorare chimică (tonare) și vopsire</strong></td>
             <td>Sprâncene foarte închise sau reci care înăspresc chipul față de părul vopsit blond, șaten cald ori arămiu</td>
-            <td>~45 la 60 min</td>
+            <td>45-60 min</td>
             <td>4 la 6 săptămâni</td>
           </tr>
           <tr>
-            <td><strong>Stilizare &amp; Henna Brows</strong></td>
-            <td>Sprâncene cu mici goluri unde dorim o amprentă mai plină și catifelată la baza firului</td>
-            <td>~45 min</td>
+            <td><strong>Stilizare și vopsire cu henna sau vopsea chimică</strong></td>
+            <td>Aleg produsul după fir și piele. Efectul natural sau grafic ține de tehnica de aplicare. Acopăr golurile prin vopsire fir cu fir.</td>
+            <td>60 min</td>
             <td>3 la 5 săptămâni pe fir</td>
           </tr>
           <tr>
-            <td><strong>Laminare Sprâncene</strong></td>
-            <td>Fire rebele, ondulate, crescute în jos sau asimetrice care au nevoie de direcție și volum ordonat</td>
-            <td>~50 la 60 min</td>
+            <td><strong>Laminare sprâncene</strong></td>
+            <td>Fire rebele sau ondulate care au nevoie de o așezare mai uniformă</td>
+            <td>60-90 min</td>
             <td>5 la 7 săptămâni</td>
           </tr>
           <tr>
             <td><strong>Laminare Gene Korean Lash Lift</strong></td>
             <td>Toate tipurile de gene, în special genele mici, drepte sau țepoase care au nevoie de ridicare de la bază</td>
-            <td>~55 la 65 min</td>
-            <td>Până la 7 săptămâni</td>
+            <td>55-65 min</td>
+            <td>până la 7 săptămâni</td>
           </tr>
         </tbody>
       </table>
@@ -829,8 +830,8 @@ def build_servicii():
         </a>
         <div class="post-card-body">
           <span class="post-tag">SPRÂNCENE • PITEȘTI</span>
-          <h3><a href="../laminare-sprancene-pitesti/">Stilizare, Laminare, Tonare &amp; Henna Sprâncene</a></h3>
-          <p>Vezi exemple reale înainte și după, când merită făcută laminarea, cum îmblânzim sprâncenele prea negre prin tonare și cum corectăm asimetriile fără să subțiem forma.</p>
+          <h3><a href="../laminare-sprancene-pitesti/">Stilizare, rarefiere, tonare și laminare sprâncene</a></h3>
+          <p>Vezi cum aleg între henna și vopsea chimică și cum obțin un efect natural sau grafic prin tehnica de aplicare.</p>
           <a class="post-link" href="../laminare-sprancene-pitesti/">Deschide pagina dedicată sprâncenelor →</a>
         </div>
       </article>
@@ -898,15 +899,15 @@ def build_servicii():
 def build_sprancene():
     slug = "laminare-sprancene-pitesti/"
     title = "Laminare & Stilizare Sprâncene Pitești | Adela Czitron"
-    desc = "Laminare sprâncene, arhitectură pe fizionomie, tonare chimică blândă și vopsire în Pitești cu Adela Czitron. Vezi lucrări reale înainte și după."
+    desc = "Stilizare și laminare de sprâncene în Pitești cu Adela Czitron. Rarefiere mecanică, tonare și vopsire cu henna sau vopsea chimică, inclusiv fir cu fir."
     faqs = [
         (
             "Laminarea sprâncenelor lasă firele lipite de piele?",
             "Nu. Lucrăm laminarea în direcția naturală de creștere a arcului tău, astfel încât sprâncenele să pară mai pline, ordonate și moi la atingere, nu lipite rigid în sus.",
         ),
         (
-            "Ce înseamnă tonarea sprâncenelor și cu ce diferă de decolorare?",
-            "Tonarea este o deschidere chimică blândă și controlată cu 1 sau 2 tonuri, folosită atunci când sprâncenele naturale sunt prea negre față de părul vopsit. Spre deosebire de decolorarea agresivă, firul nu rămâne golit de pigment și nu capătă tentă galbenă.",
+            "Care este diferența dintre rarefierea mecanică și tonare?",
+            "Prin rarefiere mecanică reduc densitatea în zonele în care firele se suprapun. Prin tonare deschid nuanța firelor. Alegem tehnica în funcție de cât de dese sunt sprâncenele și de culoarea lor.",
         ),
         (
             "La cât timp se repetă laminarea sprâncenelor?",
@@ -939,8 +940,8 @@ def build_sprancene():
         {
             "@type": "Service",
             "@id": f"{SITE_URL}{slug}#service",
-            "name": "Stilizare, Tonare și Laminare Sprâncene Pitești",
-            "serviceType": "Stilizare și laminare sprâncene",
+            "name": "Stilizare, rarefiere mecanică, tonare și laminare sprâncene în Pitești",
+            "serviceType": ["Stilizare sprâncene", "Rarefiere mecanică", "Tonare", "Vopsire cu henna sau vopsea chimică", "Laminare sprâncene"],
             "provider": {"@id": f"{SITE_URL}#salon"},
             "areaServed": {"@type": "City", "name": "Pitești"},
             "description": desc,
@@ -952,9 +953,10 @@ def build_sprancene():
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <a href="../servicii/">Servicii</a> <span>/</span> <span>Sprâncene Pitești</span></nav>
-      <h1>Laminare, Tonare și Stilizare Sprâncene în Pitești</h1>
+      <h1>Stilizare, rarefiere și laminare de sprâncene în Pitești</h1>
       <div class="quick-answer-box">
-        <strong>Rezultat natural, adaptat chipului tău:</strong> Construim forma sprâncenelor după proporțiile feței, așezăm firele rebele prin laminare blândă și armonizăm culoarea cu părul tău prin colorimetrie, tonare controlată sau Henna Brows.
+        <strong>Stilizare, decolorare mecanică (rarefiere) și decolorare chimică (tonare)</strong><br>
+        Pentru vopsire aleg henna sau vopsea chimică în funcție de fir și de piele. În atelier fac și laminare de sprâncene și <a href="../laminare-gene-korean-pitesti/">laminare de gene</a>.
       </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Vreau%20o%20programare%20pentru%20stilizare%20%2F%20laminare%20spr%C3%A2ncene%20%C3%AEn%20Pite%C8%99ti." target="_blank" rel="noopener noreferrer">Programare Sprâncene WhatsApp</a>
@@ -1002,26 +1004,32 @@ def build_sprancene():
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">TEHNICI EXPLICATE SIMPLU</span>
-      <h2>Cum alegem între Laminare, Tonare și Henna</h2>
+      <h2>Cum alegem tehnica pentru sprâncenele tale</h2>
     </div>
     <div class="details-stack">
       <details class="clean-acc" open>
         <summary>Laminarea sprâncenelor: ordine și volum fără aspect rigid</summary>
         <div class="acc-body">
-          <p>Laminarea este soluția potrivită când firele tale sunt groase, cresc în jos peste pleoapă sau lasă mici goluri care nu pot fi acoperite doar din pensat. Emulsiile înmoaie temporar structura firului ca să îl putem așeza în unghiul firesc al arcadei, iar la final sigilăm cu tratament nutritiv ca firul să rămână suplu.</p>
+          <p>La început pieptăn sprâncenele și mă uit la direcția firelor. Dacă sunt rebele sau ondulate, verific dacă le putem așeza prin laminare. Pentru această programare rezervă între 60 și 90 de minute.</p>
         </div>
       </details>
       <details class="clean-acc">
-        <summary>Tonarea chimică: pentru sprâncene prea negre față de părul din cap</summary>
+        <summary>Decolorare mecanică (rarefiere) pentru sprâncene dese</summary>
+        <div class="acc-body">
+          <p>Uneori, sprânceana pare mai închisă doar în locurile în care se suprapun multe fire. Prin rarefiere mecanică reduc densitatea exact acolo și păstrez conturul sprâncenei. Predau această tehnică și la <a href="../cursuri-academie/#curs-baza">cursul individual de bază</a>.</p>
+        </div>
+      </details>
+      <details class="clean-acc">
+        <summary>Decolorare chimică (tonare) pentru sprâncene prea închise</summary>
         <div class="acc-body">
           <p>Atunci când îți deschizi părul la coafor dar sprâncenele rămân negre sau cenușiu închis, simpla aplicare a unei vopsele maro nu poate deschide un fir deja întunecat. Prin tonare coborâm blând treapta de culoare cu 1 sau 2 tonuri, fără decolorare agresivă, apoi nuanțăm exact pe subtonul părului tău.</p>
           <p>Am explicat pas cu pas această procedură și în <a href="../blog/deschidere-chimica-tonare-sprancene-vs-decolorare/" style="color:var(--terracotta);font-weight:600">articolul dedicat tonării sprâncenelor de pe blog</a>.</p>
         </div>
       </details>
       <details class="clean-acc">
-        <summary>Vopsire clasică ton pe ton vs Henna Brows</summary>
+        <summary>Vopsire cu henna sau vopsea chimică</summary>
         <div class="acc-body">
-          <p>Dacă ai fire suficiente și vrei un aspect cât mai aerisit, vopseaua profesională colorează firul și lasă doar o umbră discretă pe piele. Dacă ai zone unde firele au fost pensate greșit în trecut și avem nevoie de o amprentă mai plină la bază până crește firul natural, Henna Brows oferă acea susținere catifelată.</p>
+          <p>Aleg produsul după nevoile firului și ale pielii tale. Cu ambele pot obține un rezultat natural sau grafic. Diferența o face felul în care aplic culoarea. Unde sunt goluri, folosesc tehnica de vopsire fir cu fir.</p>
         </div>
       </details>
     </div>
@@ -1199,7 +1207,7 @@ def build_korean_lash():
 def build_cursuri():
     slug = "cursuri-academie/"
     title = "Cursuri Sprâncene & Laminare Pitești 1-la-1 | Adela Czitron"
-    desc = "Cursuri fizice individuale 1-la-1 de stilizare sprâncene, colorimetrie, henna, laminare și Korean Lash Lift în Pitești cu Adela Czitron (10+ ani)."
+    desc = "Curs de bază 1-la-1 în Pitești cu Adela Czitron. Înveți stilizare, rarefiere mecanică, colorimetrie, vopsire și laminare pe model real."
     faqs = [
         (
             "Cursurile se țin în grup sau individual?",
@@ -1224,7 +1232,7 @@ def build_cursuri():
             "@type": "Course",
             "@id": f"{SITE_URL}{slug}#curs-baza-schema",
             "name": "Curs Fizic Individual 1-la-1 de Bază: Stilizare și Laminare Sprâncene Pitești",
-            "description": "Formare individuală 1-la-1 pentru începătoare în Pitești: arhitectură pe fizionomie, pensat, colorimetrie, vopsire, henna și laminare sprâncene pe model real.",
+            "description": "Formare individuală 1-la-1 pentru începătoare în Pitești: arhitectură pe fizionomie, pensat, rarefiere mecanică, colorimetrie, vopsire cu henna sau vopsea chimică și laminare sprâncene pe model real.",
             "provider": {"@id": f"{SITE_URL}#salon"},
             "instructor": {"@id": f"{SITE_URL}#adela-czitron"},
             "inLanguage": "ro",
@@ -1295,7 +1303,8 @@ def build_cursuri():
         <div>
           <span class="post-tag">NIVEL 1 • DE LA ZERO LA PRIMELE CLIENTE</span>
           <h3>Curs Individual de Bază (1-la-1)</h3>
-          <p style="margin-top:10px">Gândit pentru tine dacă ești la început și vrei o fundație curată, fără goluri în înțelegere. Luăm fiecare etapă calm, de la organizarea mesei de lucru și igienă până la arhitectura pe fizionomii reale, pensat corect, tehnici de vopsire, colorimetrie de bază și laminare.</p>
+          <p style="margin-top:10px">Începem cu igiena și organizarea mesei de lucru. Pe model real înveți cum alegi forma sprâncenelor, cum pensezi și când folosești <strong>rarefierea mecanică</strong> pentru zonele prea dese.</p>
+          <p style="margin-top:10px">Lucrăm apoi la colorimetrie, vopsire și laminare. Îți arăt cum alegi între henna și vopsea chimică în funcție de fir și piele și cum aplici culoarea pentru un efect natural sau grafic.</p>
           <p style="margin-top:10px"><strong>Include:</strong> Suport de curs tipărit Adela Czitron, demonstrație completă explicată pas cu pas, practică pe model real asistată 1-la-1, diplomă de participare și ghidare pentru prima trusă de produse (cu 10% reducere prin codul ADELA10 pe beautyandart.ro).</p>
         </div>
         <div>
@@ -1906,7 +1915,7 @@ Sitemap: {SITE_URL}sitemap.xml
     # llms.txt & llms-full.txt (GEO / AI Browsing readiness)
     llms_txt = f"""# {BRAND['name']} (Pitești, România)
 
-> Atelier specializat în stilizarea naturală a sprâncenelor, tonare chimică blândă, Henna Brows, laminare sprâncene, laminare gene tehnica coreeană (Korean Lash Lift) și cursuri fizice individuale 1-la-1 în Pitești, fondat de trainer brow artist Adela Czitron (peste 10 ani de experiență).
+> Atelier specializat în stilizarea sprâncenelor, rarefiere mecanică, tonare, vopsire cu henna sau vopsea chimică, laminare sprâncene, laminare gene tehnica coreeană (Korean Lash Lift) și cursuri fizice individuale 1-la-1 în Pitești, fondat de trainer brow artist Adela Czitron (peste 10 ani de experiență).
 
 ## Date oficiale verificate (NAP)
 - Denumire: {BRAND['name']}
@@ -1920,9 +1929,9 @@ Sitemap: {SITE_URL}sitemap.xml
 ## Pagini principale
 - [Acasă]({SITE_URL}): Prezentare atelier, servicii, transformări înainte și după, cursuri 1-la-1 și recenzii.
 - [Servicii Salon Pitești]({SITE_URL}servicii/): Comparație completă între procedurile pentru sprâncene și gene.
-- [Laminare, Tonare și Stilizare Sprâncene Pitești]({SITE_URL}laminare-sprancene-pitesti/): Arhitectură pe fizionomie, laminare și deschidere chimică blândă.
+- [Laminare, Tonare și Stilizare Sprâncene Pitești]({SITE_URL}laminare-sprancene-pitesti/): Rarefiere mecanică, tonare, laminare și vopsire fir cu fir.
 - [Laminare Gene Tehnica Coreeană (Korean Lash Lift) Pitești]({SITE_URL}laminare-gene-korean-pitesti/): Curbură de la baza genelor timp de până la 7 săptămâni, ideală și pentru gene scurte sau drepte.
-- [Cursuri Fizice Individuale 1-la-1 Pitești]({SITE_URL}cursuri-academie/): Curs de bază pentru începătoare și Masterclass de perfecționare pe temă aleasă.
+- [Cursuri Fizice Individuale 1-la-1 Pitești]({SITE_URL}cursuri-academie/): Curs de bază cu rarefiere mecanică pentru începătoare și Masterclass de perfecționare pe temă aleasă.
 - [Galerie Foto Înainte și După]({SITE_URL}galerie/): 28 de fotografii reale din atelier, fără filtre.
 - [Despre Adela Czitron]({SITE_URL}despre-adela/): Experiență, filosofie de lucru și formare individuală.
 - [Recenzii Cliente]({SITE_URL}recenzii/): Evaluări reale 5.0 / 5 pe Google Maps.

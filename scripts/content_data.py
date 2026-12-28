@@ -260,7 +260,7 @@ BLOG_POSTS = [
                 [
                     "Când spui deschidere chimică la sprâncene, multe fete se sperie pentru că se gândesc la pudra decolorantă de coafor care lasă firul galben, poros și aspru. În realitate, în atelier nu facem o decolorare agresivă până la blond alb, ci o tonare controlată cu emulsii dedicate exclusiv sprâncenelor.",
                     "Scopul tonării este să coboare intensitatea firului cu unul sau două tonuri, exact cât să dispară acel negru greu sau cenușiu închis. Supraveghem vizual reacția la fiecare minut, oprim procesul la subtonul potrivit și apoi venim, acolo unde este nevoie, cu o nuanțare ton pe ton care așază culoarea finală în armonie cu părul din cap.",
-                    "Uneori combinăm deschiderea chimică și cu o rărire mecanică discretă a câtorva fire foarte groase care se încalecă în corpul sprâncenei. Așa obținem o sprânceană aerisită, fără goluri și fără senzația de bloc compact de culoare.",
+                    "Dacă sprânceana pare mai închisă doar în zonele în care firele se suprapun, pot folosi rarefierea mecanică. Uneori o combin cu tonarea, în funcție de densitatea și culoarea firelor.",
                 ],
             ),
             (
@@ -383,7 +383,7 @@ BLOG_POSTS = [
         "faqs": [
             (
                 "Dacă am pensat prea mult acasă și am goluri, mai putem corecta simetria?",
-                "Da. Construim o formă de tranziție curată din vopsire sau henna fără să mai atingem zonele care trebuie să crească, iar în două sau trei ședințe linia naturală se reface vizibil.",
+                "Da. Las firele din zonele rare să crească și acopăr golurile prin vopsire fir cu fir. Aleg între henna și vopsea chimică după ce văd firul și pielea.",
             ),
             (
                 "Cât durează o ședință completă de arhitectură, tonare și vopsire?",
@@ -430,7 +430,7 @@ BLOG_POSTS = [
             (
                 "Curs de bază sau perfecționare pe o singură temă",
                 [
-                    "Dacă ești chiar la început și nu ai mai lucrat în domeniu, pornim de la zero și construim împreună o bază curată: igienă, organizarea postului de lucru, arhitectură pe fizionomie, pensat, tehnici de vopsire, colorimetrie și laminare.",
+                    "La cursul de bază începem cu igiena și organizarea postului de lucru. Pe model înveți cum alegi forma și cum pensezi. Îți arăt unde poți folosi rarefierea mecanică și unde e mai bine să păstrezi firele. Exersăm și alegerea culorii, vopsirea și laminarea.",
                     "Dacă lucrezi deja în salon dar simți că o anumită procedură îți dă bătăi de cap, nu are rost să plătești și să repeți teoria pe care o știi deja. Îți alegi exact tema pe care vrei să o aprofundezi, fie că este laminarea sprâncenelor, laminarea coreeană a genelor, aplicarea hennei sau colorimetria și tonarea sprâncenelor închise, și lucrăm intens doar pe ea. În plus, ca ambasador oficial @beautyandart.ro, îți arăt exact produsele cu care lucrez zi de zi în atelier și ai 10% reducere cu codul ADELA10 atunci când îți formezi trusa.",
                 ],
             ),
@@ -453,46 +453,46 @@ BLOG_POSTS = [
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",
         "tag": "Vopsire & Henna Brows",
-        "title": "Vopsit clasic sau Henna Brows: ce alegem în funcție de ten, goluri și densitatea firului",
-        "meta_title": "Vopsit Sprâncene vs Henna Brows: Cum Alegi | Adela Czitron",
-        "meta_desc": "Diferența practică dintre vopseaua profesională de sprâncene și Henna Brows în funcție de tipul de ten, golurile din formă și cât de natural vrei rezultatul.",
+        "title": "Henna sau vopsea chimică pentru sprâncene? Cum aleg în funcție de fir și piele",
+        "meta_title": "Henna sau vopsea chimică pentru sprâncene? | Adela Czitron",
+        "meta_desc": "Cum aleg între henna și vopsea chimică în funcție de fir și piele, cum acopăr golurile fir cu fir și cum obțin un efect natural sau grafic.",
         "hero_img": "vopsire-sprancene-dyed-brows",
         "date": "2026-12-27",
-        "read_min": "4 min",
-        "excerpt": "Multe cliente cer henna convinse că ține mai mult pe orice piele, dar pe un ten gras ori pe o sprânceană deja deasă vopseaua hibridă sau clasică arată adesea mult mai curat.",
-        "quick_answer": "Vopseaua profesională nuanțează firul natural și lasă o umbră fină, aerisită, fiind ideală când ai fire suficiente sau faci și laminare. Henna Brows lasă o amprentă mai plină și mată pe piele, fiind utilă în special când reconstruim o sprânceană cu goluri și nu facem laminare în aceeași ședință.",
+        "read_min": "2 min",
+        "excerpt": "Poți avea sprâncene naturale și cu henna? Da. Îți arăt cum aleg produsul după fir și piele și cum schimb efectul prin felul în care aplic culoarea.",
+        "quick_answer": "Atât cu henna, cât și cu vopsea chimică pot obține un rezultat natural sau grafic. Aleg produsul în funcție de nevoile firului și ale pielii. Tehnica de aplicare dă aspectul final, iar pentru goluri folosesc vopsirea fir cu fir.",
         "figures": [
             ("stilizare-sprancene-blonda-before-after", "Vopsire delicată pe păr blond: definire pe fir fără întunecarea exagerată a pielii."),
             ("definire-sprancene-bruneta-pitesti", "Sprâncene dese unde ordinea din pensat și nuanțarea ușoară păstrează naturalețea."),
-            ("arhitectura-sprancene-naturale-2", "Construcție treptată pentru sprâncene cu goluri care au nevoie de susținere pe piele."),
+            ("arhitectura-sprancene-naturale-2", "Definirea zonelor mai rare, cu păstrarea conturului natural."),
             ("stilizare-sprancene-luminozitate-chip", "Echilibru de ton ales în funcție de luminozitatea tenului și culoarea ochilor."),
         ],
         "sections": [
             (
-                "Când vopseaua profesională este alegerea mai potrivită decât henna",
+                "Cum aleg între henna și vopsea chimică",
                 [
-                    "În ultimii ani au apărut vopsele profesionale și formule hibride pentru sprâncene care colorează foarte curat firul și oferă exact atâta amprentă pe piele cât să lege frumos conturul inferior. Dacă ai deja fire pe toată lungimea sprâncenei și vrei un aspect proaspăt, luminos, vopseaua clasică sau hibridă se așază mult mai natural decât henna.",
-                    "De asemenea, atunci când facem laminare de sprâncene în aceeași ședință, nu aplicăm niciodată henna peste firul laminat, fiindcă henna poate usca firul proaspăt modelat. La laminare lucrăm întotdeauna cu vopsea compatibilă și tratament hidratant.",
+                    "Dacă îmi spui că vrei sprâncene naturale, încep prin a te întreba ce înseamnă asta pentru tine. Poate îți place culoarea pe care o ai și vrei doar să se observe mai puțin un gol. Sau poate vrei să păstrezi începutul sprâncenei foarte discret, dar să se vadă mai bine coada.",
+                    "Mă uit apoi la grosimea și densitatea firelor și la pielea de sub ele. Așa aleg dacă lucrez cu henna sau cu vopsea chimică. Nu trebuie să alegi produsul înainte de programare.",
                 ],
             ),
             (
-                "Când strălucește cu adevărat Henna Brows",
+                "Cum obțin un efect natural sau grafic",
                 [
-                    "Henna rămâne o variantă foarte bună atunci când sprânceana are zone rare sau goluri vechi din pensat și clienta își dorește acel efect pudrat, ca și cum ar fi completat ușor sprânceana cu fard dimineața.",
-                    "Aici depinde mult și de tipul de ten. Pe un ten normal sau ușor uscat, amprenta hennei pe piele se păstrează uniform mai multe zile și se estompează treptat. Pe un ten foarte seboreic, orice pigment de pe piele pleacă mai repede, iar pe fir rezistența este apropiată de cea a unei vopsele hibride bune.",
+                    "Pentru un efect natural, las începutul sprâncenei mai aerisit și urmăresc felul în care se așază firele. Dacă îți place un efect grafic, lucrez conturul mai precis. Pot face ambele lucruri cu oricare dintre cele două produse.",
+                    "Uită-te, de exemplu, la linia de jos a sprâncenei. Unele cliente vor o linie bine definită, altele preferă să se vadă fiecare fir în parte. Aici contează cum aplic culoarea.",
                 ],
             ),
             (
-                "De ce alegem formula abia după ce te văd în scaun",
+                "Cum acopăr golurile prin vopsire fir cu fir",
                 [
-                    "Nu trebuie să știi de acasă ce tub de produs ți se potrivește. La programare mă uit la densitatea firului, la ten și la nuanța părului tău și îți spun deschis ce variantă o să arate mai bine peste trei zile și peste trei săptămâni, nu doar în primele zece minute pentru fotografie.",
+                    "Când ai un gol în arcadă, mă uit la direcția firelor din jurul lui. Aplic acolo culoarea în linii fine, fir cu fir. Pot astfel să completez porțiunea rară fără să închid la culoare și zonele care sunt deja dese.",
                 ],
             ),
         ],
         "faqs": [
             (
-                "Pot face laminare sprâncene și Henna Brows în aceeași ședință?",
-                "Nu recomandăm combinarea lor în aceeași zi, deoarece henna are efect astringent și poate deshidrata firul laminat. La laminare folosim vopsea profesională blândă și tratament nutritiv.",
+                "Cât durează stilizarea cu vopsire în atelier?",
+                "Rezervă 60 de minute pentru stilizare și vopsire, indiferent dacă alegem henna sau vopsea chimică.",
             ),
             (
                 "Cât ține culoarea pe piele față de cât ține pe fir?",

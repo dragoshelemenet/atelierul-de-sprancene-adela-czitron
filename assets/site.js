@@ -43,6 +43,13 @@
           msg: 'Bună, Adela! Aș dori o programare în Pitești pentru laminare și stilizare sprâncene.'
         },
         {
+          val: 'rarefiere-mecanica',
+          label: 'Sprâncene prea dese sau fire care se suprapun',
+          title: 'Rarefiere mecanică a sprâncenelor',
+          desc: 'Verificăm unde se suprapun firele și dacă putem reduce densitatea păstrând forma sprâncenelor.',
+          msg: 'Bună, Adela! Aș dori o programare pentru rarefierea mecanică a sprâncenelor.'
+        },
+        {
           val: 'tonare-vopsit',
           label: 'Sprâncene prea închise la culoare sau nearmonizate cu părul',
           title: 'Recomandare: Tonare Chimică Blândă + Vopsire / Colorimetrie',
@@ -58,9 +65,9 @@
         },
         {
           val: 'stilizare-henna',
-          label: 'Definire curată a formei + pensat și vopsit / henna',
-          title: 'Recomandare: Stilizare pe Fizionomie & Vopsit / Henna',
-          desc: 'Construim forma potrivită trăsăturilor tale prin măsurare precisă și nuanțare echilibrată.',
+          label: 'Vreau o formă mai definită sau am goluri în sprâncene',
+          title: 'Stilizare și vopsire cu henna sau vopsea chimică',
+          desc: 'Alegem produsul după fir și piele. Pentru goluri, Adela aplică vopseaua fir cu fir. Rezervă 60 de minute.',
           msg: 'Bună, Adela! Aș dori o programare în Pitești pentru stilizare și vopsit sprâncene.'
         }
       ],
@@ -69,7 +76,7 @@
           val: 'curs-baza',
           label: 'Sunt la început și vreau o bază solidă pas cu pas',
           title: 'Recomandare: Curs Fizic Individual 1-la-1 de Bază (Pitești)',
-          desc: 'Lucrezi individual cu Adela pe suport de curs tipărit și model real: arhitectură, stilizare, colorimetrie, vopsire și laminare.',
+          desc: 'Lucrezi individual cu Adela pe suport de curs tipărit și model real: arhitectură, stilizare, rarefiere mecanică, colorimetrie, vopsire și laminare.',
           msg: 'Bună, Adela! Vreau detalii despre Cursul Fizic Individual 1-la-1 de Bază în Pitești.'
         },
         {

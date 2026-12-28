@@ -3198,3 +3198,53 @@ a {
     font-size: 0.72rem;
   }
 }
+
+/* Keep the appointment length beside the procedure on small screens. */
+@media (max-width: 700px) {
+  .service-times, .service-times tbody {
+    display: block;
+    min-width: 0;
+  }
+  .service-times thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .service-times tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 12px;
+    padding: 16px;
+  }
+  .service-times tbody tr + tr {
+    border-top: 1px solid var(--sand-line);
+  }
+  .service-times td {
+    border: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  .service-times td:first-child {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .service-times td:nth-child(3) {
+    grid-area: 1 / 2;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .service-times td:nth-child(2), .service-times td:last-child {
+    grid-column: 1 / -1;
+  }
+  .service-times td:last-child {
+    font-size: .82rem;
+    color: var(--ink-soft);
+  }
+  .service-times td:last-child::before {
+    content: "Efectul se menține ";
+    font-weight: 600;
+  }
+}
