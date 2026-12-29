@@ -232,6 +232,50 @@ GALLERY_ITEMS = [
 # 4 Authentic, Deep Case-Study Blog Articles written from Adela's real chat explanations & video frames
 BLOG_POSTS = [
     {
+        "slug": "se-tund-sprancenele-dese",
+        "tag": "Stilizare",
+        "title": "Se tund sprâncenele dese?",
+        "meta_title": "Se tund sprâncenele dese? Tuns sau rarefiere | Adela Czitron",
+        "meta_desc": "Cum deosebești un fir prea lung de o zonă prea deasă. Adela Czitron explică prin două exemple când păstrează lungimea și ce face după un tuns prea scurt.",
+        "hero_img": "sprancene-detaliu-macro-before-after",
+        "date": "2026-12-29",
+        "read_min": "3 min",
+        "excerpt": "Un fir care trece de contur când îl piepteni în sus poate acoperi un gol când îl lași la loc. Vezi cum alege Adela între tuns și rarefiere.",
+        "quick_answer": "De obicei, Adela păstrează lungimea firelor. Dacă un vârf iese din contur și după ce așază sprânceana, îl poate scurta separat. Când mai multe fire se suprapun și formează o pată închisă, poate fi suficientă rarefierea în acel loc.",
+        "sources": {
+            "trim": "reel/DLDOFiyMx9Y/",
+            "single": "reel/DL2pxxNshWF/",
+            "density": "p/DRmrkbgiDk-/",
+            "correction": "p/DIKI0_ssSUu/",
+        },
+        "sections": [
+            ("De ce contează unde se așază vârful", [
+                "Piaptănă firele de la începutul sprâncenei drept în sus. Câte vârfuri depășesc acum conturul? Acum treci ușor cu periuța spre tâmplă, așa cum le-ai aranja înainte să ieși din casă. Mai ies aceleași vârfuri din contur?",
+                "Uită-te și la locul în care a ajuns fiecare vârf. Un fir lung poate porni dintr-o zonă deasă și se poate termina exact acolo unde începe un mic gol. Dacă tai toate firele la același nivel când sunt ridicate, golul poate deveni vizibil când le așezi la loc.",
+                "În descrierea filmării, Adela explică de ce păstrează vârful fin și flexibil al firului. E partea care îl ajută să se așeze pe piele. „Eu nu zic să nu tundem niciodată”, precizează ea în filmare. Uneori scurtează câteva fire alese pe rând.",
+            ]),
+            ("Tuns, rarefiere sau pensat?", [
+                "Tunsul scurtează firul. Dacă un singur vârf iese din contur și după pieptănare, Adela verifică dacă îl poate scurta fără să lase un spațiu vizibil.",
+                "Rarefierea mecanică reduce densitatea. Adela alege câteva fire din interiorul zonei prea încărcate. Poate astfel să atenueze o umbră fără să îngusteze sprânceana de la margine.",
+                "Pensatul definește conturul. Dacă îți place grosimea pe care o ai, dar te deranjează o pată la mijloc, scoaterea unui rând de fire de jos ar schimba tocmai partea pe care vrei să o păstrezi.",
+            ]),
+            ("Doar rarefiere, fără vopsea", [
+                "În primul caz, sprâncenele erau pline, iar culoarea părea mai intensă în câteva locuri. Adela a lucrat doar la densitate. Când compari fotografiile, urmărește zonele în care se vede mai multă piele printre fire, deși conturul a rămas plin.",
+            ]),
+            ("După un tuns prea scurt", [
+                "În al doilea caz, firele dinspre nas fuseseră scurtate prea mult și stăteau în direcții diferite. Adela a combinat rarefierea cu vopsirea pentru a contura din nou începutul sprâncenei. Aici, diferența de culoare se datorează și vopselei.",
+            ]),
+        ],
+        "faqs": [
+            ("Mi-am tuns sprâncenele prea scurt. Ce fac până la programare?",
+             "Lasă firele să crească și evită să mai tai din cealaltă sprânceană ca să le egalezi. Dacă ai o fotografie de dinainte, adu-o la atelier. Adela poate vedea cum se așezau firele la lungimea lor obișnuită."),
+            ("Pot să păstrez sprâncenele groase dacă le rarefiez?",
+             "Da, dacă surplusul este în interiorul formei. Arată-i Adelei zona care ți se pare prea închisă și spune-i ce margine vrei să păstrezi. Dacă firele sunt deja rare acolo, Adela poate recomanda să le lași așa."),
+            ("Am nevoie și de vopsea la rarefiere?",
+             "Nu neapărat. Dacă îți place nuanța firelor și te deranjează doar o zonă prea deasă, poți cere o stilizare fără vopsea. Discuția despre culoare are sens dacă vrei să definești și o porțiune mai puțin vizibilă."),
+        ],
+    },
+    {
         "slug": "fotografia-de-inspiratie-forma-sprancenelor",
         "tag": "Forma sprâncenelor",
         "title": "Ai salvat o poză cu sprâncenele pe care le vrei. Ce putem păstra din ea?",

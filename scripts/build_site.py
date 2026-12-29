@@ -82,6 +82,8 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
+    if media_slug == "sprancene-detaliu-macro-before-after" and current_slug in ("", "blog/"):
+        cls_attr += ' style="object-position:50% 27%"'
     image = (
         f'<img src="{esc(src)}" srcset="{esc(srcset)}" sizes="{esc(sizes)}" '
         f'width="{s760["w"]}" height="{s760["h"]}" alt="{esc(alt)}" {load_attr}{cls_attr}>'
@@ -173,6 +175,9 @@ def base_org_graph() -> list:
         },
     ]
 
+
+BROW_SLUG = "se-tund-sprancenele-dese"
+BROW_REQUEST = "Bună, Adela! Am citit ghidul despre sprâncene dese. Cât costă o ședință de stilizare și pensat în Pitești și când ai un loc liber?"
 
 POST_DATES = {f"blog/{item['slug']}/": item["date"] for item in BLOG_POSTS}
 UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/", "laminare-gene-korean-pitesti/",
@@ -385,11 +390,13 @@ def render_shell(
     course_page = slug_path == "cursuri-academie/"
     cta = "Înscrieri" if course_page else "Programări"
     message = {
+        f"blog/{BROW_SLUG}/": BROW_REQUEST,
         "cursuri-academie/": "Bună, Adela! Mă interesează un curs individual. Ce date sunt disponibile?",
         "laminare-sprancene-pitesti/": "Bună, Adela! Aș dori o programare pentru sprâncene în Pitești.",
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
     wa_programare = whatsapp(message)
+    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=1">' if slug_path == f"blog/{BROW_SLUG}/" else ""
 
     return f"""<!doctype html>
 <html lang="ro">
@@ -428,7 +435,7 @@ def render_shell(
   <link rel="manifest" href="{p}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Blog Atelierul de Sprâncene Adela Czitron" href="{p}feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="{p}assets/fonts/AdelaDisplay.woff2?v=4" crossorigin>
-  <link rel="stylesheet" href="{p}assets/site.css?v=51">
+  <link rel="stylesheet" href="{p}assets/site.css?v=51">{guide_css}
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -1243,6 +1250,7 @@ def build_sprancene():
         <summary>Decolorare mecanică (rarefiere) pentru sprâncene dese</summary>
         <div class="acc-body">
           <p>Uneori, sprânceana pare mai închisă doar în locurile în care se suprapun multe fire. Prin rarefiere mecanică reduc densitatea exact acolo și păstrez conturul sprâncenei. Predau această tehnică și la <a href="../cursuri-academie/#curs-baza">cursul individual de bază</a>.</p>
+          <p><a class="section-side-link" href="../blog/{BROW_SLUG}/">Se tund sprâncenele dese? Vezi două cazuri din atelier →</a></p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1738,6 +1746,132 @@ def build_recenzii():
 # ==============================================================================
 # 9. BLOG HUB (/blog/) & BLOG ARTICLES (/blog/<slug>/)
 # ==============================================================================
+def build_brow_guide(post, slug):
+    image = MANIFEST[post["hero_img"]]["1200w"]
+    article = {
+        "@type": "BlogPosting", "@id": f"{SITE_URL}{slug}#article",
+        "headline": post["title"], "description": post["meta_desc"],
+        "image": f"{SITE_URL}{image['file']}", "inLanguage": "ro",
+        "datePublished": post["date"], "dateModified": modified(slug),
+        "author": {"@id": f"{SITE_URL}#salon"},
+        "publisher": {"@id": f"{SITE_URL}#salon"},
+        "contributor": {"@id": f"{SITE_URL}#adela-czitron"},
+        "mainEntityOfPage": f"{SITE_URL}{slug}",
+        "citation": [BRAND["instagram_url"] + path for path in post["sources"].values()],
+    }
+    graph = build_json_ld(slug, post["meta_title"], post["meta_desc"],
+                          [("Acasă", ""), ("Blog", "blog/"), (post["tag"], slug)],
+                          faqs=post["faqs"], extra_nodes=[article])
+    write_page(slug, render_shell(
+        slug, post["meta_title"], post["meta_desc"], render_brow_study(post, slug), graph,
+        active_nav="blog/", og_image_rel=image["file"], og_image_alt=post["title"],
+        og_image_size=(image["w"], image["h"]),
+    ))
+
+
+def render_brow_study(post, slug):
+    """The photographed comparison is separate from the two linked Instagram cases."""
+    sources = {key: esc(BRAND["instagram_url"] + path) for key, path in post["sources"].items()}
+    intro, options, case_one, case_two = post["sections"]
+    intro_paragraphs = "".join(f"<p>{esc(text)}</p>" for text in intro[1])
+    choices = []
+    for text in options[1]:
+        lead, explanation = text.split(". ", 1)
+        choices.append(f"<li><strong>{esc(lead)}.</strong> {esc(explanation)}</li>")
+    cases = []
+    for number, (case, key) in enumerate([(case_one, "density"), (case_two, "correction")], 1):
+        cases.append(f"""<div class="study-case">
+          <span class="eyebrow">Cazul 0{number}</span>
+          <h3>{esc(case[0])}</h3>
+          <p>{esc(case[1][0])}</p>
+          <a href="{sources[key]}" target="_blank" rel="noopener noreferrer">Vezi fotografiile pe Instagram ↗</a>
+        </div>""")
+
+    # Coordinates on the 760 × 1026 original. Show rows 146 through 596 without stretching.
+    markers = [
+        ("Începutul", "Privește firele de lângă nas. În dreapta, vârfurile se așază oblic, spre arc.",
+         "M43 135 Q76 106 120 122 M438 115 Q476 93 516 110"),
+        ("Arcul", "Urmărește marginea de jos. În dreapta se vede mai clar unde începe să urce arcul.",
+         "M150 123 Q230 91 281 124 M532 105 Q609 79 663 119"),
+        ("Coada", "Urmărește cum se îngustează sprânceana spre tâmplă. Câteva fire lungi dau continuitate liniei de sus.",
+         "M273 125 Q320 137 346 182 M655 112 Q704 127 721 165"),
+    ]
+    paths, controls, captions = [], [], []
+    for idx, (name, note, path) in enumerate(markers):
+        paths.append(f'<path class="mark-{idx}" pathLength="1" d="{path}"/>')
+        controls.append(f'<label><input type="radio" name="zona" value="{idx}" aria-describedby="hint-{idx}"{" checked" if not idx else ""}><span>{name}</span></label>')
+        captions.append(f'<p id="hint-{idx}">{esc(note)}</p>')
+    return f"""
+<article class="brow-study">
+  <header class="study-intro">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Acasă</a> <span>/</span> <a href="../">Blog</a> <span>/</span> <span>Stilizare</span></nav>
+      <div class="study-grid">
+        <div class="study-lead">
+          <span class="eyebrow">Din atelier · Pitești</span>
+          <h1>Se tund sprâncenele <em>dese?</em></h1>
+          <p class="quick-answer-box">{esc(post['quick_answer'])}</p>
+          <div class="study-author">
+            <a href="../../despre-adela/">{render_img('adela-czitron-penseta-brow-artist', 'Adela Czitron', slug, sizes='52px')}</a>
+            <div>Din explicațiile <a href="../../despre-adela/">Adelei Czitron</a>
+              <small><time datetime="{post['date']}">29 decembrie 2026</time> · {post['read_min']}</small>
+            </div>
+          </div>
+        </div>
+        <figure class="study-compare">
+          <div class="study-photo">
+            {render_img(post['hero_img'], 'Aceeași sprânceană înainte și după stilizare, văzută de aproape', slug, priority=True, sizes='(max-width: 860px) 94vw, 600px')}
+            <svg viewBox="0 0 760 450" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" aria-hidden="true">{"".join(paths)}</svg>
+            <div aria-hidden="true"><span>Înainte</span><span>După stilizare</span></div>
+          </div>
+          <figcaption>
+            <fieldset aria-label="Alege zona pe care vrei să o compari">{"".join(controls)}</fieldset>
+            <div class="study-notes">{"".join(captions)}</div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="study-brush">
+      {render_img('procedura-laminare-pieptanare-fire', 'Adela așază firele cu periuța în atelier', slug, sizes='(max-width: 700px) 92vw, 380px')}
+      <div>
+        <h2>{esc(intro[0])}</h2>
+        {intro_paragraphs}
+        <a class="study-link" href="{sources['trim']}" target="_blank" rel="noopener noreferrer">Ascultă explicația Adelei <span>Instagram · de la 0:30 ↗</span></a>
+      </div>
+    </section>
+    <section class="study-options">
+      <div>
+        <h2>{esc(options[0])}</h2>
+        <a class="study-link" href="{sources['single']}" target="_blank" rel="noopener noreferrer">Vezi rarefierea pe o singură sprânceană ↗</a>
+      </div>
+      <ul>{"".join(choices)}</ul>
+    </section>
+  </div>
+
+  <section class="study-examples">
+    <div class="container">
+      <h2>Două cazuri din atelier</h2>
+      <div class="study-cases">{"".join(cases)}</div>
+    </div>
+  </section>
+  {render_faqs_html(post['faqs'], 'Înainte de programare')}
+  <section class="container study-book">
+    <div>
+      <h2>Stilizare și pensat în Pitești</h2>
+      <p>{TREATMENTS[0][2]} · <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, scara A ↗</a></p>
+    </div>
+    <a class="btn btn-primary" data-booking href="{esc(whatsapp(BROW_REQUEST))}" target="_blank" rel="noopener noreferrer">Cere tariful pe WhatsApp ↗</a>
+    <div class="reading-list">
+      <a href="../../servicii/#stilizare"><span>Ce include ședința de stilizare</span><span aria-hidden="true">→</span></a>
+      <a href="../deschidere-chimica-tonare-sprancene-vs-decolorare/"><span>Când culoarea firelor e prea închisă</span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</article>"""
+
+
 def build_blog():
     slug = "blog/"
     title = "Jurnalul atelierului | Sprâncene și gene cu Adela Czitron"
@@ -1788,6 +1922,9 @@ def build_blog():
     # Individual Blog Posts
     for post in BLOG_POSTS:
         a_slug = f"blog/{post['slug']}/"
+        if post["slug"] == BROW_SLUG:
+            build_brow_guide(post, a_slug)
+            continue
         sections_html = []
         figs = post["figures"]
 
@@ -1812,6 +1949,11 @@ def build_blog():
 
         other_links = []
         for other in BLOG_POSTS:
+            if other["slug"] == BROW_SLUG and post["slug"] not in (
+                "corectarea-asimetriei-sprancenelor-tonare-vopsire",
+                "deschidere-chimica-tonare-sprancene-vs-decolorare",
+            ):
+                continue
             if other["slug"] != post["slug"] and len(other_links) < 3:
                 other_links.append(
                     f'<a href="../{esc(other["slug"])}/"><span>{esc(other["title"])}</span><span aria-hidden="true">→</span></a>'
