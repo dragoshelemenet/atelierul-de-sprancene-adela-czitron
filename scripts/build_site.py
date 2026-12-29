@@ -1823,7 +1823,7 @@ def build_blog():
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
-        <div class="hero-arch-inner">
+        <div class="hero-arch-inner"{' style="aspect-ratio:4/5;border-radius:6px"' if post.get("full_portrait") else ""}>
           {render_img(post['hero_img'], post['title'], a_slug, priority=True, cls="lesson-cover" if post["hero_img"] == "curs-individual-demonstratie-adela" else "", sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
