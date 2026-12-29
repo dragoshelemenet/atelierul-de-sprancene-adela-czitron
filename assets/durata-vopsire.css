@@ -1,0 +1,30 @@
+.tint-photo { max-width: 410px; }
+.tint-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.12;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 50% 50% 8px 8px / 56% 56% 8px 8px;
+}
+.tint-photo figcaption { margin-top: 21px; text-align: left; }
+.tint-scale {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 7px 12px;
+  margin-top: 13px;
+  font-size: .9rem;
+}
+.tint-scale strong { color: var(--ink); }
+.tint-scale span { text-align: right; }
+.tint-scale::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--terracotta) 0%, #ba836d var(--from), transparent var(--to)), var(--sand-line);
+}
+.tint-skin { --from: 16.67%; --to: 33.33%; }
+.tint-hair { --from: 50%; --to: 100%; }

@@ -229,8 +229,43 @@ GALLERY_ITEMS = [
     },
 ]
 
-# 4 Authentic, Deep Case-Study Blog Articles written from Adela's real chat explanations & video frames
+# Journal entries, newest first.
 BLOG_POSTS = [
+    {
+        "slug": "cat-tine-vopseaua-pe-sprancene",
+        "tag": "Vopsire",
+        "title": "Cât ține vopseaua pe sprâncene?",
+        "meta_title": "Cât ține vopseaua pe sprâncene? Piele și fir | Adela Czitron",
+        "meta_desc": "Pe piele, culoarea se estompează în câteva zile. Pe fire poate ține săptămâni. Îți arăt cum verifici acasă ce s-a schimbat înainte de o nouă vopsire.",
+        "hero_img": "card-arch-stilizare-tonare-vopsit",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "După câteva zile se vede iar golul din coadă. S-a dus toată vopseaua? Uită-te cu mine la firele din jurul lui.",
+        "quick_answer": "Pe piele, culoarea ține cam o săptămână, uneori chiar două. Pe fire, de obicei între 3 și 5 săptămâni, uneori până la 6. Dacă îmi spui că după câteva zile s-a dus vopseaua, prima mea întrebare e „Unde vezi diferența?”",
+        "sections": [
+            ("De ce se vede iar golul din coadă?", [
+                "Hai să luăm chiar locul în care folosești creionul dimineața. Dacă ai acolo doar câteva fire, când te vopsesc se colorează și pielea dintre ele. Așa se leagă coada de restul sprâncenei.",
+                "Culoarea care rămâne pe piele se numește amprentă. Pe măsură ce se estompează, începi să vezi din nou spațiul dintre fire. Cât timp se păstrează amprenta depinde de pielea ta și de felul în care o îngrijești acasă.",
+                "Acum uită-te puțin mai sus, în arc, unde firele sunt mai dese. Dacă acolo sprânceana a rămas la fel de închisă, înțelegi de ce pare că vopseaua s-a dus doar din coadă.",
+            ]),
+            ("Ce poți verifica în oglindă", [
+                "Încă îmi place culoarea, doar că se vede pielea. Piaptănă firele așa cum le porți de obicei. Dacă mai rămâne un spațiu, trasează cu creionul câteva linii fine doar acolo. Fă un pas în spate și vezi dacă mai ai ceva de completat.",
+                "Mi-a plăcut mai mult cum arătau după câteva zile. Arată-mi o poză din ziua aceea. Dacă îți place să se vadă fiecare fir în parte, pot aplica mai puțină culoare în partea dinspre nas.",
+                "Și firele au revenit la culoarea mea. Compară-le cu o fotografie de dinainte de vopsire, făcută în aceeași lumină. Dacă vrei să le dai din nou culoare, îți rezerv o oră pentru stilizare și vopsire.",
+            ]),
+            ("În ce zi ți-au plăcut cel mai mult?", [
+                "La următoarea programare, mi-ar prinde bine să văd două poze. Fă prima poză când pleci de la mine și pe a doua în ziua în care îți place cel mai mult cum arată sprâncenele.",
+                "Spune-mi și unde ai simțit prima dată nevoia să folosești creionul. Așa știu unde vrei mai mult contur și unde să păstrez culoarea discretă.",
+            ]),
+        ],
+        "faqs": [
+            ("Dacă după cinci zile se vede pielea, mai trebuie să mă vopsesc?", "Mă uit întâi la nuanța firelor. Dacă încă îți place, poți completa doar porțiunea rară cu creionul. Pentru o nouă vopsire contează și când ai făcut-o pe ultima."),
+            ("O nuanță mai închisă o să țină mai mult pe piele?", "O nuanță mai închisă poate face conturul mai vizibil la început. Amprenta tot se estompează, iar tu poți rămâne câteva săptămâni cu fire mai închise decât îți doreai."),
+            ("Pot să păstrez începutul sprâncenei deschis și să accentuez doar coada?", "Da. Îmi arăți până unde o completezi tu cu creionul și mă uit cum cresc firele acolo. Pot aplica vopseaua în linii fine în zona rară și lăsa începutul mai deschis."),
+        ],
+        "request": "Bună, Adela! Aș vrea să îți arăt cum s-a schimbat culoarea sprâncenelor mele după vopsire. Când ar fi bine să revin și cât costă stilizarea cu vopsire?",
+        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "laminare-sau-stilizare-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+    },
     {
         "slug": "laminare-sau-stilizare-sprancene",
         "tag": "Laminare și stilizare",
@@ -381,7 +416,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Completez cu creionul o zonă rară. Aș vrea să vedem ce pot păstra din forma sprâncenelor la stilizare.",
-        "related": ["corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "fotografia-de-inspiratie-forma-sprancenelor"],
+        "related": ["corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
@@ -582,7 +617,7 @@ BLOG_POSTS = [
         ],
         "offer": "vopsire",
         "request": "Bună, Adela! Mă interesează stilizarea cu vopsire. Cât costă și când ai un loc liber?",
-        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "cum-alegi-creionul-pentru-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "cum-alegi-creionul-pentru-sprancene", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "ingrijire-dupa-laminare-sprancene-cat-tine-efectul",

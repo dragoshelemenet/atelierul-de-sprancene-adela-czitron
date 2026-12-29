@@ -82,6 +82,8 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
+    if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
+        cls_attr += ' style="object-position:50% 33%"'
     if media_slug == "consultatie-atelier-sprancene-pitesti" and current_slug in ("", "blog/"):
         cls_attr += ' style="object-position:50% 40%"'
     if media_slug == "arhitectura-sprancene-naturale-1" and not current_slug:
@@ -180,6 +182,7 @@ def base_org_graph() -> list:
     ]
 
 
+TINT_SLUG = "cat-tine-vopseaua-pe-sprancene"
 CHOICE_SLUG = "laminare-sau-stilizare-sprancene"
 BROW_SLUG = "se-tund-sprancenele-dese"
 BROW_REQUEST = "Bună, Adela! Am citit ghidul despre sprâncene dese. Cât costă o ședință de stilizare și pensat în Pitești și când ai un loc liber?"
@@ -414,12 +417,14 @@ def render_shell(
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
     wa_programare = whatsapp(post.get("request", message))
-    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in (BROW_SLUG, CHOICE_SLUG) else ""
+    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG) else ""
 
     if slug_path.startswith("blog/") and not guide_css:
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
-    if slug_path == "blog/" or post.get("slug") == CHOICE_SLUG:
+    if post.get("slug") == TINT_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/durata-vopsire.css?v=1">'
+    if slug_path == "blog/" or post.get("slug") in (CHOICE_SLUG, TINT_SLUG):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/laminare-sau-stilizare.css?v=1">'
 
     return f"""<!doctype html>
@@ -611,6 +616,9 @@ def render_treatment(treatment):
     page = "../laminare-gene-korean-pitesti/" if key == "gene" else "../laminare-sprancene-pitesti/"
     if key in ("tonare", "vopsire"):
         page += "#tonare-vopsit"
+    detail = esc(description)
+    if key == "vopsire":
+        detail += f' <a href="../blog/{TINT_SLUG}/">Cât ține culoarea pe piele și pe fir?</a>'
     return f"""<details class="offer treatment" name="proceduri" id="{key}">
       <summary>
         <span class="offer-photo" aria-hidden="true">{render_img(photo, name, "servicii/", sizes="68px")}</span>
@@ -618,7 +626,7 @@ def render_treatment(treatment):
         <strong>{duration}</strong>
       </summary>
       <div class="offer-body">
-        <p>{esc(description)}</p>
+        <p>{detail}</p>
         <div class="offer-links">
           <a class="btn btn-primary" data-request href="{esc(treatment_request(name))}" target="_blank" rel="noopener noreferrer">Cere tariful pe WhatsApp</a>
           <a class="section-side-link" href="{page}">Vezi rezultate →</a>
@@ -1303,6 +1311,7 @@ def build_sprancene():
         <summary>Vopsire cu henna sau vopsea chimică</summary>
         <div class="acc-body">
           <p>Aleg produsul după nevoile firului și ale pielii tale. Și cu henna pot obține un rezultat foarte natural. În ambele cazuri, efectul natural sau grafic ține de felul în care aplic culoarea. Unde sunt goluri, folosesc tehnica de vopsire fir cu fir.</p>
+          <p><a class="section-side-link" href="../blog/{TINT_SLUG}/">Cât ține culoarea pe piele și pe fir? →</a></p>
         </div>
       </details>
     </div>
@@ -1786,24 +1795,46 @@ def build_recenzii():
 # 9. BLOG HUB (/blog/) & BLOG ARTICLES (/blog/<slug>/)
 # ==============================================================================
 CHOICE_FILM = "assets/video/laminare-sau-stilizare"
+TINT_FILM = "assets/video/cat-tine-vopseaua"
 
 
-def render_choice_study(post, slug):
+def render_choice_study(post, slug, film):
     case, signs, message = post["sections"]
     def paragraphs(section):
         return "".join(f"<p>{esc(text)}</p>" for text in section[1])
 
-    comparison = render_ba_stage(
-        "tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa",
-        "Corecția formei, rarefiere și tonare fără laminare", slug, featured=True)
-    treatments = {item[0]: item[1:3] for item in TREATMENTS}
+    treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
+    if post["slug"] == TINT_SLUG:
+        intro = f"""<figure class="choice-photo tint-photo">
+          {render_img(post["hero_img"], "Aplicarea culorii cu pensula la coada sprâncenei", slug, priority=True, sizes="(max-width: 460px) 90vw, 410px")}
+          <figcaption>
+            <div class="tint-scale tint-skin"><strong>Pe piele</strong><span>Cam 1 sau 2 săptămâni</span></div>
+            <div class="tint-scale tint-hair"><strong>Pe fir</strong><span>3 până la 5 săptămâni, uneori 6</span></div>
+          </figcaption>
+        </figure>"""
+        links = [("Cum aleg creionul", "", "../cum-alegi-creionul-pentru-sprancene/"),
+                 ("Henna sau vopsea?", "", "../vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/"),
+                 treatments["vopsire"]]
+    else:
+        comparison = render_ba_stage(
+            "tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa",
+            "Corecția formei, rarefiere și tonare fără laminare", slug, featured=True)
+        intro = f"""<figure class="choice-photo">
+          {comparison}
+          <figcaption>Mută linia ca să compari forma și culoarea înainte și după stilizare.</figcaption>
+        </figure>"""
+        links = [treatments[key] for key in ("laminare", "stilizare", "tonare")]
+    title, _, last_word = post["title"].rpartition(" ")
+    published = datetime.fromisoformat(post["date"])
+    months = "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split()
+    byline = f"{published.day} {months[published.month - 1]} {published.year}"
     choices = []
-    for key, text in zip(("laminare", "stilizare", "tonare"), signs[1], strict=True):
+    for (name, duration, link), text in zip(links, signs[1], strict=True):
         observation, advice = text.split(". ", 1)
-        name, duration = treatments[key]
+        timing = f"<small>{esc(duration)}</small>" if duration else ""
         choices.append(f"""<li>
           <div><h3>„{esc(observation)}”</h3><p>{esc(advice)}</p></div>
-          <a href="../../servicii/#{key}">{esc(name)} <span aria-hidden="true">↗</span><small>{esc(duration)}</small></a>
+          <a href="{esc(link)}">{esc(name)} <span aria-hidden="true">↗</span>{timing}</a>
         </li>""")
     reading = "".join(
         f'<a href="../{key}/"><span>{esc(POST_BY_SLUG[key]["title"])}</span><span aria-hidden="true">→</span></a>'
@@ -1817,27 +1848,24 @@ def render_choice_study(post, slug):
       <div class="study-grid">
         <div class="study-lead">
           <span class="eyebrow">Din atelier · Pitești</span>
-          <h1>Am nevoie de laminare sau e suficientă <em>stilizarea?</em></h1>
+          <h1>{esc(title)} <em>{esc(last_word)}</em></h1>
           <p class="quick-answer-box">{esc(post['quick_answer'])}</p>
           <div class="study-author">
             <a href="../../despre-adela/">{render_img('adela-czitron-penseta-brow-artist', 'Adela Czitron', slug, sizes='52px')}</a>
             <div><a href="../../despre-adela/">Adela Czitron</a>
-              <small><time datetime="{post['date']}">29 decembrie 2026</time> · {post['read_min']}</small>
+              <small><time datetime="{post['date']}">{byline}</time> · {post['read_min']}</small>
             </div>
           </div>
         </div>
-        <figure class="choice-photo">
-          {comparison}
-          <figcaption>Mută linia ca să compari forma și culoarea înainte și după stilizare.</figcaption>
-        </figure>
+        {intro}
       </div>
     </div>
   </header>
   <div class="container">
     <section class="study-brush" id="in-atelier">
       <video width="720" height="1280" controls playsinline preload="none"
-             poster="../../{CHOICE_FILM}.jpg" src="../../{CHOICE_FILM}.mp4" aria-label="{esc(case[0])}">
-        <a href="../../{CHOICE_FILM}.mp4">{esc(case[0])}</a>
+             poster="../../{film}.jpg" src="../../{film}.mp4" aria-label="{esc(case[0])}">
+        <a href="../../{film}.mp4">{esc(case[0])}</a>
       </video>
       <div>
         <h2>{esc(case[0])}</h2>
@@ -1874,12 +1902,17 @@ BROW_FILM_TITLE = "De ce nu tund de obicei sprâncenele dese"
 
 
 def build_brow_guide(post, slug):
-    choice = post["slug"] == CHOICE_SLUG
-    if choice:
-        body = render_choice_study(post, slug)
-        film, film_id, duration, uploaded = CHOICE_FILM, "in-atelier", "PT28S", "2026-10-28"
-        film_title = post["sections"][0][0]
-        film_desc = "Cum am corectat arcul sprâncenelor și am încălzit nuanța firelor prin rarefiere, tonare și vopsire."
+    if post["slug"] in (TINT_SLUG, CHOICE_SLUG):
+        if post["slug"] == TINT_SLUG:
+            film, duration, uploaded = TINT_FILM, "PT26S", "2026-12-02"
+            film_title = "De ce se estompează conturul sprâncenelor după vopsire?"
+            film_desc = "Îți arăt de ce pielea se vede din nou între fire chiar dacă sprâncenele sunt încă vopsite."
+        else:
+            film, duration, uploaded = CHOICE_FILM, "PT28S", "2026-10-28"
+            film_title = post["sections"][0][0]
+            film_desc = "Cum am corectat arcul sprâncenelor și am încălzit nuanța firelor prin rarefiere, tonare și vopsire."
+        film_id = "in-atelier"
+        body = render_choice_study(post, slug, film)
     else:
         body = render_brow_study(post, slug)
         film, film_id, duration, uploaded = BROW_FILM, "forfecuta", "PT46S", "2025-06-18"
@@ -2076,7 +2109,7 @@ def build_blog():
     # Individual Blog Posts
     for post in BLOG_POSTS:
         a_slug = f"blog/{post['slug']}/"
-        if post["slug"] in (BROW_SLUG, CHOICE_SLUG):
+        if post["slug"] in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG):
             build_brow_guide(post, a_slug)
             continue
         sections_html = []
