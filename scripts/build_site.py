@@ -15,6 +15,9 @@ MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encodi
 # The archived portrait is available at its native video resolution only.
 MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg", "w": 360, "h": 640}}
 
+MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
+MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
+
 STUDIO_CARD = "assets/brand/adela-atelier-v2.jpg"
 JOURNAL_CARD = "assets/brand/adela-jurnal-v2.jpg"
 
@@ -75,14 +78,15 @@ def render_img(
     priority: bool = False,
     sizes: str = "(max-width: 760px) 92vw, 380px",
     cls: str = "",
+    raw: bool = False,
 ) -> str:
     item = MANIFEST[media_slug]
+    alt_attr = f'alt="{esc(alt)}"' if alt else 'alt="" aria-hidden="true"'
     p = prefix_for(current_slug)
     if "760w" not in item:
         frame = item["1200w"]
         load = 'fetchpriority="high"' if priority else 'loading="lazy"'
-        position = ' style="object-position:50% 35%"' if current_slug in ("", "blog/") else ''
-        return f'<img src="{p}{frame["file"]}" width="{frame["w"]}" height="{frame["h"]}" alt="{esc(alt)}" {load} decoding="async"{position}>'
+        return f'<img src="{p}{frame["file"]}" width="{frame["w"]}" height="{frame["h"]}" {alt_attr} {load} decoding="async">'
     s760 = item["760w"]
     s1200 = item["1200w"]
     v = "?v=6"
@@ -90,28 +94,12 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
-    if media_slug == "adela-czitron-pensule-trainer" and current_slug in ("", "blog/"):
-        cls_attr += ' style="object-position:50% 12%"'
-    if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
-        cls_attr += ' style="object-position:50% 33%"'
-    if media_slug == "adela-czitron-penseta-brow-artist" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TWEEZERS_SLUG]["title"]:
-        cls_attr += ' style="object-position:50% 10%"'
-    if media_slug == "card-arch-cursuri-1-on-1" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TECHNIQUE_SLUG]["title"]:
-        cls_attr += ' style="object-position:50% 25%"'
-    if media_slug in ("curs-individual-practica-cursanta-model", "curs-individual-explicatii-tehnica") and current_slug in ("", "blog/"):
-        cls_attr += ' style="object-position:50% 34%"'
-    if media_slug == "card-arch-laminare-sprancene" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[PENSAT_SLUG]["title"]:
-        cls_attr += ' style="object-position:50% 34%"'
-    if media_slug == "consultatie-atelier-sprancene-pitesti" and current_slug in ("", "blog/"):
-        cls_attr += ' style="object-position:50% 40%"'
-    if media_slug == "arhitectura-sprancene-naturale-1" and not current_slug:
-        cls_attr += ' style="object-position:50% 2%"'
-    if media_slug == "sprancene-detaliu-macro-before-after" and current_slug in ("", "blog/"):
-        cls_attr += ' style="object-position:50% 27%"'
     image = (
         f'<img src="{esc(src)}" srcset="{esc(srcset)}" sizes="{esc(sizes)}" '
-        f'width="{s760["w"]}" height="{s760["h"]}" alt="{esc(alt)}" {load_attr}{cls_attr}>'
+        f'width="{s760["w"]}" height="{s760["h"]}" {alt_attr} {load_attr}{cls_attr}>'
     )
+    if raw:
+        return image
     if media_slug in PORTRAIT_CROPS:
         crop = PORTRAIT_CROPS[media_slug]
         return f'<span class="eye-pair portrait-{crop}" style="--ratio:.8"><span class="eye-source">{image}</span></span>'
@@ -227,6 +215,54 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
            "blog/deschidere-chimica-tonare-sprancene-vs-decolorare/",
            "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/",
            "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/"}
+
+
+# Shared by the homepage and the journal. Percentages mark the subject in
+# the source photo, independent of the order or title of the articles.
+# (optional cover instead of the hero, vertical focus, width in percent)
+POST_COVERS = {
+    MARKER_SLUG: (None, 19, 110),
+    DIRECTION_SLUG: (None, 44, 107),
+    MAPPING_SLUG: (None, 42, 100),
+    NATURAL_SLUG: (None, 50, 100),
+    TWEEZERS_SLUG: (None, 22, 105),
+    TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 46, 100),
+    WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 53, 100),
+    MASCARA_SLUG: (None, 46, 100),
+    PENSAT_SLUG: (None, 46, 100),
+    "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 100),
+    "prima-zi-curs-sprancene": (None, 41, 100),
+    TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100),
+    CHOICE_SLUG: (None, 46, 100),
+    BROW_SLUG: (None, 36, 100),
+    "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100),
+    "cum-alegi-creionul-pentru-sprancene": (None, 36, 100),
+    "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100),
+    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 48, 100),
+    "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 31, 100),
+    "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100),
+    "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 35, 100),
+}
+
+
+def render_post_cover(post, page, priority=False):
+    sizes = "(max-width: 740px) 30vw, 360px" if not page else "(max-width: 759px) 92vw, 550px"
+    if post["slug"] == ARC_SLUG:
+        before = render_img(post["hero_img"], post["title"], page, priority=priority)
+        after = render_img("arc-sprancene-dupa", "", page)
+        return f'<span class="cover-arc"><span>{before}</span><span>{after}</span></span>'
+    if post["slug"] not in POST_COVERS:
+        return render_img(post["hero_img"], post["title"], page, priority=priority, sizes=sizes)
+    override, focus, width = POST_COVERS[post["slug"]]
+    key = override or post["hero_img"]
+    img = render_img(key, post["title"], page, priority=priority, sizes=sizes, raw=True)
+    # Reuse the measured right-hand offsets of the original comparison photos.
+    if key in PAIR_CROPS:
+        offset = PAIR_CROPS[key][0]
+        right = render_img(key, "", page, sizes=sizes, raw=True)
+        img += f'<span class="cover-right" style="--dy:{offset}%">{right}</span>'
+    return f'<span class="cover-focus" style="--focus:{focus}%;--width:{width}%">{img}</span>'
 
 
 def modified(slug):
@@ -452,6 +488,8 @@ def render_shell(
     if slug_path.startswith("blog/") and not guide_css:
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
+    if slug_path in ("", "blog/") and not noindex:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=1">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
@@ -920,7 +958,7 @@ def build_home():
         post_cards.append(
             f'<article class="post-card">'
             f'<a href="{esc(href_to(p_slug, slug))}" class="post-card-img">'
-            f'{render_img(post["hero_img"], post["title"], slug, sizes="(max-width: 760px) 92vw, 360px")}'
+            f'{render_post_cover(post, slug)}'
             f"</a>"
             f'<div class="post-card-body">'
             f'<span class="post-tag">{esc(post["tag"])} • {esc(post["read_min"])}</span>'
@@ -2342,7 +2380,7 @@ def build_blog():
         cards.append(
             f'<article class="post-card">'
             f'<a href="{esc(p_slug)}" class="post-card-img">'
-            f'{render_img(post["hero_img"], post["title"], slug, priority=(idx == 0), sizes="(max-width: 760px) 92vw, 520px")}'
+            f'{render_post_cover(post, slug, priority=(idx == 0))}'
             f"</a>"
             f'<div class="post-card-body">'
             f'<span class="post-tag">{esc(post["tag"])} · {esc(post["read_min"])}</span>'

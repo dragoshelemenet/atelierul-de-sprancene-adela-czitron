@@ -1,0 +1,39 @@
+/* Identical framing in the journal and the three homepage previews. */
+.post-card-img :where(.cover-focus, .cover-right, .cover-arc, .cover-arc > span) {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.post-card-img .cover-focus .cover-right {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+.post-card-img .cover-focus img, .post-card-img .cover-arc img {
+  position: absolute;
+  width: var(--width, 100%);
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, calc(var(--dy, 0%) - var(--focus)));
+}
+.post-card-img .cover-arc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--bg-cream);
+}
+/* Match eye spacing and height between the two native 360 x 640 frames. */
+.post-card-img .cover-arc img { top: 47%; }
+.cover-arc > span:first-child { --focus: 44.84%; --width: 159%; }
+.cover-arc > span:last-child { --focus: 42.97%; --width: 188%; }
+@media (max-width: 740px) {
+  .journal-preview .post-card { grid-template-columns: 31% minmax(0, 1fr); gap: 14px; }
+  .journal-preview .post-card .post-card-img { aspect-ratio: 5 / 4; }
+  .journal-preview .post-card-img .cover-focus img { top: 38%; }
+  .journal-preview .cover-arc > span:first-child { --width: 187%; }
+  .journal-preview .cover-arc > span:last-child { --width: 221%; }
+}
