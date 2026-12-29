@@ -232,6 +232,58 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "greseli-vopsire-sprancene",
+        "tag": "Perfecționare · Vopsire",
+        "title": "Ai schimbat trei vopsele de sprâncene. Ce verifici acum?",
+        "meta_title": "Greșeli la vopsirea sprâncenelor. Ce verific? | Adela Czitron",
+        "meta_desc": "Vopseaua prinde neuniform, nuanța e prea închisă sau coada iese prea lată? Îți arăt cum verific pregătirea pielii, alegerea culorii și aplicarea cu pensula.",
+        "hero_img": "card-arch-cursuri-1-on-1",
+        "hero_alt": "Adela Czitron lucrează pe model, iar cursanta urmărește poziția mâinii",
+        "hero_caption": "Uită-te întâi unde sprijin mâna și apoi cum mișc degetele.",
+        "offer": "masterclass-perfectionare",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "În desen, coada se termină într-un vârf fin. După vopsire, vârful e rotund. Ce ai schimba la următoarea aplicare?",
+        "quick_answer": "Dacă vopseaua prinde neuniform, mă uit cum ai pregătit pielea și cum ai întins produsul. Dacă firul a ieșit prea închis, verific nuanța. Iar dacă ți se îngroașă coada sprâncenei, vreau să văd cum ții pensula.",
+        "film": ("assets/video/tehnica-vopsire", "PT21S", "2026-12-23", "Adela Czitron explică ce verifică la o vopsire care nu iese cum îți dorești și cum alege tema unei ședințe individuale de perfecționare."),
+        "chapters": [
+            (0, "Când ai schimbat deja trei vopsele"),
+            (6, "Pregătirea, nuanța și aplicarea"),
+            (13, "Ce exersăm la perfecționare"),
+        ],
+        "sections": [
+            ("Unde s-a pierdut vârful cozii?", [
+                "Să zicem că ai trasat o coadă fină. Îi arăți clientei forma în oglindă. Îi place și treci la vopsit. Când ștergi produsul, coada e rotunjită. Știi ce aș vrea să văd? Cum ai ridicat pensula de pe piele la ultima mișcare.",
+                "Ia o bucată de piele artificială și desenează două cozi la fel. La prima, păstrează aceeași presiune până la capăt. La a doua, ridică ușor mâna pe ultimii milimetri, până când doar vârful pensulei mai atinge suprafața.",
+                "Pune cele două urme una lângă alta. La care dintre ele ai obținut vârful pe care l-ai desenat?",
+            ]),
+            ("Ce observi după ce ștergi vopseaua?", [
+                "Pielea a rămas colorată pe alocuri. Desparte firele cu periuța. Uită-te la porțiunea în care lipsește culoarea. Cum ai pregătit pielea acolo? Ai ajuns cu pensula până la piele sau produsul a rămas deasupra firelor dese?",
+                "Firele au ieșit prea închise. Compară un fir din zona rară cu unul din partea deasă, în aceeași lumină. Dacă și firul pe care îl vezi separat e prea închis, hai să vedem de la ce culoare ai plecat și ce nuanță ai ales pentru clienta ta.",
+                "Linia de jos e mai lată sub arc. Urmărește ce faci când schimbi direcția pensulei. Eu m-aș uita dacă în punctul acela apeși mai tare și se desfac perii. Încearcă aceeași mișcare pe pielea artificială, încet, ca să vezi exact unde începe să se lățească urma.",
+            ]),
+            ("Ce ai vrea să lucrăm împreună?", [
+                "„Adela, îmi iese coada când o desenez, dar o îngroș de fiecare dată când aplic vopseaua.”",
+                "Așa poți să-mi scrii. La perfecționare te urmăresc în timp ce lucrezi. Te rog să te oprești acolo unde începe să se schimbe linia. Îți arăt mișcarea și o încerci din nou.",
+            ]),
+        ],
+        "practice": (
+            "Îți place nuanța. Coada e fină în desen, dar iese prea lată după vopsire. Ce încerci prima dată?",
+            [
+                ("Aleg o nuanță mai deschisă", "Ai schimba și culoarea care îți place deja. O urmă mai deschisă poate fi la fel de lată. Uită-te unde se termină desenul și până unde ai ajuns cu pensula."),
+                ("Reduc presiunea spre vârf", "Aici aș începe și eu. Păstrează aceeași pensulă și aceeași cantitate de produs. Dacă urma se subțiază spre capăt, încearcă să reproduci mișcarea de trei ori la rând."),
+                ("Desenez coada și mai subțire", "Forma din desen îți plăcea deja. Încearcă să urmărești linia cu vârful pensulei și observă dacă perii se desfac dincolo de ea chiar la ultima atingere."),
+            ],
+        ),
+        "faqs": [
+            ("Cum îmi dau seama dacă vopseaua e prea lichidă pentru mine?", "Pe piele artificială, urmărește urma imediat ce ridici pensula. Dacă linia pornește fină și apoi se întinde, încearcă întâi cu mai puțin produs. Putem compara apoi cum se așază o formulă cremă și una lichidă."),
+            ("Ce să notez când o vopsire nu îmi iese?", "Notează nuanța de la care ai pornit, produsul folosit, timpul de lucru și ce ai observat imediat după ștergere. Îmi e mai ușor să te ajut dacă îmi spui că lipsește culoarea de sub arc decât dacă îmi spui doar că vopseaua nu prinde."),
+            ("Pot veni la perfecționare doar pentru aplicarea cu pensula?", "Da. Dacă lucrezi deja, putem alege o singură etapă pentru masterclassul individual din Pitești. Scrie-mi ce vrei să exersezi și discutăm durata, prețul și datele disponibile."),
+        ],
+        "request": "Bună, Adela! Mă interesează o perfecționare individuală în Pitești pe tehnica de vopsire a sprâncenelor. Putem discuta ce aș vrea să îmbunătățesc, cât durează și cât costă?",
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "cat-tine-vopseaua-pe-sprancene"],
+    },
+    {
         "slug": "pensat-cu-ceara-sau-cu-ata",
         "tag": "Stilizare și pensat",
         "title": "Pensat cu ceară sau cu ață?",
@@ -398,7 +450,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Am citit despre ziua de vopsire de la cursul de bază. Vreau să învăț cum aleg nuanța și cum aplic vopseaua pe model. Când ai două zile disponibile în Pitești?",
-        "related": ["prima-zi-curs-sprancene", "cat-tine-vopseaua-pe-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+        "related": ["prima-zi-curs-sprancene", "greseli-vopsire-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
     },
     {
         "slug": "prima-zi-curs-sprancene",
@@ -790,7 +842,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "laminare-gene-coreeana-korean-lash-lift-ghid"],
+        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "greseli-vopsire-sprancene"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",

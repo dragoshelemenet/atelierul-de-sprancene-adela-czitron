@@ -84,6 +84,8 @@ def render_img(
     cls_attr = f' class="{esc(cls)}"' if cls else ""
     if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
         cls_attr += ' style="object-position:50% 33%"'
+    if media_slug == "card-arch-cursuri-1-on-1" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TECHNIQUE_SLUG]["title"]:
+        cls_attr += ' style="object-position:50% 25%"'
     if media_slug in ("curs-individual-practica-cursanta-model", "curs-individual-explicatii-tehnica") and current_slug in ("", "blog/"):
         cls_attr += ' style="object-position:50% 34%"'
     if media_slug == "card-arch-laminare-sprancene" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[PENSAT_SLUG]["title"]:
@@ -187,6 +189,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+TECHNIQUE_SLUG = "greseli-vopsire-sprancene"
 WAX_SLUG = "pensat-cu-ceara-sau-cu-ata"
 MASCARA_SLUG = "rimel-dupa-laminarea-genelor"
 PENSAT_SLUG = "sprancene-prea-subtiri-dupa-pensat"
@@ -1613,6 +1616,7 @@ def build_cursuri():
   <div class="container">
     <div><h2>Masterclass de perfecționare</h2>
       <p>Dacă lucrezi deja în salon, putem aprofunda corectarea asimetriilor, colorimetria, tonarea chimică sau vopsirea cu henna. Alegem tema împreună.</p>
+      <p><a class="section-side-link" href="../blog/{TECHNIQUE_SLUG}/#exercitiu">Încearcă exercițiul de vopsire a cozii sprâncenei →</a></p>
     </div>
     <a class="btn btn-primary" href="{whatsapp('Bună, Adela! Vreau detalii despre masterclassul de perfecționare.')}" target="_blank" rel="noopener noreferrer">Discută tema pe WhatsApp</a>
   </div>
@@ -1885,7 +1889,19 @@ def render_choice_study(post, slug, film):
     treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
     lesson = post["slug"] in LESSON_SLUGS
     chapters = price_link = exercise = jump = ""
-    if post.get("exercise"):
+    if post.get("practice"):
+        prompt, options = post["practice"]
+        answers = "".join(
+            f'<details class="clean-acc" name="practice"><summary>{esc(option)}</summary>'
+            f'<div class="acc-body"><p>{esc(feedback)}</p></div></details>'
+            for option, feedback in options
+        )
+        exercise = f"""<aside class="lesson-exercise" id="exercitiu">
+          <span class="eyebrow">Exercițiu · Alege un răspuns</span>
+          <h3>{esc(prompt)}</h3>
+          <div class="details-stack">{answers}</div>
+        </aside>"""
+    elif post.get("exercise"):
         prompt, label, solution = post["exercise"]
         exercise = f"""<aside class="lesson-exercise">
           <span class="eyebrow">Exercițiu</span>
@@ -1900,7 +1916,9 @@ def render_choice_study(post, slug, film):
           {render_img(post["hero_img"], post["hero_alt"], slug, priority=True, sizes="(max-width: 480px) 90vw, 440px")}
           <figcaption>{esc(caption)}</figcaption>
         </figure>"""
-        if post.get("service"):
+        if post.get("offer") == "masterclass-perfectionare":
+            price_link = '<a class="lesson-price" href="../../cursuri-academie/#masterclass-perfectionare">Masterclass de perfecționare ↗<small>Individual · Pitești</small></a>'
+        elif post.get("service"):
             name, duration, href = treatments[post["service"]]
             price_link = f'<a class="lesson-price" href="{esc(href)}">{esc(name)} ↗<small>{esc(duration)}</small></a>'
         else:
