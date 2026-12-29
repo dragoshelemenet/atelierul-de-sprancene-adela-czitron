@@ -12,6 +12,9 @@ from content_data import COURSES, BLOG_POSTS, BRAND, GALLERY_ITEMS, REAL_REVIEWS
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encoding="utf-8"))
 
+STUDIO_CARD = "assets/brand/adela-atelier-v2.jpg"
+JOURNAL_CARD = "assets/brand/adela-jurnal-v2.jpg"
+
 NAV_ITEMS = [
     ("Servicii", "servicii/"),
     ("Cursuri", "cursuri-academie/"),
@@ -113,7 +116,7 @@ def base_org_graph() -> list:
             "name": BRAND["name"],
             "alternateName": "Adela Czitron Atelierul de Sprâncene Pitești",
             "url": SITE_URL,
-            "image": f"{SITE_URL}assets/brand/og-cover.jpg",
+            "image": f"{SITE_URL}{STUDIO_CARD}",
             "logo": f"{SITE_URL}assets/brand/icon-512.png",
             "description": "Atelier specializat în stilizarea naturală a sprâncenelor, tonare, laminare sprâncene, laminare gene Korean Lash Lift și cursuri fizice individuale 1-la-1 în Pitești.",
             "telephone": BRAND["phone_e164"],
@@ -356,12 +359,15 @@ def render_shell(
     json_ld: str,
     active_nav: str = "",
     noindex: bool = False,
-    og_image_rel: str = "assets/brand/og-cover.jpg",
+    og_image_rel: str = STUDIO_CARD,
+    og_image_alt: str = "Adela Czitron, Atelierul de Sprâncene din Pitești",
+    og_image_size: tuple = (1200, 630),
 ) -> str:
     p = prefix_for(slug_path)
     canonical = f"{SITE_URL}{slug_path}"
     robots_val = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
     og_img_abs = f"{SITE_URL}{og_image_rel}"
+    og_mime = "image/webp" if og_image_rel.endswith(".webp") else "image/jpeg"
 
     nav_links = []
     for label, target in NAV_ITEMS:
@@ -403,13 +409,15 @@ def render_shell(
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{esc(canonical)}">
   <meta property="og:image" content="{esc(og_img_abs)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Adela Czitron, Atelierul de Sprâncene și Cursuri 1-la-1 Pitești">
+  <meta property="og:image:type" content="{og_mime}">
+  <meta property="og:image:width" content="{og_image_size[0]}">
+  <meta property="og:image:height" content="{og_image_size[1]}">
+  <meta property="og:image:alt" content="{esc(og_image_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
   <meta name="twitter:image" content="{esc(og_img_abs)}">
+  <meta name="twitter:image:alt" content="{esc(og_image_alt)}">
   <meta name="geo.region" content="RO-AG">
   <meta name="geo.placename" content="Pitești">
   <meta name="geo.position" content="{BRAND['geo_lat']},{BRAND['geo_lng']}">
@@ -1717,12 +1725,12 @@ def build_recenzii():
 
 
 # ==============================================================================
-# 9. BLOG HUB (/blog/) & 4 BLOG ARTICLES (/blog/<slug>/)
+# 9. BLOG HUB (/blog/) & BLOG ARTICLES (/blog/<slug>/)
 # ==============================================================================
 def build_blog():
     slug = "blog/"
-    title = "Blog Sprâncene, Korean Lash Lift & Cursuri | Adela Czitron"
-    desc = "Articole practice și studii de caz din Atelierul de Sprâncene Adela Czitron Pitești: tonare vs decolorare, Korean Lash Lift, simetrie și cursuri 1-la-1."
+    title = "Jurnalul atelierului | Sprâncene și gene cu Adela Czitron"
+    desc = "Cum alegi creionul de sprâncene? Ce poți păstra dintr-o poză de inspirație? Adela îți arată exemple din atelierul din Pitești și explică ce înveți la curs."
 
     cards = []
     for idx, post in enumerate(BLOG_POSTS):
@@ -1760,7 +1768,11 @@ def build_blog():
 </section>
 """
     jld = build_json_ld(slug, title, desc, [("Acasă", ""), ("Blog", slug)])
-    write_page(slug, render_shell(slug, title, desc, body, jld, active_nav=slug))
+    write_page(slug, render_shell(
+        slug, title, desc, body, jld, active_nav=slug,
+        og_image_rel=JOURNAL_CARD,
+        og_image_alt="Adela Czitron, Jurnalul atelierului. Sprâncene, gene și cursuri.",
+    ))
 
     # Individual Blog Posts
     for post in BLOG_POSTS:
@@ -1862,6 +1874,7 @@ def build_blog():
             faqs=post["faqs"],
             extra_nodes=extra,
         )
+        article_image = MANIFEST[post["hero_img"]]["1200w"]
         write_page(
             a_slug,
             render_shell(
@@ -1871,7 +1884,9 @@ def build_blog():
                 a_body,
                 a_jld,
                 active_nav="blog/",
-                og_image_rel=MANIFEST[post["hero_img"]]["1200w"]["file"],
+                og_image_rel=article_image["file"],
+                og_image_alt=post["title"],
+                og_image_size=(article_image["w"], article_image["h"]),
             ),
         )
 
