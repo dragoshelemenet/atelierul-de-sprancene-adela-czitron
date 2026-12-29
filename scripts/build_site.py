@@ -2184,9 +2184,11 @@ def render_choice_study(post, slug, film):
     <section class="study-brush" id="in-atelier">
       <video{' id="lectie"' if lesson else ''} width="{video_width}" height="{video_height}" controls playsinline preload="none"
              poster="../../{film}.jpg" src="../../{film}.mp4" aria-label="{esc(case[0])}">
+        <track kind="captions" srclang="ro" label="Română" src="../../{film}.ro.vtt">
         <a href="../../{film}.mp4">{esc(case[0])}</a>
       </video>
       <div>
+        {'<p class="study-booking"><a href="../../servicii/#stilizare">Vezi programarea pentru stilizare</a> · <a href="../../servicii/#laminare">Vezi programarea pentru laminare</a></p>' if slug == CHOICE_SLUG else ''}
         <h2>{esc(case[0])}</h2>
         {paragraphs(case)}{chapters}
       </div>
@@ -2333,6 +2335,7 @@ def render_brow_study(post, slug):
     <section class="study-brush">
       <video id="forfecuta" width="720" height="1280" controls playsinline preload="none"
              poster="../../{BROW_FILM}.jpg" src="../../{BROW_FILM}.mp4" aria-label="{esc(BROW_FILM_TITLE)}">
+        <track kind="captions" srclang="ro" label="Română" src="../../{BROW_FILM}.ro.vtt">
         <a href="../../{BROW_FILM}.mp4">{esc(BROW_FILM_TITLE)}</a>
       </video>
       <div>
