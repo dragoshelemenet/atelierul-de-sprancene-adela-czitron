@@ -2,6 +2,17 @@
 (function () {
   'use strict';
 
+  // Clamp month-end dates, e.g. 31 August to the last day of February.
+  function preferenceExpiry() {
+    var until = new Date();
+    var day = until.getUTCDate();
+    until.setUTCMonth(until.getUTCMonth() + 7, 0);
+    until.setUTCDate(Math.min(day, until.getUTCDate()));
+    return until.getTime();
+  }
+
+
+(function () {
   var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
   // 1. Mobile navigation drawer
@@ -90,9 +101,7 @@
     }
 
     function decide(allowed) {
-      var until = new Date();
-      until.setUTCMonth(until.getUTCMonth() + 6);
-      var pref = { maps: allowed, expires: until.getTime() };
+      var pref = { maps: allowed, expires: preferenceExpiry() };
       memory = null;
       try { localStorage.setItem(key, JSON.stringify(pref)); }
       catch (_) {
@@ -697,9 +706,7 @@
   }
 
   function decide(accepted) {
-    const until = new Date();
-    until.setUTCMonth(until.getUTCMonth() + 6);
-    const value = {allow: accepted, expires: until.getTime()};
+    const value = {allow: accepted, expires: preferenceExpiry()};
     inMemory = null;
     try { localStorage.setItem(key, JSON.stringify(value)); }
     catch (_) { inMemory = value; try { localStorage.removeItem(key); } catch (_) {} }
@@ -744,4 +751,5 @@
     else if (['wa.me', 'api.whatsapp.com'].includes(a.hostname)) send('lead', {lb: 'WhatsApp'});
   });
   refresh();
+})();
 })();

@@ -501,7 +501,7 @@ def render_shell(
   <aside id="atelier-stats" aria-labelledby="stats-title" hidden>
     <div class="stats-copy">
       <h2 id="stats-title">Cookie-uri și statistici</h2>
-      <p>Cu acordul dumneavoastră, analizăm traficul pe site și utilizarea butoanelor de contact. Preferința se păstrează în browser timp de 6 luni. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Politica de confidențialitate</a></p>
+      <p>Cu acordul dumneavoastră, analizăm traficul pe site și utilizarea butoanelor de contact. Puteți modifica oricând opțiunea din „Setări cookie-uri”. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Politica de confidențialitate</a></p>
       <p data-stats-state hidden></p>
     </div>
     <div class="cookie-actions">
@@ -516,7 +516,7 @@ def render_shell(
     <p class="eyebrow">Setări cookie-uri</p>
     <h2 id="cookie-title">Google Maps și turul 360°</h2>
     <p id="cookie-info">Pentru afișarea hărții și a turului virtual, Google primește adresa IP și informații despre browser și poate utiliza cookie-uri. Refuzul nu afectează accesul la datele de contact sau posibilitatea de a face o programare.</p>
-    <p id="cookie-save">Preferința se păstrează 6 luni. O puteți modifica oricând din „Setări cookie-uri”, separat de acordul pentru statistici.</p>
+    <p id="cookie-save">Puteți modifica oricând această opțiune din „Setări cookie-uri”, separat de acordul pentru statistici.</p>
     <a class="cookie-policy" href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#harta">Cum folosim datele</a>
     <p class="cookie-status" data-cookie-status></p>
     <div class="cookie-actions">
@@ -534,7 +534,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=21"></script>
+  <script defer src="{p}assets/site.js?v=22"></script>
 </body>
 </html>
 """
@@ -2200,11 +2200,11 @@ def build_legal_and_404():
     <h2 id="statistici">Statistici de vizitare</h2>
     <p>Cu acordul dumneavoastră, atelierul utilizează serviciul de analiză a traficului WSOD Marketing Hub pentru a evalua interesul pentru paginile site-ului și utilizarea opțiunilor de contact. Serviciul înregistrează pagina vizitată, domeniul de proveniență, durata vizitei, procentul de pagină parcurs și clicurile pe butoanele de apel și WhatsApp. Aceste statistici nu includ conținutul mesajelor, numărul dumneavoastră de telefon sau parametrii din adresa paginii.</p>
     <p>Serverul folosește detalii despre browser, dispozitiv, limbă și, când sunt disponibile, țară și oraș. Din adresa IP și informații despre browser calculează un cod care se schimbă zilnic, ca să estimeze numărul de vizitatori. Istoricul statistic păstrează evenimentele și codul scurt, fără adresa IP în clar. Numărătorile zilnice acoperă ultimele 45 de zile cu activitate. Totalurile și istoricul evenimentelor se păstrează separat.</p>
-    <p>Statisticile sunt opționale. Browserul păstrează preferința și data expirării în memoria locală timp de 6 luni. Puteți refuza sau retrage acordul oricând din „Setări cookie-uri”. Retragerea oprește imediat colectarea statisticilor. Accesul la site și la programări rămâne disponibil indiferent de opțiunea aleasă.</p>
+    <p>Statisticile sunt opționale. Opțiunea se salvează în memoria locală a browserului pentru cel mult 6 luni. Dacă ștergeți datele site-ului mai devreme, opțiunea se pierde și vi se va solicita din nou acordul. Puteți refuza sau retrage acordul oricând din „Setări cookie-uri”. Retragerea oprește imediat colectarea statisticilor. Accesul la site și la programări rămâne disponibil indiferent de opțiunea aleasă.</p>
     <p hidden data-cookie-settings><button type="button" class="cookie-settings" data-stats-open aria-controls="atelier-stats">Setări cookie-uri</button></p>
     <h2 id="harta">Google Maps și Street View</h2>
     <p>În pagina <a href="../cum-ajung/">Cum ajung</a> puteți consulta adresa și indicațiile de orientare fără a activa Google Maps. Harta și imaginile stradale furnizate de Google se încarcă numai cu acordul dumneavoastră. Google primește date tehnice, inclusiv adresa IP și detalii despre browser, și poate citi sau salva cookie-uri pentru afișarea serviciului, securitate și preferințe.</p>
-    <p>Browserul păstrează separat opțiunea pentru hartă și data expirării în memoria locală timp de 6 luni, atât în cazul acceptării, cât și al refuzului. Dacă browserul blochează stocarea, alegerea poate fi păstrată doar pe pagina deschisă.</p>
+    <p>Opțiunea pentru hartă se salvează separat în browser, pentru cel mult 6 luni sau până la ștergerea datelor site-ului, dacă aceasta are loc mai devreme. Dacă browserul blochează stocarea, alegerea poate fi păstrată doar pe pagina deschisă.</p>
     <p>Puteți retrage acordul din „Setări cookie-uri” în partea de jos a oricărei pagini. Retragerea oprește afișarea hărții integrate. Nu afectează prelucrarea anterioară și nu șterge datele deja primite de Google. Din setările de confidențialitate ale browserului puteți șterge datele site-urilor și bloca modulele cookie ale terților.</p>
     <p hidden data-cookie-settings><button type="button" class="cookie-settings" data-cookie-open aria-haspopup="dialog">Setări Google Maps</button></p>
     <h2>Programări și cursuri</h2>
