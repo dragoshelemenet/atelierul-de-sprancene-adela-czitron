@@ -232,6 +232,41 @@ GALLERY_ITEMS = [
 # 4 Authentic, Deep Case-Study Blog Articles written from Adela's real chat explanations & video frames
 BLOG_POSTS = [
     {
+        "slug": "laminare-sau-stilizare-sprancene",
+        "tag": "Laminare și stilizare",
+        "title": "Am nevoie de laminare sau e suficientă stilizarea?",
+        "meta_title": "Laminare sau stilizare a sprâncenelor? | Adela Czitron",
+        "meta_desc": "Când aleg laminarea și când e suficientă stilizarea? Vezi cum am schimbat forma și culoarea sprâncenelor unei cliente la atelierul din Pitești.",
+        "hero_img": "consultatie-atelier-sprancene-pitesti",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "A venit pentru laminare. După ce i-am pieptănat sprâncenele, am ales să lucrez la formă și la culoare. Uite ce am schimbat.",
+        "quick_answer": "Îți place cum arată sprâncenele imediat după ce le piepteni, dar în câteva minute firele cad la loc? Atunci merită să discutăm despre laminare. Dacă stau bine și tot te deranjează ceva, mă uit întâi la formă și la culoare.",
+        "sections": [
+            ("A venit pentru laminare. Ce am făcut până la urmă?", [
+                "Uită-te la sprâncenele ei înainte de stilizare. Vezi cât de închise par în mijloc? Dacă aș fi ridicat firele, zona aceea ar fi rămas la fel de închisă.",
+                "Am schimbat puțin locul în care sprânceana face arc și am rarefiat acolo unde se suprapuneau firele. Apoi am deschis culoarea cu aproximativ două tonuri.",
+                "Și acum poate te întrebi de ce am mai folosit vopsea dacă tocmai deschisesem culoarea. Părul ei avea o nuanță caldă. Am aplicat puțină vopsea la baza sprâncenelor, cât să încălzesc și nuanța firelor. Aici m-am oprit. N-am mai făcut laminare.",
+            ]),
+            ("Ce observi tu în oglindă?", [
+                "Îmi place cum stau doar cât le țin cu periuța. Dacă firele sunt rigide sau cresc în direcții diferite, prin laminare le pot face mai ușor de așezat. Putem păstra o direcție oblică, spre tâmplă, pentru un aspect natural.",
+                "Îmi place grosimea, dar aș ridica puțin coada. Îți arăt mai întâi ce fire dau direcția cozii. Uneori, dacă păstrez câteva fire pe care tu le-ai fi pensat și curăț conturul în jurul lor, obținem forma pe care o vrei.",
+                "Am o porțiune care pare prea închisă. Despart firele ca să văd dacă umbra vine din suprapunerea lor. Dacă îți place nuanța fiecărui fir, pot lucra doar la densitate. Dacă firul în sine e prea închis, discutăm despre tonare.",
+            ]),
+            ("Ce să-mi arăți înainte de programare", [
+                "Fă o poză imediat după ce îți piepteni sprâncenele, fără gel. Mai fă una când observi că nu mai stau cum îți plac. Încearcă să păstrezi aceeași lumină și să privești drept înainte.",
+                "Trimite-mi pozele și spune-mi ce ai schimba. Contează dacă doar firele din față cad la loc sau dacă ți se pare prea închisă toată sprânceana.",
+            ]),
+        ],
+        "faqs": [
+            ("Laminarea îmi poate acoperi un gol în sprânceană?", "Dacă firele de lângă gol sunt suficient de lungi ca să ajungă peste el, îl putem face mai puțin vizibil. Îți arăt cu periuța cât putem acoperi cu firele pe care le ai."),
+            ("Pot să fac laminare fără să îmi vopsesc sprâncenele?", "Da. Dacă îți place culoarea ta, păstrăm nuanța naturală. La final ne uităm împreună în oglindă și vedem cum arată firele odată așezate."),
+            ("Ce programez dacă încă nu știu ce mi se potrivește?", "Scrie-mi ce te deranjează și cât timp îți ia dimineața să le aranjezi. Îți spun cât timp să rezervi și care e tariful. Alegem împreună ce facem după ce văd firele în atelier."),
+        ],
+        "request": "Bună, Adela! Nu știu dacă am nevoie de laminare sau de stilizare. Pot să îți trimit două poze cu sprâncenele mele? Cât costă o ședință și când ai un loc liber în Pitești?",
+        "related": ["ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "se-tund-sprancenele-dese", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
+    },
+    {
         "slug": "se-tund-sprancenele-dese",
         "tag": "Stilizare",
         "title": "Se tund sprâncenele dese?",
@@ -468,7 +503,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Aș vrea să echilibrăm forma sprâncenelor. Când pot veni la stilizare și care este tariful?",
-        "related": ["se-tund-sprancenele-dese", "cum-alegi-creionul-pentru-sprancene", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
+        "related": ["laminare-sau-stilizare-sprancene", "cum-alegi-creionul-pentru-sprancene", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
     },
     {
         "slug": "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1",
@@ -588,7 +623,7 @@ BLOG_POSTS = [
         ],
         "offer": "laminare",
         "request": "Bună, Adela! Am o întrebare despre îngrijirea sprâncenelor după laminare. Când ar fi potrivit să revin pentru întreținere?",
-        "related": ["se-tund-sprancenele-dese", "laminare-gene-coreeana-korean-lash-lift-ghid", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+        "related": ["laminare-sau-stilizare-sprancene", "se-tund-sprancenele-dese", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
     },
 ]
 

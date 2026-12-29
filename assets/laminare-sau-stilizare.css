@@ -1,0 +1,65 @@
+/* Studiu din atelier */
+.choice-study .study-grid { grid-template-columns: 1.22fr 1fr; gap: 32px 7%; padding-top: 0; }
+.choice-study .study-lead h1 { font-size: clamp(2.4rem, 4.7vw, 3.78rem); }
+.choice-photo { width: min(100%, 440px); margin: 0 auto; }
+.choice-photo .ba-stage { border-radius: 9px; }
+.choice-photo .ba-knob { top: 69%; }
+.choice-photo .ba-stage:focus-within { outline: 2px solid var(--terracotta); outline-offset: 4px; }
+.choice-photo figcaption {
+  font-size: .83rem;
+  color: var(--ink-muted);
+  text-align: center;
+  text-wrap: balance;
+  margin-top: 14px;
+}
+.choice-study .study-brush { scroll-margin-top: 58px; }
+.choice-options { border-top: 1px solid var(--sand-line); padding-block: var(--study-gap); }
+.choice-options ul { padding: 0; list-style: none; margin: 38px 0 0; }
+.choice-options li, .choice-message .container, .choice-reading {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 20px 8%;
+  align-items: start;
+}
+.choice-options li { grid-template-columns: 1fr minmax(210px, 24%); }
+.choice-options li + li { border-top: 1px solid var(--sand-line); margin-top: 25px; padding-top: 25px; }
+.choice-options h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.27; }
+.choice-options p { max-width: 70ch; line-height: 1.75; margin: 10px 0 0; color: var(--ink-soft); }
+.choice-options a { font-weight: 700; color: var(--terracotta-hover); padding-block: 4px; }
+.choice-options small { display: block; font-weight: 500; color: var(--ink-muted); margin-top: 4px; }
+.choice-options a:hover, .choice-message a:not(.btn):hover { text-decoration: underline; text-underline-offset: .26em; }
+.choice-message { padding-block: var(--study-gap); background: var(--ink); color: var(--bg-cream); }
+.choice-message h2 { color: inherit; margin-bottom: 20px; }
+.choice-message a:not(.btn) { color: #efbfaa; font-weight: 600; }
+.choice-message p { margin: 0 0 18px; line-height: 1.8; }
+.choice-message .btn { margin-top: 5px; background: var(--bg-cream); color: var(--ink); }
+.choice-message .btn:hover { background: #efbfaa; }
+.choice-reading { padding-block: var(--study-gap); }
+.choice-reading .reading-list a:first-child { padding-top: 0; }
+@media (max-width: 860px) {
+  .choice-study .study-grid { grid-template-columns: 1fr; gap: 22px; }
+  .choice-study .study-lead h1 { font-size: clamp(2rem, 8.6vw, 3rem); }
+  .choice-photo { max-width: 365px; }
+}
+@media (max-width: 700px) {
+  .choice-options ul { margin-top: 26px; }
+  .choice-options li, .choice-message .container, .choice-reading { grid-template-columns: minmax(0, 1fr); }
+  .choice-options li { gap: 10px; }
+  .choice-options small { display: inline-block; margin-left: .6em; }
+  .choice-message .btn { max-width: 100%; white-space: normal; }
+  .choice-study .study-brush > video { order: 1; }
+}
+/* Balance the final row when an even number of guides follows a feature. */
+@media (min-width: 760px) {
+  .journal-grid .post-card:last-child:nth-child(even) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.12fr;
+    align-items: center;
+    gap: 5%;
+    border-top: 1px solid var(--sand-line);
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+  .journal-grid .post-card:last-child:nth-child(even) .post-card-img { order: 1; }
+  .journal-grid .post-card:last-child:nth-child(even) .post-card-body { padding: 0; }
+}

@@ -82,6 +82,8 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
+    if media_slug == "consultatie-atelier-sprancene-pitesti" and current_slug in ("", "blog/"):
+        cls_attr += ' style="object-position:50% 40%"'
     if media_slug == "arhitectura-sprancene-naturale-1" and not current_slug:
         cls_attr += ' style="object-position:50% 2%"'
     if media_slug == "sprancene-detaliu-macro-before-after" and current_slug in ("", "blog/"):
@@ -178,6 +180,7 @@ def base_org_graph() -> list:
     ]
 
 
+CHOICE_SLUG = "laminare-sau-stilizare-sprancene"
 BROW_SLUG = "se-tund-sprancenele-dese"
 BROW_REQUEST = "Bună, Adela! Am citit ghidul despre sprâncene dese. Cât costă o ședință de stilizare și pensat în Pitești și când ai un loc liber?"
 
@@ -321,6 +324,20 @@ def treatment_icon(name):
     return f'<svg class="treatment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{strokes[name]}"/></svg>'
 
 
+def render_ba_stage(before_slug, after_slug, title, current_slug, featured=False):
+    sizes = "(max-width: 520px) 92vw, 440px" if featured else "(max-width: 760px) 92vw, 360px"
+    img_after = render_img(after_slug, f"După: {title}", current_slug, priority=featured, sizes=sizes)
+    img_before = render_img(before_slug, f"Înainte: {title}", current_slug, sizes=sizes)
+    return f"""  <div class="ba-stage" data-ba-slider>
+    {img_after}
+    <div class="ba-before-wrap">{img_before}</div>
+    <div class="ba-divider"><span class="ba-knob" aria-hidden="true">↔</span></div>
+    <span class="ba-tag ba-tag-before">Înainte</span>
+    <span class="ba-tag ba-tag-after">După</span>
+    <input type="range" class="ba-range" min="{0 if featured else 5}" max="{100 if featured else 95}" value="50" aria-label="Compară înainte și după pentru {esc(title)}">
+  </div>"""
+
+
 def render_ba_slider(
     before_slug: str,
     after_slug: str,
@@ -329,17 +346,9 @@ def render_ba_slider(
     current_slug: str,
     treatment: str = "",
 ) -> str:
-    img_after = render_img(after_slug, f"După: {title}", current_slug, sizes="(max-width: 760px) 92vw, 360px")
-    img_before = render_img(before_slug, f"Înainte: {title}", current_slug, sizes="(max-width: 760px) 92vw, 360px")
+    stage = render_ba_stage(before_slug, after_slug, title, current_slug)
     return f"""<article class="ba-card">
-  <div class="ba-stage" data-ba-slider>
-    {img_after}
-    <div class="ba-before-wrap">{img_before}</div>
-    <div class="ba-divider"><span class="ba-knob" aria-hidden="true">↔</span></div>
-    <span class="ba-tag ba-tag-before">Înainte</span>
-    <span class="ba-tag ba-tag-after">După</span>
-    <input type="range" class="ba-range" min="5" max="95" value="50" aria-label="Compară înainte și după pentru {esc(title)}">
-  </div>
+{stage}
   <div class="ba-caption">
     <h3>{treatment_icon(treatment) if treatment else ""}{esc(title)}</h3>
     <p>{esc(caption)}</p>
@@ -405,10 +414,13 @@ def render_shell(
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
     wa_programare = whatsapp(post.get("request", message))
-    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if slug_path == f"blog/{BROW_SLUG}/" else ""
+    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in (BROW_SLUG, CHOICE_SLUG) else ""
 
     if slug_path.startswith("blog/") and not guide_css:
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
+
+    if slug_path == "blog/" or post.get("slug") == CHOICE_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/laminare-sau-stilizare.css?v=1">'
 
     return f"""<!doctype html>
 <html lang="ro">
@@ -1111,6 +1123,7 @@ def build_servicii():
     <div class="section-header">
       <span class="eyebrow">DETALII PRACTICE</span>
       <h2>Vizita în atelier și îngrijirea de acasă</h2>
+      <p><a class="section-side-link" href="../blog/{CHOICE_SLUG}/">Am nevoie de laminare sau e suficientă stilizarea? →</a></p>
       <p>Ai o poză salvată? Vezi <a href="../blog/fotografia-de-inspiratie-forma-sprancenelor/">ce putem adapta la forma ta</a>. Dacă de obicei completezi doar coada, am explicat și <a href="../blog/cum-alegi-creionul-pentru-sprancene/">cum alegi nuanța creionului</a>.</p>
     </div>
     <div class="details-stack">
@@ -1269,6 +1282,7 @@ def build_sprancene():
         <summary>Laminarea sprâncenelor: ordine și volum fără aspect rigid</summary>
         <div class="acc-body">
           <p>La început pieptăn sprâncenele și mă uit la direcția firelor. Dacă sunt rebele sau ondulate, verific dacă le putem așeza prin laminare. Pentru această programare rezervă între 75 și 90 de minute.</p>
+          <p><a class="section-side-link" href="../blog/{CHOICE_SLUG}/">Laminare sau stilizare? Vezi cum am ales pentru o clientă →</a></p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1771,11 +1785,106 @@ def build_recenzii():
 # ==============================================================================
 # 9. BLOG HUB (/blog/) & BLOG ARTICLES (/blog/<slug>/)
 # ==============================================================================
+CHOICE_FILM = "assets/video/laminare-sau-stilizare"
+
+
+def render_choice_study(post, slug):
+    case, signs, message = post["sections"]
+    def paragraphs(section):
+        return "".join(f"<p>{esc(text)}</p>" for text in section[1])
+
+    comparison = render_ba_stage(
+        "tonare-vopsire-sprancene-inainte", "tonare-vopsire-sprancene-dupa",
+        "Corecția formei, rarefiere și tonare fără laminare", slug, featured=True)
+    treatments = {item[0]: item[1:3] for item in TREATMENTS}
+    choices = []
+    for key, text in zip(("laminare", "stilizare", "tonare"), signs[1], strict=True):
+        observation, advice = text.split(". ", 1)
+        name, duration = treatments[key]
+        choices.append(f"""<li>
+          <div><h3>„{esc(observation)}”</h3><p>{esc(advice)}</p></div>
+          <a href="../../servicii/#{key}">{esc(name)} <span aria-hidden="true">↗</span><small>{esc(duration)}</small></a>
+        </li>""")
+    reading = "".join(
+        f'<a href="../{key}/"><span>{esc(POST_BY_SLUG[key]["title"])}</span><span aria-hidden="true">→</span></a>'
+        for key in post["related"]
+    )
+    return f"""
+<article class="brow-study choice-study">
+  <header class="study-intro">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Navigare"><a href="../../">Acasă</a> <span>/</span> <a href="../">Blog</a> <span>/</span> <span>{esc(post["tag"])}</span></nav>
+      <div class="study-grid">
+        <div class="study-lead">
+          <span class="eyebrow">Din atelier · Pitești</span>
+          <h1>Am nevoie de laminare sau e suficientă <em>stilizarea?</em></h1>
+          <p class="quick-answer-box">{esc(post['quick_answer'])}</p>
+          <div class="study-author">
+            <a href="../../despre-adela/">{render_img('adela-czitron-penseta-brow-artist', 'Adela Czitron', slug, sizes='52px')}</a>
+            <div><a href="../../despre-adela/">Adela Czitron</a>
+              <small><time datetime="{post['date']}">29 decembrie 2026</time> · {post['read_min']}</small>
+            </div>
+          </div>
+        </div>
+        <figure class="choice-photo">
+          {comparison}
+          <figcaption>Mută linia ca să compari forma și culoarea înainte și după stilizare.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <section class="study-brush" id="in-atelier">
+      <video width="720" height="1280" controls playsinline preload="none"
+             poster="../../{CHOICE_FILM}.jpg" src="../../{CHOICE_FILM}.mp4" aria-label="{esc(case[0])}">
+        <a href="../../{CHOICE_FILM}.mp4">{esc(case[0])}</a>
+      </video>
+      <div>
+        <h2>{esc(case[0])}</h2>
+        {paragraphs(case)}
+      </div>
+    </section>
+    <section class="choice-options">
+      <h2>{esc(signs[0])}</h2>
+      <ul>{"".join(choices)}</ul>
+    </section>
+  </div>
+  <section class="choice-message">
+    <div class="container">
+      <div>
+        <h2>{esc(message[0])}</h2>
+        <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, Pitești ↗</a>
+      </div>
+      <div>
+        {paragraphs(message)}
+        <a class="btn btn-primary" data-booking href="{esc(whatsapp(post['request']))}" target="_blank" rel="noopener noreferrer">Scrie-mi pe WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+  {render_faqs_html(post["faqs"])}
+  <section class="container choice-reading">
+    <h2>Citește și</h2>
+    <div class="reading-list">{reading}</div>
+  </section>
+</article>"""
+
+
 BROW_FILM = "assets/video/tuns-sprancene-adela"
 BROW_FILM_TITLE = "De ce nu tund de obicei sprâncenele dese"
 
 
 def build_brow_guide(post, slug):
+    choice = post["slug"] == CHOICE_SLUG
+    if choice:
+        body = render_choice_study(post, slug)
+        film, film_id, duration, uploaded = CHOICE_FILM, "in-atelier", "PT28S", "2026-10-28"
+        film_title = post["sections"][0][0]
+        film_desc = "Cum am corectat arcul sprâncenelor și am încălzit nuanța firelor prin rarefiere, tonare și vopsire."
+    else:
+        body = render_brow_study(post, slug)
+        film, film_id, duration, uploaded = BROW_FILM, "forfecuta", "PT46S", "2025-06-18"
+        film_title = BROW_FILM_TITLE
+        film_desc = "Îți explic de ce păstrez lungimea firelor și când aleg să scurtez doar câteva dintre ele."
     image = MANIFEST[post["hero_img"]]["1200w"]
     article = {
         "@type": "BlogPosting", "@id": f"{SITE_URL}{slug}#article",
@@ -1785,12 +1894,12 @@ def build_brow_guide(post, slug):
         "author": {"@id": f"{SITE_URL}#adela-czitron"},
         "publisher": {"@id": f"{SITE_URL}#salon"},
         "video": {
-            "@type": "VideoObject", "@id": f"{SITE_URL}{slug}#forfecuta",
-            "name": BROW_FILM_TITLE, "inLanguage": "ro",
-            "description": "Îți explic de ce păstrez lungimea firelor și când aleg să scurtez doar câteva dintre ele.",
-            "thumbnailUrl": f"{SITE_URL}{BROW_FILM}.jpg",
-            "contentUrl": f"{SITE_URL}{BROW_FILM}.mp4",
-            "duration": "PT46S", "uploadDate": "2025-06-18",
+            "@type": "VideoObject", "@id": f"{SITE_URL}{slug}#{film_id}",
+            "name": film_title, "inLanguage": "ro",
+            "description": film_desc,
+            "thumbnailUrl": f"{SITE_URL}{film}.jpg",
+            "contentUrl": f"{SITE_URL}{film}.mp4",
+            "duration": duration, "uploadDate": uploaded,
             "creator": {"@id": f"{SITE_URL}#adela-czitron"},
         },
         "mainEntityOfPage": f"{SITE_URL}{slug}",
@@ -1799,7 +1908,7 @@ def build_brow_guide(post, slug):
                           [("Acasă", ""), ("Blog", "blog/"), (post["tag"], slug)],
                           faqs=post["faqs"], extra_nodes=[article])
     write_page(slug, render_shell(
-        slug, post["meta_title"], post["meta_desc"], render_brow_study(post, slug), graph,
+        slug, post["meta_title"], post["meta_desc"], body, graph,
         active_nav="blog/", og_image_rel=image["file"], og_image_alt=post["title"],
         og_image_size=(image["w"], image["h"]),
     ))
@@ -1967,7 +2076,7 @@ def build_blog():
     # Individual Blog Posts
     for post in BLOG_POSTS:
         a_slug = f"blog/{post['slug']}/"
-        if post["slug"] == BROW_SLUG:
+        if post["slug"] in (BROW_SLUG, CHOICE_SLUG):
             build_brow_guide(post, a_slug)
             continue
         sections_html = []
