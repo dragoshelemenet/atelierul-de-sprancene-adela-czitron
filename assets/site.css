@@ -4239,14 +4239,14 @@ html { scroll-padding-block: 92px 20px; }
 /* Optional statistics. Leave the phone and booking actions usable. */
 #atelier-stats {
   position: fixed; z-index: 125; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-  width: min(1000px, calc(100% - 40px)); max-height: calc(100dvh - 40px); overflow: auto;
+  width: min(808px, calc(100% - 40px)); max-height: calc(100dvh - 40px); overflow: auto;
   border: 1px solid var(--sand-line); border-radius: var(--radius-md);
-  padding: 21px 23px; color: var(--ink); background: var(--bg-card);
+  padding: 14px 18px; color: var(--ink); background: var(--bg-card);
   box-shadow: 0 8px 32px rgb(52 32 19 / 16%);
 }
 #atelier-stats[hidden], #atelier-stats [hidden] { display: none; }
-#atelier-stats h2 { font: 500 1.48rem/1.15 var(--font-serif); margin: 0; }
-#atelier-stats p { color: var(--ink-soft); font: 500 .86rem/1.55 var(--font-sans); margin: 9px 0 14px; }
+#atelier-stats h2 { font: 500 1.2rem/1.15 var(--font-serif); margin: 0; }
+#atelier-stats p { color: var(--ink-soft); font: 500 .86rem/1.55 var(--font-sans); margin: 5px 0 10px; }
 #atelier-stats a, #atelier-stats .cookie-settings { text-decoration: underline; text-underline-offset: .15em; color: var(--terracotta-hover); }
 #atelier-stats .cookie-settings { font-size: .85rem; margin-top: 15px; }
 #atelier-stats .cookie-actions button { min-height: 44px; border-radius: 24px; font-size: .86rem; }
@@ -4255,7 +4255,7 @@ html { scroll-padding-block: 92px 20px; }
 @media (max-width: 740px) {
   #atelier-stats {
     bottom: calc(78px + env(safe-area-inset-bottom)); width: calc(100% - 24px);
-    padding: 16px 18px; max-height: calc(100dvh - 102px - env(safe-area-inset-bottom));
+    padding: 12px 14px; max-height: calc(100dvh - 102px - env(safe-area-inset-bottom));
   }
 }
 
@@ -4264,7 +4264,7 @@ html { scroll-padding-block: 92px 20px; }
 @media (min-width: 860px) {
   #atelier-stats {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 30%);
-    column-gap: 32px; align-items: center; text-align: left; padding: 20px 28px;
+    column-gap: 18px; align-items: center; text-align: left; padding: 14px 18px;
   }
   #atelier-stats .stats-copy p, #atelier-stats .stats-copy p:last-of-type:not([hidden]) { margin: 7px 0 0; }
   #atelier-stats .cookie-settings { grid-column: 1 / -1; justify-self: start; }

@@ -478,7 +478,7 @@ def render_shell(
   <link rel="manifest" href="{p}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Blog Atelierul de Sprâncene Adela Czitron" href="{p}feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="{p}assets/fonts/AdelaDisplay.woff2?v=4" crossorigin>
-  <link rel="stylesheet" href="{p}assets/site.css?v=53">{guide_css}
+  <link rel="stylesheet" href="{p}assets/site.css?v=54">{guide_css}
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -544,7 +544,7 @@ def render_shell(
   <aside id="atelier-stats" aria-labelledby="stats-title" hidden>
     <div class="stats-copy">
       <h2 id="stats-title">Cookie-uri și statistici</h2>
-      <p>Cu acordul dumneavoastră, analizăm traficul pe site și utilizarea butoanelor de contact. Puteți modifica oricând opțiunea din „Setări cookie-uri”. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Politica de confidențialitate</a></p>
+      <p>Cu acordul dvs., măsurăm vizitele și clicurile pe butoanele de contact. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Detalii</a></p>
       <p data-stats-state hidden></p>
     </div>
     <div class="cookie-actions">
