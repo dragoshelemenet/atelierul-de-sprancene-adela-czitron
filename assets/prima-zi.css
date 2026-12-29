@@ -40,3 +40,11 @@
 .lesson-page .choice-options li { display: block; }
 .lesson-page .choice-options h3 { color: var(--terracotta-hover); }
 .lesson-page .choice-options p { max-width: 80ch; }
+.lesson-exercise {
+  margin-top: clamp(32px, 5vw, 56px);
+  border-top: 1px solid var(--sand-line);
+  padding-top: 28px;
+}
+.lesson-exercise h3 { max-width: 46ch; margin: 8px 0 20px; text-wrap: pretty; }
+.lesson-exercise details { max-width: 80ch; }
+.lesson-exercise .acc-body p { margin: 0; padding-bottom: 12px; }

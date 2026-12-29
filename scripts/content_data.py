@@ -232,12 +232,62 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "ziua-a-doua-curs-vopsire-sprancene",
+        "tag": "Curs de bază · Ziua 2",
+        "title": "Două cliente șatene. Alegi aceeași vopsea?",
+        "meta_title": "Cum alegi vopseaua de sprâncene? Ziua 2 la curs | Adela Czitron",
+        "meta_desc": "În ziua a doua la cursul de sprâncene din Pitești, îți arăt cum alegi textura și nuanța, exersezi pe piele artificială și vopsești două modele.",
+        "hero_img": "curs-individual-explicatii-tehnica",
+        "hero_alt": "Adela Czitron și o cursantă analizând sprâncenele modelului în atelier",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Una își desenează coada în fiecare dimineață. Cealaltă șterge mereu din culoarea de la începutul sprâncenei. Cum alegi culoarea pentru fiecare?",
+        "quick_answer": "Dacă îmi spui că ai o clientă șatenă și mă întrebi ce vopsea să alegi, o să te rog să-mi arăți sprâncenele ei. Ce culoare are firul? Unde se vede pielea printre fire? Și, mai ales, ce ar vrea ea să schimbe?",
+        "film": ("assets/video/ziua-doi-curs", "PT1M16S", "2026-11-15", "Ziua a doua la cursul individual din Pitești. Alegerea vopselei, exerciții pe piele artificială și aplicarea pe model."),
+        "chapters": [
+            (0, "Cum aleg textura și nuanța"),
+            (26, "Cât apeși pe pensulă"),
+            (35, "Demonstrația mea pe model"),
+            (53, "Aplici tu vopseaua"),
+        ],
+        "sections": [
+            ("Unde folosești creionul dimineața?", [
+                "Asta e una dintre întrebările pe care le poți pune înainte să deschizi tubul de vopsea. Să zicem că prima clientă îți arată ultimul centimetru din coadă. Îi place culoarea firelor, dar acolo are un gol. Aș lucra cu pensula fină doar în zona aceea.",
+                "A doua îți spune că, după ce se machiază, șterge mereu din culoarea de lângă nas. Uite ce ai aflat deja despre ea. Îi place să se vadă începutul fir cu fir. Dacă îi trasezi acolo o linie plină, probabil o să vrea să o șteargă și pe aceea.",
+            ]),
+            ("Ce exersezi în ziua a doua de curs", [
+                "Cum alegi între o vopsea lichidă și una cremă. Punem alături vopsele de la două sau trei mărci. Îți arăt cum se întinde fiecare și câtă culoare lasă pe piele. Dacă pielea e uscată și firul poros, mă orientez spre o vopsea cremă. Pe o piele grasă, iau în calcul o formulă lichidă. Apoi compar nuanța firului cu cea pe care și-o dorește clienta.",
+                "Cât produs iei pe pensulă. Pe pielea artificială, încearcă să trasezi două linii cu aceeași vopsea. La a doua, apasă puțin mai tare. Uită-te unde se lățește urma. Apoi încearcă să obții din nou linia fină, de data asta cu mai puțin produs pe pensulă.",
+                "Cum aplici pe cele două modele. Mai întâi îți arăt eu cum pregătesc pielea și trasez conturul. Când lucrezi tu, te rog să-mi arăți unde vrei să rămână culoare pe piele. La al doilea model, o luăm de la capăt cu întrebările. Poate că tocmai zona pe care ai accentuat-o la primul model vrei să o lași acum mai deschisă.",
+            ]),
+            ("Ce îi spui când se uită în oglindă?", [
+                "Arată-i locul pe care îl completa cu creionul. Explică-i ce ai colorat acolo și cum se va schimba rezultatul în următoarele zile. Amprenta de pe piele se estompează mai repede decât culoarea de pe fir.",
+                "Dacă vrei să exersezi cu mine, scrie-mi unde te blochezi. Îți e mai greu să alegi nuanța sau să obții cu pensula linia pe care ai desenat-o?",
+            ]),
+        ],
+        "exercise": (
+            "Ai ales aceeași nuanță pe ambele sprâncene, dar una pare mai închisă. Ce verifici prima dată?",
+            "Cum aș verifica eu",
+            "Aș despărți ușor firele cu periuța. Dacă fiecare fir are aceeași nuanță ca pe cealaltă sprânceană, mă uit unde se suprapun mai multe fire. Apoi compar pielea dintre ele. A rămas pe o parte o linie mai lată de vopsea? Acum știi de ce am exersat presiunea pensulei.",
+        ),
+        "faqs": [
+            ("Trebuie să cumpăr vopselele înainte de curs?", "Eu asigur materialele. Le încerci în atelier și vezi cu ce texturi îți este mai ușor să lucrezi înainte să îți alegi produsele."),
+            ("Lucrăm și cu henna în ziua a doua?", "La cursul de bază lucrăm cu vopsele chimice. Dacă stilizezi deja sprâncene și vrei să aprofundezi lucrul cu henna, putem dedica acestei tehnici un masterclass individual."),
+            ("Prețul afișat acoperă și prima zi?", "Da, este prețul întregului curs individual de bază. În prima zi înveți să construiești forma și să pensezi. În a doua lucrăm la culoare. Ai câte două modele în fiecare zi."),
+        ],
+        "offer": "programa",
+        "request": "Bună, Adela! Am citit despre ziua de vopsire de la cursul de bază. Vreau să învăț cum aleg nuanța și cum aplic vopseaua pe model. Când ai două zile disponibile în Pitești?",
+        "related": ["prima-zi-curs-sprancene", "cat-tine-vopseaua-pe-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+    },
+    {
         "slug": "prima-zi-curs-sprancene",
         "tag": "Curs de bază",
         "title": "Ce faci în prima zi la cursul de sprâncene?",
         "meta_title": "Prima zi la cursul de sprâncene în Pitești | Adela Czitron",
         "meta_desc": "Poți veni la curs fără experiență? Îți arăt cum trecem de la desen la pensat, ce verificăm în oglindă și cum lucrezi pe două modele în prima zi.",
         "hero_img": "curs-individual-practica-cursanta-model",
+        "hero_alt": "Cursantă lucrând cu penseta pe model în atelierul din Pitești",
+        "film": ("assets/video/prima-zi-curs", "PT1M30S", "2026-08-20", "Prima zi de curs în Pitești, de la măsurători și rarefiere la practica pe model."),
         "date": "2026-12-29",
         "read_min": "2 min",
         "excerpt": "Poți veni la curs chiar dacă încă nu știi cum să ții penseta. În prima zi lucrezi pe două modele. Uite ce urmărim împreună înainte să iei primul fir.",
@@ -270,7 +320,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
-        "related": ["cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1", "se-tund-sprancenele-dese", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",
@@ -619,7 +669,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["prima-zi-curs-sprancene", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "laminare-gene-coreeana-korean-lash-lift-ghid"],
+        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "laminare-gene-coreeana-korean-lash-lift-ghid"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",
