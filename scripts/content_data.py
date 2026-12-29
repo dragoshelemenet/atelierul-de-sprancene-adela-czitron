@@ -232,6 +232,58 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "cum-tii-penseta-la-pensat",
+        "tag": "Tehnica pensatului",
+        "title": "Cum ții penseta ca să nu-ți scape firul?",
+        "meta_title": "Cum ții penseta la pensat? Poziția mâinii | Adela Czitron",
+        "meta_desc": "Îți scapă firul din pensetă? Îți arăt unde sprijin inelarul, cum verific mișcarea vârfului și ce poți exersa pe un fir de ață înainte să lucrezi pe model.",
+        "hero_img": "adela-czitron-penseta-brow-artist",
+        "hero_alt": "Adela Czitron cu penseta în mână, în atelierul din Pitești",
+        "hero_caption": "La curs îți urmăresc mâna din lateral. De acolo văd unde sprijini penseta.",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Ai prins firul, dar când ridici mâna, penseta e goală. Înainte să strângi mai tare, uită-te unde ți-a rămas inelarul.",
+        "quick_answer": "Când îți scapă firul, primul lucru pe care îl verific e unde ții inelarul. Eu îl cobor pe brațul pensetei, ca să am sprijin când o închid. Dacă ții penseta prea de sus, vârful se poate mișca exact când vrei să prinzi firul.",
+        "film": ("assets/video/prinderea-pensetei", "PT18S", "2025-08-29", "La cursul de bază, Adela Czitron îi arată unei cursante unde să sprijine inelarul și îi verifică prinderea pensetei pe model."),
+        "chapters": [
+            (0, "Poziția mâinii la început"),
+            (6, "Unde cobori inelarul"),
+            (11, "Ce se întâmplă dacă ții penseta prea sus"),
+            (15, "Cum arată prinderea după corectare"),
+        ],
+        "video_size": (360, 640),
+        "slow_replay": (6, "Reia lent de la poziția inelarului"),
+        "sections": [
+            ("Unde e inelarul tău?", [
+                "Când te întreb asta, de obicei ai ochii la vârful pensetei. Și te înțeleg. Ai ales un fir sub arcadă și vrei să fii sigură că îl prinzi doar pe acela.",
+                "Ține mâna pe loc o clipă. Uită-te din lateral. Vezi cât de sus ți-au rămas degetele? Coboară puțin inelarul, cât să țină contră pe pensetă. Acum deschide și închide vârful de câteva ori, departe de față.",
+                "Ce urmăresc eu e să poți închide penseta pe același punct fără să muți toată mâna după el.",
+            ]),
+            ("În ce moment îți scapă firul?", [
+                "Până să închizi penseta. Ai vârful lângă fir și, când strângi, îl vezi că pleacă puțin în lateral. Aici mă uit la sprijin. Îți arăt unde aș așeza inelarul și te las să repeți mișcarea.",
+                "Când ridici mâna. Uită-te dacă ai prins firul între vârfuri sau dacă doar l-ai împins într-o parte. Poți vedea diferența foarte bine pe un fir de ață așezat pe o coală albă.",
+                "Când încerci să alegi un singur fir. Dacă prinzi și firul de lângă el, deschide penseta și lasă-le pe amândouă. Separă firele cu periuța. Arată-mi din nou pe care vrei să îl scoți și ce se întâmplă cu linia sprâncenei dacă îl iei.",
+            ]),
+            ("Ai nevoie de experiență ca să vii la curs?", [
+                "Poți să vii și dacă n-ai mai ținut o pensetă în mână. În prima zi de curs, după ce exersăm forma pe hârtie, lucrezi pe două modele.",
+                "La primul model îți arăt eu unde să-ți așezi degetele. La al doilea, dacă îți scapă firul, vreau să-mi poți arăta tu în ce moment l-ai pierdut.",
+            ]),
+        ],
+        "exercise": (
+            "Pune două fire scurte de ață pe o coală albă, unul lângă altul. Poți să ridici unul fără să-l miști pe celălalt?",
+            "Ce urmăresc la mâna ta",
+            "Alege firul înainte să apropii penseta. Închide vârful, ridică firul puțin și pune-l la loc. Dacă al doilea fir s-a mișcat, repetă mai încet și observă când l-ai atins. Încearcă apoi cu inelarul sprijinit mai jos. La care dintre încercări ai controlat mai ușor vârful?",
+        ),
+        "faqs": [
+            ("Cât de jos trebuie să țin inelarul?", "Nu măsor distanța în centimetri. Îți caut o poziție în care degetul sprijină penseta, vezi vârful și poți deschide și închide brațele fără să schimbi prinderea."),
+            ("Dacă îmi scapă firele, trebuie să schimb penseta?", "Încearcă întâi exercițiul cu ața. Dacă vârful rămâne pe loc și tot nu prinde firul, uită-te din lateral dacă cele două capete se întâlnesc când închizi penseta. La curs putem compara și cu o altă pensetă."),
+            ("Pot veni la curs fără să fi exersat pe altcineva?", "Da. Pentru exercițiul de acasă ai nevoie doar de ață, hârtie și o pensetă. În atelier îți pun la dispoziție materialele și stau lângă tine când lucrezi pe model."),
+        ],
+        "offer": "programa",
+        "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez poziția mâinii și prinderea unui singur fir cu penseta. Când ai două zile disponibile?",
+        "related": ["prima-zi-curs-sprancene", "pensat-cu-ceara-sau-cu-ata", "sprancene-prea-subtiri-dupa-pensat"],
+    },
+    {
         "slug": "greseli-vopsire-sprancene",
         "tag": "Perfecționare · Vopsire",
         "title": "Ai schimbat trei vopsele de sprâncene. Ce verifici acum?",
@@ -331,7 +383,7 @@ BLOG_POSTS = [
             ("Cât timp să îmi rezerv pentru pensat fără vopsire?", "Pentru stilizare și pensat îți rezerv 45 de minute. În timpul acesta verificăm forma, o desenăm și curățăm firele din afara conturului."),
         ],
         "request": "Bună, Adela! Aș vrea o programare pentru stilizare în Pitești. Putem să lucrăm cu ață, fără ceară? Cât costă și când ai un loc liber?",
-        "related": ["sprancene-prea-subtiri-dupa-pensat", "se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene"],
+        "related": ["sprancene-prea-subtiri-dupa-pensat", "cum-tii-penseta-la-pensat", "laminare-sau-stilizare-sprancene"],
     },
     {
         "slug": "rimel-dupa-laminarea-genelor",
@@ -493,7 +545,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1", "se-tund-sprancenele-dese"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "cum-tii-penseta-la-pensat", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
     },
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",

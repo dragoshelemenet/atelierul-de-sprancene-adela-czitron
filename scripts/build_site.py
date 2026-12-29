@@ -84,6 +84,8 @@ def render_img(
     cls_attr = f' class="{esc(cls)}"' if cls else ""
     if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
         cls_attr += ' style="object-position:50% 33%"'
+    if media_slug == "adela-czitron-penseta-brow-artist" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TWEEZERS_SLUG]["title"]:
+        cls_attr += ' style="object-position:50% 10%"'
     if media_slug == "card-arch-cursuri-1-on-1" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TECHNIQUE_SLUG]["title"]:
         cls_attr += ' style="object-position:50% 25%"'
     if media_slug in ("curs-individual-practica-cursanta-model", "curs-individual-explicatii-tehnica") and current_slug in ("", "blog/"):
@@ -189,6 +191,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+TWEEZERS_SLUG = "cum-tii-penseta-la-pensat"
 TECHNIQUE_SLUG = "greseli-vopsire-sprancene"
 WAX_SLUG = "pensat-cu-ceara-sau-cu-ata"
 MASCARA_SLUG = "rimel-dupa-laminarea-genelor"
@@ -1628,6 +1631,7 @@ def build_cursuri():
       <h2>Cum lucrăm la curs</h2>
       <p>La cursul de bază ai două zile de practică. În prima măsurăm și trasăm forma pe fișă, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
       <p><a class="section-side-link" href="../blog/prima-zi-curs-sprancene/">Ziua 1 · Ce fire păstrăm →</a></p>
+      <p><a class="section-side-link" href="../blog/{TWEEZERS_SLUG}/">Practică · Cum ții penseta →</a></p>
       <p><a class="section-side-link" href="../blog/ziua-a-doua-curs-vopsire-sprancene/">Ziua 2 · Cum alegem vopseaua →</a></p>
       <details class="offer">
         <summary>Ce exersezi înainte să vină prima ta clientă</summary>
@@ -1888,6 +1892,7 @@ def render_choice_study(post, slug, film):
 
     treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
     lesson = post["slug"] in LESSON_SLUGS
+    video_width, video_height = post.get("video_size", (720, 1280))
     chapters = price_link = exercise = jump = ""
     if post.get("practice"):
         prompt, options = post["practice"]
@@ -1932,9 +1937,17 @@ def render_choice_study(post, slug, film):
               <time datetime="PT{second}S">{clock}</time><span>{esc(label)}</span>
               <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 2L14 8 4 14Z"/></svg>
             </button>""")
+        if post.get("slow_replay"):
+            second, label = post["slow_replay"]
+            buttons.append(f"""<button type="button" data-replay="{second}" aria-controls="lectie">
+              <strong>0,5×</strong><span>{esc(label)}</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 7a6 6 0 1 1 1 5M2 2v5h5"/></svg>
+            </button>""")
         chapters = f"""<div class="lesson-chapters" role="group" aria-label="Redă de la capitolul ales" hidden>
           {"".join(buttons)}
         </div><script src="../../assets/prima-zi.js?v=1" defer></script>"""
+        if post.get("slow_replay"):
+            chapters += '<script src="../../assets/penseta.js?v=1" defer></script>'
         links = [None] * len(signs[1])
     elif post["slug"] == MASCARA_SLUG:
         intro = f"""<figure class="choice-photo lash-photo">
@@ -2019,7 +2032,7 @@ def render_choice_study(post, slug, film):
   </header>
   <div class="container">
     <section class="study-brush" id="in-atelier">
-      <video{' id="lectie"' if lesson else ''} width="720" height="1280" controls playsinline preload="none"
+      <video{' id="lectie"' if lesson else ''} width="{video_width}" height="{video_height}" controls playsinline preload="none"
              poster="../../{film}.jpg" src="../../{film}.mp4" aria-label="{esc(case[0])}">
         <a href="../../{film}.mp4">{esc(case[0])}</a>
       </video>
