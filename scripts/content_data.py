@@ -232,6 +232,73 @@ GALLERY_ITEMS = [
 # 4 Authentic, Deep Case-Study Blog Articles written from Adela's real chat explanations & video frames
 BLOG_POSTS = [
     {
+        "slug": "fotografia-de-inspiratie-forma-sprancenelor",
+        "tag": "Forma sprâncenelor",
+        "title": "Ai salvat o poză cu sprâncenele pe care le vrei. Ce putem păstra din ea?",
+        "meta_title": "Forma sprâncenelor după o fotografie | Adela Czitron",
+        "meta_desc": "Cum folosești o fotografie la stilizarea sprâncenelor. Ce putem adapta la forma ta și de ce merită să păstrezi firele până la programare.",
+        "hero_img": "arhitectura-sprancene-naturale-1",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Poate îți place doar cum începe sprânceana din poză. Dacă îmi arăți exact ce te-a făcut să salvezi imaginea, putem păstra mai mult din forma ta.",
+        "quick_answer": "Arată-mi ce îți place în poză înainte să te pensezi acasă. Dacă vrei coada puțin mai ridicată, de exemplu, trebuie să văd întâi ce fire avem acolo. Odată ce le-ai scos, avem mai puține variante la programare.",
+        "figures": [
+            ("procedura-masurare-ata-simetrie", "Începem cu reperele de pe fața ta, cu fruntea relaxată."),
+            ("simetrie-sprancene-stilizare-pitesti", "Uită-te la linia de jos și la cât din grosime s-a păstrat."),
+        ],
+        "sections": [
+            ("Ce ai observat prima dată în poză?", [
+                "Când îmi arăți o fotografie, te întreb ce ai vrea să vezi și la tine în oglindă. De multe ori răspunsul e foarte precis. Îți place că se văd firele de la începutul sprâncenei, dar coada din imagine ți se pare prea închisă.",
+                "În cazul ăsta, culoarea din poză ne poate încurca. Dacă apropii telefonul, vezi că tocmai zona lăsată mai deschisă îți place. Putem porni de acolo fără să schimbăm tot conturul.",
+            ]),
+            ("Dacă vrei o coadă mai ridicată", [
+                "Să zicem că în fotografia salvată coada e scurtă și urcă ușor. La tine, ultimele fire cresc în jos. Dacă le scurtăm din pensetă doar ca să ajungem la același unghi, s-ar putea să rămână un gol care se vede când te uiți din profil.",
+                "Mai întâi pieptănăm firele și ne uităm la ambele sprâncene din față. Îți arăt până unde ar veni capătul și cât din grosime am pierde. Dacă îți place deja cum arată după ce am așezat firele, putem lăsa lungimea în pace.",
+            ]),
+            ("Ce fotografii merită să aduci", [
+                "Păstrează și un cadru în care se vede toată fața. Într-un prim-plan e greu să îți dai seama cât de mult a ridicat persoana sprânceana când s-a fotografiat.",
+                "Dacă ai o poză mai veche cu tine în care îți plăceau sprâncenele, adu-o și pe aceea. E de ajutor mai ales dacă în ultima perioadă ai tot subțiat coada și vrei să revii la forma de atunci.",
+            ]),
+        ],
+        "faqs": [
+            ("Pot veni cu două poze foarte diferite?", "Da. Arată-mi ce îți place la fiecare și ce ai evita. Poate din prima vrei doar grosimea, iar din a doua felul în care se văd firele după vopsire."),
+            ("Trebuie să îmi curăț conturul înainte de programare?", "Lasă firele așa cum sunt. Unele dintre cele care par în plus ne pot ajuta să păstrăm grosimea acolo unde sprânceana se subțiază."),
+            ("Pot avea exact aceeași culoare ca în fotografie?", "Lumina din cadru și ecranul telefonului schimbă felul în care vezi nuanța. Alegem intensitatea uitându-ne la firele tale și la cum te machiezi de obicei."),
+        ],
+    },
+    {
+        "slug": "cum-alegi-creionul-pentru-sprancene",
+        "tag": "Machiaj acasă",
+        "title": "Cum alegi creionul de sprâncene când vrei să acoperi doar un gol",
+        "meta_title": "Cum alegi creionul de sprâncene și nuanța potrivită",
+        "meta_desc": "Încearcă nuanța lângă fire, verifică rezultatul la lumină naturală și vezi unde merită să oprești conturul înainte să încarci sprânceana.",
+        "hero_img": "definire-sprancene-bruneta-pitesti",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Când coada e mai rară, poți completa doar zona aceea. Încearcă întâi câteva linii fine și privește rezultatul de la distanță.",
+        "quick_answer": "Alege o nuanță care se pierde printre fire după ce le piepteni. Dacă vezi întâi linia de creion și abia după aceea sprânceana, încearcă să apeși mai puțin înainte să cumperi altă culoare.",
+        "figures": [],
+        "sections": [
+            ("Încearcă pe o singură sprânceană", [
+                "Piaptănă firele așa cum le porți de obicei. Uită-te unde se mai vede pielea. Dacă golul e în coadă, începe acolo și lasă deocamdată partea dinspre nas așa cum e.",
+                "Trasează două sau trei linii scurte în direcția firelor de lângă gol. Treci cu periuța peste ele și fă un pas în spate. Acum poți compara partea completată cu cealaltă sprânceană.",
+            ]),
+            ("Creionul pare prea roșcat sau prea gri?", [
+                "Uită-te lângă o fereastră. Lumina caldă de la oglinda din baie te poate păcăli, mai ales dacă alegi între două nuanțe apropiate de maro.",
+                "Dacă după ce ai estompat culoarea rămâne o dungă roșcată între fire, compară cu un maro mai rece. Dacă zona arată cenușie, încearcă o nuanță puțin mai caldă. Păstrează aceeași presiune când le compari.",
+            ]),
+            ("Când conturul se vede prea tare în poze", [
+                "Imaginează-ți că ai completat coada și îți place rezultatul. Apoi tragi o linie pe toată marginea de jos ca să fie dreaptă. Dintr-odată sprânceana pare mult mai groasă, deși ai folosit același creion.",
+                "Estompează doar linia de jos și păstrează ce ai desenat în gol. Dacă e suficient, data viitoare poți sări peste contur. La programare poți veni cu creionul pe care îl folosești ca să îmi arăți unde ți-e greu să potrivești cele două părți.",
+            ]),
+        ],
+        "faqs": [
+            ("Aleg creionul după culoarea părului vopsit?", "Începe cu nuanța firelor din sprânceană. Dacă ți-ai deschis părul, poți testa o aplicare mai discretă înainte să schimbi creionul."),
+            ("Cum evit un început prea închis?", "Lasă partea dinspre nas pentru final. După ce completezi zonele rare, piaptănă firele de la început și vezi dacă mai ai nevoie de culoare acolo."),
+            ("Creionul poate schimba direcția firelor?", "Creionul adaugă culoare pe piele. Dacă golul dispare când piepteni firele, uită-te mai întâi la cum se așază pe parcursul zilei."),
+        ],
+    },
+    {
         "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
         "tag": "Colorimetrie & Tonare",
         "title": "Tonarea sprâncenelor prea închise: diferența dintre deschiderea chimică blândă și decolorare",
@@ -334,11 +401,11 @@ BLOG_POSTS = [
             ),
             (
                 "Merge Korean Lash Lift dacă am genele foarte scurte și drepte?",
-                "Da, tehnica este destinată tuturor tipurilor de gene, dar diferența cea mai spectaculoasă se vede chiar pe genele mici, drepte sau țepoase, deoarece ridicarea pornește de la bază.",
+                "Depinde de lungimea și starea genelor. La programare vedem cât de mult se poate ridica firul și ce curbură i se potrivește.",
             ),
             (
                 "Pot purta rimel după laminarea genelor?",
-                "Da, la 24 de ore după procedură poți aplica orice mascara pe bază de apă, deși multe cliente preferă doar un ser nutritiv transparent pentru că genele sunt deja vopsite și ridicate.",
+                "În atelier recomand să lași primele 24 de ore fără rimel. Apoi poți folosi unul pe bază de apă, dacă indicațiile primite la ședință permit asta.",
             ),
         ],
     },
@@ -361,10 +428,10 @@ BLOG_POSTS = [
         ],
         "sections": [
             (
-                "Greșeala clasică acasă: pensatul din sprânceana mai înaltă până rămân amândouă subțiri",
+                "Ce faci dacă ai pensat prea subțire acasă",
                 [
-                    "Aproape fiecare față are o parte pe care mușchiul frontal este puțin mai activ atunci când vorbim sau zâmbim. Acasă, în oglindă, tentația este să iei un rând de fire de sus la sprânceana mai ridicată și un rând de jos la cealaltă, până când în două luni ambele sprâncene ajung subțiri și tot diferite.",
-                    "În atelier începem mereu cu clienta așezată pe scaun în poziție verticală, cu ochii deschiși și fruntea relaxată. Doar așa vezi cum lucrează mimica reală, pentru că pe patul cosmetic, întinsă pe spate, pielea se așază altfel.",
+                    "Dacă ai luat prea mult dintr-o parte, oprește-te înainte să o subțiezi și pe cealaltă. Fă o fotografie din față, cu fruntea relaxată. Până vii la programare, lasă firele să crească și păstrează poza ca să îmi arăți de unde ai pornit.",
+                    "În atelier măsurăm cu fața în poziție naturală. Îți arăt ce fire merită păstrate și unde putem lucra doar cu nuanța. Pentru firele izolate pot folosi penseta. În zonele mai mari discutăm dacă are rost să folosim ață sau ceară. Când vrem să recuperăm grosimea, uneori cea mai bună alegere e să lăsăm zona aceea în pace.",
                 ],
             ),
             (
@@ -383,8 +450,8 @@ BLOG_POSTS = [
         ],
         "faqs": [
             (
-                "Dacă am pensat prea mult acasă și am goluri, mai putem corecta simetria?",
-                "Da. Las firele din zonele rare să crească și acopăr golurile prin vopsire fir cu fir. Aleg între henna și vopsea chimică după ce văd firul și pielea.",
+                "Am pensat prea subțire acasă. Ce fac până ajung la programare?",
+                "Păstrează firele care mai cresc în goluri și evită să mai muți conturul. Dacă te deranjează diferența, poți completa discret cu creionul până vedem împreună forma.",
             ),
             (
                 "Cât durează o ședință completă de arhitectură, tonare și vopsire?",

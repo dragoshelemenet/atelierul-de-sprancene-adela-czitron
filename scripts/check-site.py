@@ -23,7 +23,7 @@ class SiteParser(HTMLParser):
             self.title += 1
 
         if tag == "img" and "data-lightbox-img" not in a:
-            if not a.get("alt", "").strip():
+            if not a.get("alt", "").strip() and not (a.get("aria-hidden") == "true" and a.get("alt") == ""):
                 errors.append(f"{self.page.relative_to(ROOT)}: <img> missing non-empty alt ({a.get('src')})")
             if not a.get("width") or not a.get("height"):
                 errors.append(f"{self.page.relative_to(ROOT)}: <img> missing width/height ({a.get('src')})")

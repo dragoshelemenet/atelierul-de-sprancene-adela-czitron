@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Static multi-page SEO & GEO site builder for Atelierul de Sprâncene Adela Czitron (Pitești)."""
 import html
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 import json
 from pathlib import Path
 from urllib.parse import quote
@@ -95,7 +97,8 @@ def render_img(
     if media_slug == "korean-lash-lift-transformare-completa":
         pair_class += " caption-middle"
     trim = 1 / (1 - abs(offset) / 100) + .008 if end == 100 else 1
-    duplicate = image.replace("<img ", '<img aria-hidden="true" ', 1)
+    decorative = image.replace(f'alt="{esc(alt)}"', 'alt=""').replace('fetchpriority="high"', 'fetchpriority="auto"')
+    duplicate = decorative.replace("<img ", '<img aria-hidden="true" ', 1)
     return (
         f'<span class="{pair_class}" style="--ratio:{ratio:.6f};--trim:{trim:.4f};--offset:{offset}%;--start:{start}%;--end:{end}%">'
         f'<span class="eye-source">{image}<span class="eye-right">{duplicate}</span></span></span>'
@@ -168,6 +171,21 @@ def base_org_graph() -> list:
     ]
 
 
+POST_DATES = {f"blog/{item['slug']}/": item["date"] for item in BLOG_POSTS}
+UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/", "laminare-gene-korean-pitesti/",
+           "laminare-sprancene-pitesti/", "blog/corectarea-asimetriei-sprancenelor-tonare-vopsire/",
+           "blog/laminare-gene-coreeana-korean-lash-lift-ghid/"}
+
+
+def modified(slug):
+    return "2026-12-29" if slug in UPDATED else POST_DATES.get(slug, BRAND["date_published"])
+
+
+def rss_date(day):
+    local = datetime.fromisoformat(day).replace(hour=10, tzinfo=timezone(timedelta(hours=2)))
+    return format_datetime(local)
+
+
 def build_json_ld(
     slug_path: str,
     title: str,
@@ -211,8 +229,8 @@ def build_json_ld(
             "inLanguage": "ro",
             "isPartOf": {"@id": f"{SITE_URL}#website"},
             "about": {"@id": f"{SITE_URL}#salon"},
-            "datePublished": BRAND["date_published"],
-            "dateModified": BRAND["date_published"],
+            "datePublished": POST_DATES.get(slug_path, BRAND["date_published"]),
+            "dateModified": modified(slug_path),
             "speakable": {
                 "@type": "SpeakableSpecification",
                 "cssSelector": ["h1", ".quick-answer-box", ".hero-lead"],
@@ -435,7 +453,7 @@ def render_shell(
   </header>
 
   <main id="continut">
-    {body_html}
+{body_html}
   </main>
 
   <footer class="site-footer">
@@ -517,7 +535,7 @@ TREATMENTS = [
      "Așezăm firele rebele sau ondulate în direcția potrivită pentru forma sprâncenelor tale."),
     ("gene", "Korean Lash Lift", "90 min", "până la 7 săptămâni",
      "card-arch-korean-lash-lift", "Vreau gene curbate fără extensii",
-     "Laminarea coreeană ridică genele naturale de la bază. Se potrivește tuturor tipurilor de gene, mai ales celor scurte, drepte sau țepoase."),
+     "Laminarea coreeană ridică genele naturale de la bază. Aleg curbura după lungimea și direcția firelor tale."),
 ]
 
 
@@ -1042,6 +1060,7 @@ def build_servicii():
     <div class="section-header">
       <span class="eyebrow">DETALII PRACTICE</span>
       <h2>Vizita în atelier și îngrijirea de acasă</h2>
+      <p>Ai o poză salvată? Vezi <a href="../blog/fotografia-de-inspiratie-forma-sprancenelor/">ce putem adapta la forma ta</a>. Dacă de obicei completezi doar coada, am explicat și <a href="../blog/cum-alegi-creionul-pentru-sprancene/">cum alegi nuanța creionului</a>.</p>
     </div>
     <div class="details-stack">
       <details class="clean-acc" open>
@@ -1087,6 +1106,10 @@ def build_sprancene():
     title = "Laminare & Stilizare Sprâncene Pitești | Adela Czitron"
     desc = "Stilizare și laminare de sprâncene în Pitești cu Adela Czitron. Rarefiere mecanică, tonare și vopsire cu henna sau vopsea chimică, inclusiv fir cu fir."
     faqs = [
+        (
+            "Când îmi ajunge o stilizare simplă?",
+            "Dacă îți place cum stau firele după ce le piepteni și vrei doar un contur curat, putem începe cu stilizarea. Discutăm despre laminare dacă firele își schimbă direcția imediat și îți este greu să le așezi.",
+        ),
         (
             "Laminarea sprâncenelor lasă firele lipite de piele?",
             "Nu. Lucrăm laminarea în direcția naturală de creștere a arcului tău, astfel încât sprâncenele să pară mai pline, ordonate și moi la atingere, nu lipite rigid în sus.",
@@ -1246,8 +1269,12 @@ def build_korean_lash():
             "Față de laminarea clasică, tehnica coreeană ridică genele chiar de la bază, punând în valoare toată lungimea firului natural. Efectul durează până la 7 săptămâni și funcționează foarte bine inclusiv pe genele mici, drepte sau țepoase.",
         ),
         (
-            "Deteriorează laminarea coreeană genele naturale?",
-            "Nu, deoarece lucrăm cu soluții moderne pe bază de cisteamină și timpi adaptați grosimii genelor tale, urmați de vopsire și tratament de hidratare.",
+            "Când pot aplica rimel după Korean Lash Lift?",
+            "Lasă să treacă 24 de ore și ține cont de recomandările primite la programare. Dacă ai un eveniment, spune-mi înainte de ședință când vrei să te machiezi.",
+        ),
+        (
+            "Cum alegi curbura pentru genele mele?",
+            "Mă uit la lungimea și direcția firelor. Dacă genele sunt scurte, îți explic unde poate începe curbura și cât din lungimea naturală se va vedea.",
         ),
         (
             "Ce restricții am după ședința de Korean Lash Lift?",
@@ -1325,6 +1352,7 @@ def build_korean_lash():
   <div class="container">
     <div class="section-header">
       <h2>Laminare coreeană, clasică sau extensii?</h2>
+      <p>La laminare lucrăm cu genele pe care le ai. Dacă vrei să se vadă mai bine când privești drept înainte, contează de unde începe curbura. Pentru lungime adăugată vorbim despre extensii.</p>
     </div>
     <div class="table-wrap">
       <table class="clean-table lash-table">
@@ -1345,26 +1373,31 @@ def build_korean_lash():
           </tr>
           <tr>
             <td><strong>Rezultat pe gene mici, drepte, țepoase</strong></td>
-            <td>Foarte vizibil și stabil</td>
+            <td>Depinde de lungimea și direcția firelor</td>
             <td>Adesea moderat pe fir rigid</td>
-            <td>Vizibil, dar îngreunează firul scurt</td>
+            <td>Se adaugă lungime prin extensii</td>
           </tr>
           <tr>
             <td><strong>Durată de menținere</strong></td>
             <td>Până la 7 săptămâni</td>
             <td>4 la 5 săptămâni</td>
-            <td>Întreținere obligatorie la 2 sau 3 săptămâni</td>
+            <td>Întreținere în funcție de ritmul de creștere</td>
           </tr>
           <tr>
             <td><strong>Confort zilnic</strong></td>
-            <td>Poți dormi oricum și te poți spăla normal după 24h</td>
-            <td>Fără restricții după 24h</td>
+            <td>În prima zi evită rimelul și frecarea ochilor</td>
+            <td>Urmează indicațiile primite la ședință</td>
             <td>Atenție permanentă la frecare, uleiuri și căderea firelor</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <div class="article-shell article-prose" id="rimel-dupa-laminare">
+      <h2>Pot folosi rimel după laminarea genelor?</h2>
+      <p>În primele 24 de ore după ședință îți recomand să lași genele fără rimel. Dacă ai un eveniment sâmbătă seara și știi că vrei să te machiezi, spune-mi când îmi scrii pentru programare. E mai simplu să alegem de la început o zi care îți lasă timp până la eveniment.</p>
+      <p>După prima zi, urmează indicațiile primite la ședință. Dacă folosești un rimel rezistent la apă care se demachiază greu, întreabă-mă cum îl poți îndepărta fără să tragi de fire.</p>
+    </div>
     <div class="gallery-grid" style="margin-top:32px">
       {"".join(g_cards)}
     </div>
@@ -1486,7 +1519,13 @@ def build_cursuri():
   <div class="container">
     <div class="section-header">
       <h2>Cum lucrăm la curs</h2>
-      <p>Întâi îți arăt cum așez firele, apoi lucrezi tu pe model.</p>
+      <p>La cursul de bază ai două zile de practică. În prima măsurăm și trasăm forma pe fișă, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
+      <details class="offer">
+        <summary>Ce exersezi înainte să vină prima ta clientă</summary>
+        <p>Încearcă să explici de ce ai păstrat un anumit fir. Dacă răspunsul e doar „așa era pe fișă”, întoarce-te la fotografia de la început și verifică ce se întâmplă cu linia de jos când îl acoperi cu creionul.</p>
+        <p>Înainte să alegi culoarea, întreabă clienta cum își poartă sprâncenele într-o zi obișnuită. Una e să completeze puțin coada cu un creion și alta e să traseze tot conturul. La final, arată-i în oglindă ce ai schimbat și ce ai lăsat să crească.</p>
+        <p><a href="#curs-baza">Vezi prețul și programa cursului de bază</a></p>
+      </details>
     </div>
     <div class="gallery-grid">
       <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['suport-curs-laminare-sprancene-adela']['1200w']['file']}" data-caption="Suport de curs tipărit realizat de Adela Czitron">
@@ -1537,7 +1576,7 @@ def build_galerie():
         cap = f"{item['title']} • {item['sub']}"
         cards.append(
             f'<a class="gallery-item" aria-haspopup="dialog" data-gallery-cat="{esc(item["cat"])}" href="{esc(full_src)}" data-caption="{esc(cap)}">'
-            f'<div class="gallery-thumb" aria-hidden="true">{render_img(m_slug, item["title"], slug, priority=(idx < 2), sizes="(max-width: 760px) 46vw, 265px")}</div>'
+            f'<div class="gallery-thumb" aria-hidden="true">{render_img(m_slug, item["title"], slug, priority=(idx == 0), sizes="(max-width: 760px) 46vw, 265px")}</div>'
             f'<div class="gallery-meta"><strong>{esc(item["title"])}</strong><span>{esc(item["sub"])}</span></div>'
             f"</a>"
         )
@@ -1548,6 +1587,10 @@ def build_galerie():
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Galerie</span></nav>
     <h1>Lucrări din atelier</h1>
     <p>Fotografii înainte și după, fără filtre de înfrumusețare.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="../servicii/">Alege o programare</a>
+      <a class="btn btn-outline" href="../cursuri-academie/#programa">Cursuri și prețuri</a>
+    </div>
   </div>
 </section>
 
@@ -1759,7 +1802,7 @@ def build_blog():
                 "description": post["meta_desc"],
                 "image": f"{SITE_URL}{MANIFEST[post['hero_img']]['1200w']['file']}",
                 "datePublished": post["date"],
-                "dateModified": post["date"],
+                "dateModified": modified(a_slug),
                 "inLanguage": "ro",
                 "author": {"@id": f"{SITE_URL}#adela-czitron"},
                 "publisher": {"@id": f"{SITE_URL}#salon"},
@@ -1796,7 +1839,7 @@ def build_blog():
       <h3>Ai o întrebare pentru Adela?</h3>
       <div class="hero-ctas" style="margin-bottom:0">
         <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Am%20citit%20articolul%20de%20pe%20site%20%C8%99i%20a%C8%99%20dori%20mai%20multe%20detalii." target="_blank" rel="noopener noreferrer">Scrie pe WhatsApp</a>
-        <a class="btn btn-outline" href="../../cursuri-academie/">Cursuri 1-la-1</a>
+        <a class="btn btn-outline" href="../../{'cursuri-academie/' if 'cursul' in post['slug'] else 'servicii/'}">{'Cursuri și prețuri' if 'cursul' in post['slug'] else 'Alege serviciul'}</a>
       </div>
     </div>
 
@@ -2022,7 +2065,7 @@ def build_legal_and_404():
   </div>
 </section>
 """
-    e_jld = build_json_ld("", e_title, e_desc, [])
+    e_jld = build_json_ld("404.html", e_title, e_desc, [])
     # GitHub Pages serves this file at the requested URL, including nested paths.
     missing_page = render_shell("", e_title, e_desc, e_body, e_jld, noindex=True)
     (ROOT / "404.html").write_text(missing_page.replace("<head>", '<head>\n  <base href="/">', 1), encoding="utf-8")
@@ -2054,7 +2097,7 @@ def build_discovery_files():
         url_nodes.append(
             f"  <url>\n"
             f"    <loc>{esc(loc)}</loc>\n"
-            f"    <lastmod>{BRAND['date_published']}</lastmod>\n"
+            f"    <lastmod>{modified(s)}</lastmod>\n"
             f'    <xhtml:link rel="alternate" hreflang="ro" href="{esc(loc)}"/>\n'
             f'    <xhtml:link rel="alternate" hreflang="x-default" href="{esc(loc)}"/>\n'
             f"  </url>"
@@ -2148,7 +2191,7 @@ Sitemap: {SITE_URL}sitemap.xml
             f"      <link>{esc(link)}</link>\n"
             f"      <guid>{esc(link)}</guid>\n"
             f"      <description>{esc(p['quick_answer'])}</description>\n"
-            f"      <pubDate>Sun, 27 Dec 2026 07:00:00 +0200</pubDate>\n"
+            f"      <pubDate>{rss_date(p['date'])}</pubDate>\n"
             f"    </item>"
         )
     feed_xml = (
