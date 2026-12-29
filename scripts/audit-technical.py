@@ -21,7 +21,7 @@ class Check(HTMLParser):
         a = dict(attrs)
         # Third-party frames must be created only after the visitor opts in.
         assert tag not in {"iframe", "embed", "object"}, (self.path, tag)
-        self.consent.update(name for name in a if name.startswith("data-cookie-"))
+        self.consent.update(name for name in a if name.startswith(("data-cookie-", "data-stats-")))
         resource = tag in {"script", "img", "video", "audio", "source", "track"}
         resource |= tag == "link" and a.get("rel") not in {"canonical", "alternate"}
         if resource:
@@ -60,6 +60,7 @@ for path in pages:
     check.feed(path.read_text(encoding='utf-8'))
     assert {"data-cookie-dialog", "data-cookie-allow", "data-cookie-deny",
             "data-cookie-settings", "data-cookie-open"} <= check.consent, path
+    assert {"data-stats-allow", "data-stats-deny", "data-stats-open", "data-stats-map"} <= check.consent, path
     assert check.viewport and check.lang and check.deferred, path
     if path == ROOT / 'index.html':
         assert check.heroes == {'(max-width: 740px)', '(min-width: 741px)'}, path

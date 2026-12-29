@@ -624,3 +624,124 @@
   if (motion.addEventListener) motion.addEventListener('change', cancelHint, { once: true });
   hint.observe(demo);
 })();
+
+// WSOD statistics and Google Maps have independent choices and expirations.
+(function () {
+  'use strict';
+  const panel = document.getElementById('atelier-stats');
+  if (!panel) return;
+  const key = 'adela.stats.v1';
+  const mapSettings = panel.querySelector('[data-stats-map]');
+  const state = panel.querySelector('[data-stats-state]');
+  const allow = panel.querySelector('[data-stats-allow]');
+  const deny = panel.querySelector('[data-stats-deny]');
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const publicPath = canonical && new URL(canonical.href).pathname;
+  const onSite = ['atelieruldesprancene.ro', 'www.atelieruldesprancene.ro'].includes(location.hostname);
+  const api = 'https://wsod.cloud/api/public/pulse-hit';
+  let inMemory, expiry, started = 0, depth = 0, sent = false, opener;
+
+  function choice() {
+    let pref = inMemory;
+    if (!pref) {
+      try { pref = JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
+    }
+    if (!pref || typeof pref.allow !== 'boolean' || !Number.isSafeInteger(pref.expires)) return null;
+    if (pref.expires <= Date.now()) {
+      inMemory = null;
+      try { localStorage.removeItem(key); } catch (_) {}
+      return null;
+    }
+    return pref;
+  }
+
+  function send(event, extra) {
+    if (!onSite || !publicPath || !choice()?.allow) return;
+    fetch(api, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({s: 'adela-czitron', e: event, p: publicPath, ...extra})
+    }).catch(() => {});
+  }
+
+  function measure() {
+    if (!started) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0) depth = Math.max(depth, Math.min(100, Math.round(scrollY * 100 / max)));
+  }
+
+  function leave() {
+    if (!started) return;
+    measure();
+    const seconds = Math.round((Date.now() - started) / 1000);
+    started = 0;
+    if (seconds > 0) send('leave', {d: seconds, sc: depth});
+  }
+
+  function refresh() {
+    clearTimeout(expiry);
+    const pref = choice();
+    if (pref) expiry = setTimeout(refresh, Math.min(2147483000, pref.expires - Date.now() + 1));
+    panel.hidden = !!pref || location.pathname.includes('/politica-de-confidentialitate/');
+    mapSettings.hidden = state.hidden = true;
+    if (!pref?.allow) { started = 0; depth = 0; return; }
+    if (sent || document.hidden || !publicPath || !onSite) return;
+    sent = true;
+    started = Date.now();
+    let source = '';
+    try {
+      const url = new URL(document.referrer);
+      if (['http:', 'https:'].includes(url.protocol)) source = url.protocol + '//' + url.hostname;
+    } catch (_) {}
+    send('view', {r: source});
+  }
+
+  function decide(accepted) {
+    const until = new Date();
+    until.setUTCMonth(until.getUTCMonth() + 6);
+    const value = {allow: accepted, expires: until.getTime()};
+    inMemory = null;
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (_) { inMemory = value; try { localStorage.removeItem(key); } catch (_) {} }
+    refresh();
+    if (inMemory) {
+      const note = document.querySelector('[data-cookie-feedback]');
+      note.textContent = 'Browserul nu a putut salva alegerea. Se aplică doar pe această pagină.';
+      note.hidden = false;
+      setTimeout(() => { note.hidden = true; }, 4200);
+    }
+    if (opener) { opener.focus({preventScroll: true}); opener = null; }
+  }
+
+  document.querySelectorAll('[data-stats-open]').forEach(button => {
+    button.closest('[data-cookie-settings]').hidden = false;
+    button.addEventListener('click', () => {
+      opener = button;
+      const pref = choice();
+      state.textContent = pref?.allow ? 'Statisticile sunt pornite.' : 'Statisticile sunt oprite.';
+      deny.textContent = pref?.allow ? 'Retrag acordul' : 'Refuz';
+      panel.hidden = state.hidden = false;
+      mapSettings.hidden = typeof document.querySelector('[data-cookie-dialog]')?.showModal !== 'function';
+      deny.focus({preventScroll: true});
+    });
+  });
+  allow.addEventListener('click', () => decide(true));
+  deny.addEventListener('click', () => decide(false));
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opener) { refresh(); opener.focus({preventScroll: true}); opener = null; }
+  });
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) { inMemory = null; refresh(); }
+  });
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else refresh(); });
+  window.addEventListener('scroll', measure, {passive: true});
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || !e.isTrusted || e.defaultPrevented) return;
+    if (a.protocol === 'tel:') send('call', {lb: 'Telefon'});
+    else if (['wa.me', 'api.whatsapp.com'].includes(a.hostname)) send('lead', {lb: 'WhatsApp'});
+  });
+  refresh();
+})();
