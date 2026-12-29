@@ -82,6 +82,8 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
+    if media_slug == "adela-czitron-pensule-trainer" and current_slug in ("", "blog/"):
+        cls_attr += ' style="object-position:50% 12%"'
     if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
         cls_attr += ' style="object-position:50% 33%"'
     if media_slug == "adela-czitron-penseta-brow-artist" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TWEEZERS_SLUG]["title"]:
@@ -191,6 +193,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+MARKER_SLUG = "cum-desenezi-fire-cu-markerul-de-sprancene"
 DIRECTION_SLUG = "directia-firelor-la-laminarea-sprancenelor"
 MAPPING_SLUG = "brow-mapping-inainte-de-pensat"
 NATURAL_SLUG = "cum-ceri-sprancene-naturale-la-salon"
@@ -444,6 +447,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
+    if post.get("slug") == MARKER_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
     if post.get("slug") == MAPPING_SLUG:
@@ -1166,7 +1171,7 @@ def build_servicii():
       <span class="eyebrow">DETALII PRACTICE</span>
       <h2>Vizita în atelier și îngrijirea de acasă</h2>
       <p><a class="section-side-link" href="../blog/{CHOICE_SLUG}/">Am nevoie de laminare sau e suficientă stilizarea? →</a></p>
-      <p>Ai o poză salvată? Vezi <a href="../blog/fotografia-de-inspiratie-forma-sprancenelor/">ce putem adapta la forma ta</a>. Dacă de obicei completezi doar coada, am explicat și <a href="../blog/cum-alegi-creionul-pentru-sprancene/">cum alegi nuanța creionului</a>.</p>
+      <p>Ai o poză salvată? Vezi <a href="../blog/fotografia-de-inspiratie-forma-sprancenelor/">ce putem adapta la forma ta</a>. Dacă îți completezi coada acasă, vezi <a href="../blog/cum-alegi-creionul-pentru-sprancene/">cum alegi nuanța creionului</a> sau <a href="../blog/{MARKER_SLUG}/#fisa">cum trasezi fire fine cu markerul</a>.</p>
     </div>
     <div class="details-stack">
       <details class="clean-acc" open>
@@ -1953,7 +1958,10 @@ def render_choice_study(post, slug, film):
           <small>Poți modifica mesajul în WhatsApp înainte să îl trimiți.</small>
         </div><script src="../../assets/natural.js?v=1" defer></script>"""
     zone_demo = ""
-    if post["slug"] == DIRECTION_SLUG:
+    if post["slug"] == MARKER_SLUG:
+        jump = '<a class="marker-jump" href="#fisa">Exersează pe fișa de desen ↓</a>'
+        zone_demo = Path(__file__).with_name("marker.html.inc").read_text(encoding="utf-8")
+    elif post["slug"] == DIRECTION_SLUG:
         jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
         zone_demo = render_direction_exercise(post, slug)
     elif post["slug"] == MAPPING_SLUG:

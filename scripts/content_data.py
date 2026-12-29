@@ -232,6 +232,53 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "cum-desenezi-fire-cu-markerul-de-sprancene",
+        "tag": "Machiaj acasă",
+        "title": "Cum desenezi fire subțiri cu markerul de sprâncene?",
+        "meta_title": "Fire subțiri cu markerul de sprâncene | Adela Czitron",
+        "meta_desc": "Îți arăt cum încerc markerul pe dosul mâinii, unde ridic vârful și cum completez un gol. Exersează trei linii scurte pe fișa de desen.",
+        "hero_img": "adela-czitron-pensule-trainer",
+        "hero_alt": "Adela Czitron cu pensulele de machiaj în mână",
+        "hero_caption": "Când aleg un marker, primul lucru pe care îl încerc e cât de fin pot să trasez un fir.",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Încerci să desenezi un fir și îți iese o dungă. Uită-te cât din vârful markerului atinge pielea și unde ridici mâna.",
+        "quick_answer": "Ating pielea doar cu vârful markerului și trag o linie scurtă în direcția firului de lângă gol. Spre capăt ridic mâna din mers. Așa subțiez linia la vârf. Înainte să mai desenez un fir, mă uit în oglindă să văd dacă mai e loc pentru el.",
+        "film": ("assets/video/marker-sprancene", "PT23S", "2024-10-24", "Adela Czitron trasează linii fine pe dosul mâinii cu markerul de sprâncene și arată nuanțele Dark Brown, Brown și Blond."),
+        "video_size": (360, 640),
+        "chapters": [
+            (0, "Vârful markerului de sprâncene"),
+            (6, "Primele linii cu Dark Brown"),
+            (9, "Cât de subțire se vede urma"),
+            (12, "Brown și Blond pe aceeași mână"),
+        ],
+        "slow_replay": (6, "Reia lent mișcarea mâinii"),
+        "sections": [
+            ("De ce fac proba pe mână?", [
+                "Când deschid un marker nou, îl încerc întâi pe dosul mâinii. Îmi dau seama imediat câtă culoare lasă la prima atingere.",
+                "Încearcă și tu. Trasează o linie scurtă. Lângă ea, mai fă una cu markerul puțin mai culcat. Vezi cum se lățește urma când atingi pielea și cu partea laterală a vârfului?",
+                "Acum uită-te la capătul fiecărei linii. La care dintre ele se vede mai bine cum se subțiază firul?",
+            ]),
+            ("Unde ți se îngroașă linia?", [
+                "Chiar la început. Dacă lași un punct înainte să pornești, încearcă să miști mâna din clipa în care ai atins pielea. Fă proba încă o dată lângă prima linie.",
+                "La capăt. Urmărește ce faci când te oprești. Dacă mai ții vârful pe loc o secundă, rămâne o urmă rotundă. Încearcă să ridici markerul cât mâna încă se mișcă.",
+                "După ce ai desenat mai multe fire. Ia puțină distanță de oglindă. Se mai vede pielea între liniuțe? Dacă s-au unit într-o pată, la următoarea încercare lasă un spațiu mai mare între primele două.",
+            ]),
+            ("Unde aș pune primul fir?", [
+                "Piaptănă sprânceana așa cum o porți de obicei. Dacă mai vezi un gol, uită-te la firul de lângă el. Pune vârful markerului în dreptul rădăcinii lui, în spațiul liber, și urmărește-i înclinarea.",
+                "Dacă vii la stilizare în Pitești, poți să vii cu sprâncenele machiate. Arată-mi unde completezi în fiecare dimineață. Apoi ștergem machiajul și ne uităm împreună ce fire merită să păstrăm la pensat.",
+            ]),
+        ],
+        "faqs": [
+            ("Pot să folosesc și creion, și marker?", "Da. Dacă vreau puțină umbră la coadă, o fac cu creionul și o estompez. Mă uit apoi dacă mai am un loc în care aș vrea să se vadă un fir separat. Acolo folosesc markerul."),
+            ("Cum compar două nuanțe de marker?", "Fac câte o linie fină cu fiecare, una lângă alta, la aceeași lumină. Apoi apropii mâna de sprânceană și mă uit în oglindă. Pe mine mă interesează cum arată culoarea într-o singură linie, fiindcă atât vreau să desenez între fire."),
+            ("Desenez firele la fel și lângă nas, și la coadă?", "Uită-te întâi la firele tale. Lângă nas, unele pot sta aproape vertical. Spre coadă, de obicei le vezi mai înclinate spre tâmplă. Schimb direcția mâinii pe măsură ce mă apropii de capăt."),
+        ],
+        "service": "stilizare",
+        "request": "Bună, Adela! Completez un gol cu markerul de sprâncene și aș vrea să îți arăt cum îl machiez. Când ai un loc pentru stilizare în Pitești?",
+        "related": ["cum-alegi-creionul-pentru-sprancene", "sprancene-prea-subtiri-dupa-pensat", "cum-ceri-sprancene-naturale-la-salon"],
+    },
+    {
         "slug": "directia-firelor-la-laminarea-sprancenelor",
         "tag": "Curs de laminare",
         "title": "Cum așezi firele la laminarea sprâncenelor?",
@@ -609,7 +656,7 @@ BLOG_POSTS = [
             ("Pot să aleg doar pensatul, fără vopsire sau laminare?", "Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pitești. Stabilim forma și păstrăm culoarea ta naturală."),
         ],
         "request": "Bună, Adela! La ultimul pensat mi-au rămas sprâncenele prea subțiri. Aș vrea să văd forma în oglindă înainte de pensat și să păstrăm cât mai mult din grosime. Când ai un loc liber în Pitești și cât costă stilizarea?",
-        "related": ["pensat-cu-ceara-sau-cu-ata", "se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene"],
+        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "pensat-cu-ceara-sau-cu-ata", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "ziua-a-doua-curs-vopsire-sprancene",
@@ -887,7 +934,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Completez cu creionul o zonă rară. Aș vrea să vedem ce pot păstra din forma sprâncenelor la stilizare.",
-        "related": ["corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
     },
     {
         "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
