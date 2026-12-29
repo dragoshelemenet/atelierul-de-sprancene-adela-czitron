@@ -232,6 +232,51 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "sprancene-cu-arc-prea-ascutit",
+        "tag": "Corecția formei",
+        "title": "Cum corectez sprâncenele cu arcul prea ascuțit?",
+        "meta_title": "Sprâncene cu arc prea ascuțit. Ce schimb? | Adela Czitron",
+        "meta_desc": "La clienta mea, mijlocul sprâncenei era mai gros decât începutul. Compară forma înainte și după stilizare și vezi ce am schimbat la arc și la coadă.",
+        "hero_img": "arc-sprancene",
+        "hero_alt": "Forma sprâncenelor înainte de stilizare, cu un unghi pronunțat spre coadă",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Când îți sare în ochi colțul de sus al sprâncenei, uită-te și la ce se întâmplă de o parte și de alta a lui. Aici am avut de lucru și la mijloc, și la coadă.",
+        "quick_answer": "La clienta mea, sprânceana se îngroșa spre mijloc, apoi cobora brusc spre tâmplă. Am schimbat locul în care începe să coboare, am echilibrat grosimea și am schimbat direcția ultimelor fire. Arcul se vede în continuare, dar trecerea spre coadă e mai lină.",
+        "film": ("assets/video/arc-sprancene", "PT22S", "2026-07-29", "Adela Czitron explică pe un caz din atelier cum a repoziționat punctul cel mai înalt al sprâncenelor, a echilibrat grosimea și a redirecționat cozile."),
+        "video_size": (360, 640),
+        "chapters": [
+            (0, "De la practică la lucrul cu o clientă"),
+            (4, "Diferența de înălțime"),
+            (7, "Poziția arcului și grosimea din mijloc"),
+            (13, "Ce am schimbat la formă și la coadă"),
+        ],
+        "sections": [
+            ("Unde se frânge linia?", [
+                "Urmărește cu degetul marginea de sus a sprâncenei, de lângă nas spre tâmplă. Unde simți că trebuie să schimbi direcția ca să ajungi la coadă? Punctul cel mai înalt al arcului se numește apex.",
+                "La prima vedere, și mie mi-a atras atenția că sprânceana din stânga era puțin mai sus. Dar uită-te la amândouă. La fiecare, partea din mijloc era mai groasă decât începutul. Tocmai acolo se ducea privirea.",
+                "Dacă aș fi lucrat doar la diferența de înălțime, ce s-ar fi întâmplat cu acel colț? Ar fi rămas la fel de vizibil.",
+            ]),
+            ("Ce am schimbat la această clientă", [
+                "Locul în care se întoarce linia. Am repoziționat punctul cel mai înalt pe fiecare sprânceană. Uită-te din nou la marginea de sus. Acum poți urmări cu degetul o curbă mai lină până la coadă.",
+                "Grosimea din mijloc. La curs îi spun „corpul sprâncenei”, iar porțiunii de lângă nas îi spun „cap”. Aici am echilibrat grosimea corpului. Compară cât de lată pare acum sprânceana la început și cât de lată e imediat înainte de arc.",
+                "Direcția cozii. Am reașezat ultimele fire. Dacă acoperi cu degetul coada și apoi o descoperi, vezi cât de mult contează în ce direcție pleacă din arc.",
+            ]),
+            ("Ce îmi arăți în oglindă?", [
+                "Arată-mi cu degetul locul care te deranjează. Apoi spune-mi ce îți place la sprâncenele tale. Poate îți place cât de sus e arcul și ai vrea doar să dispară colțul acela.",
+                "Dacă îți desenezi coada dimineața, vino cu ea așa cum o porți. Vreau să văd până unde o duci tu cu creionul înainte să ștergem machiajul.",
+            ]),
+        ],
+        "faqs": [
+            ("Dacă iau câteva fire de sus, se rotunjește arcul?", "Depinde de unde pornesc acele fire și până unde ajung. Uneori vezi vârful unui fir chiar în colț, dar el acoperă și o porțiune mai rară de lângă arc. Îl pieptăn întâi în lateral ca să vedem ce se schimbă."),
+            ("Pot să păstrez sprâncenele groase dacă vreau un arc mai lin?", "Da, putem păstra grosimea care îți place. Îți arăt pe desen unde aș schimba trecerea spre coadă și ne uităm împreună cât din contur putem păstra."),
+            ("Cum îmi dau seama dacă accentuez eu colțul când mă machiez?", "Șterge doar creionul din dreptul arcului și lasă restul machiajului pe loc. Dacă acum îți place forma, încearcă data viitoare să completezi doar spațiile dintre fire și lasă marginea de sus liberă."),
+        ],
+        "service": "stilizare",
+        "request": "Bună, Adela! Mi se pare că am arcul sprâncenelor prea ascuțit. Aș vrea să păstrez grosimea și să îndulcim forma. Când ai un loc la stilizare în Pitești?",
+        "related": ["brow-mapping-inainte-de-pensat", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "cum-ceri-sprancene-naturale-la-salon"],
+    },
+    {
         "slug": "cum-desenezi-fire-cu-markerul-de-sprancene",
         "tag": "Machiaj acasă",
         "title": "Cum desenezi fire subțiri cu markerul de sprâncene?",
@@ -367,7 +412,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez măsurătorile și desenul sprâncenelor pe model. Când ai următoarea perioadă liberă?",
-        "related": ["prima-zi-curs-sprancene", "cum-tii-penseta-la-pensat", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+        "related": ["prima-zi-curs-sprancene", "cum-tii-penseta-la-pensat", "sprancene-cu-arc-prea-ascutit"],
     },
     {
         "slug": "cum-ceri-sprancene-naturale-la-salon",
@@ -1056,7 +1101,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Aș vrea să echilibrăm forma sprâncenelor. Când pot veni la stilizare și care este tariful?",
-        "related": ["sprancene-prea-subtiri-dupa-pensat", "cum-alegi-creionul-pentru-sprancene", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
+        "related": ["sprancene-cu-arc-prea-ascutit", "sprancene-prea-subtiri-dupa-pensat", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
     },
     {
         "slug": "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1",

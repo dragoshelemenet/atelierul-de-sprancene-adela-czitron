@@ -12,6 +12,9 @@ from content_data import COURSES, BLOG_POSTS, BRAND, GALLERY_ITEMS, REAL_REVIEWS
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encoding="utf-8"))
 
+# The archived portrait is available at its native video resolution only.
+MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg", "w": 360, "h": 640}}
+
 STUDIO_CARD = "assets/brand/adela-atelier-v2.jpg"
 JOURNAL_CARD = "assets/brand/adela-jurnal-v2.jpg"
 
@@ -75,6 +78,11 @@ def render_img(
 ) -> str:
     item = MANIFEST[media_slug]
     p = prefix_for(current_slug)
+    if "760w" not in item:
+        frame = item["1200w"]
+        load = 'fetchpriority="high"' if priority else 'loading="lazy"'
+        position = ' style="object-position:50% 35%"' if current_slug in ("", "blog/") else ''
+        return f'<img src="{p}{frame["file"]}" width="{frame["w"]}" height="{frame["h"]}" alt="{esc(alt)}" {load} decoding="async"{position}>'
     s760 = item["760w"]
     s1200 = item["1200w"]
     v = "?v=6"
@@ -193,6 +201,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+ARC_SLUG = "sprancene-cu-arc-prea-ascutit"
 MARKER_SLUG = "cum-desenezi-fire-cu-markerul-de-sprancene"
 DIRECTION_SLUG = "directia-firelor-la-laminarea-sprancenelor"
 MAPPING_SLUG = "brow-mapping-inainte-de-pensat"
@@ -447,6 +456,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
+    if post.get("slug") == ARC_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/arc.css?v=1">'
     if post.get("slug") == MARKER_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
@@ -655,7 +666,8 @@ def render_treatment(treatment):
     if key == "gene":
         detail += f' <a href="../blog/{MASCARA_SLUG}/">Când poți folosi rimel după laminare?</a>'
     if key == "stilizare":
-        detail += f' <a href="../blog/{PENSAT_SLUG}/">Cum păstrăm grosimea la pensat?</a>'
+        detail += f'<br><a class="section-side-link" href="../blog/{PENSAT_SLUG}/">Cum păstrăm grosimea la pensat?</a>'
+        detail += f'<br><a class="section-side-link" href="../blog/{ARC_SLUG}/#comparatie">Arc prea ascuțit · Înainte și după →</a>'
     if key == "vopsire":
         detail += f' <a href="../blog/{TINT_SLUG}/">Cât ține culoarea pe piele și pe fir?</a>'
     return f"""<details class="offer treatment" name="proceduri" id="{key}">
@@ -1170,7 +1182,7 @@ def build_servicii():
     <div class="section-header">
       <span class="eyebrow">DETALII PRACTICE</span>
       <h2>Vizita în atelier și îngrijirea de acasă</h2>
-      <p><a class="section-side-link" href="../blog/{CHOICE_SLUG}/">Am nevoie de laminare sau e suficientă stilizarea? →</a></p>
+      <p><a class="section-side-link" href="../blog/{CHOICE_SLUG}/">Laminare sau stilizare? →</a></p>
       <p>Ai o poză salvată? Vezi <a href="../blog/fotografia-de-inspiratie-forma-sprancenelor/">ce putem adapta la forma ta</a>. Dacă îți completezi coada acasă, vezi <a href="../blog/cum-alegi-creionul-pentru-sprancene/">cum alegi nuanța creionului</a> sau <a href="../blog/{MARKER_SLUG}/#fisa">cum trasezi fire fine cu markerul</a>.</p>
     </div>
     <div class="details-stack">
@@ -1178,7 +1190,7 @@ def build_servicii():
         <summary>1. Analiza fizionomiei cu ochii deschiși înainte de orice pensat</summary>
         <div class="acc-body">
           <p>Nu începem niciodată direct pe patul cosmetic fără să vedem cum se mișcă sprâncenele tale când vorbești și privești înainte. Așa identificăm asimetriile de mimică. Dacă îți dorești un aspect natural, <a href="../blog/{NATURAL_SLUG}/">uite ce mă ajută să știu înainte de pensat</a>.</p>
-          <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Când aleg ceara și când folosesc ața la pensat? →</a></p>
+          <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Pensat cu ceară sau cu ață? →</a></p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1901,6 +1913,26 @@ def render_lash_clock():
     </div><script src="../../assets/rimel.js?v=1" defer></script>"""
 
 
+def render_arc_pair(post, slug):
+    return f"""<figure class="arc-pair" id="comparatie">
+      <fieldset>
+        <legend>Compară forma sprâncenelor înainte și după stilizare</legend>
+        <input type="radio" name="cadru" id="arc-portret" checked><label for="arc-portret">Chipul întreg</label><input type="radio" name="cadru" id="arc-zoom"><label for="arc-zoom">Sprâncenele</label>
+        <div class="arc-stills">
+          <figure>
+            <div>{render_img(post['hero_img'], post['hero_alt'], slug, priority=True)}</div>
+            <figcaption>Înainte</figcaption>
+          </figure>
+          <figure>
+            <div><img src="../../assets/video/arc-sprancene-dupa.jpg" width="360" height="640" alt="Aceeași clientă după stilizare, cu trecerea de la arc spre coadă mai lină" decoding="async"></div>
+            <figcaption>După</figcaption>
+          </figure>
+        </div>
+      </fieldset>
+      <figcaption>Lumina diferă între cele două cadre. Urmărește linia de sus, din mijlocul sprâncenei până la coadă.</figcaption>
+    </figure>"""
+
+
 def render_direction_exercise(post, slug):
     detail = render_img(post["hero_img"], "Detaliu al sprâncenei, cu începutul în dreapta și coada în stânga", slug, sizes="1200px")
     return f"""
@@ -1989,8 +2021,11 @@ def render_choice_study(post, slug, film):
           </details>
         </aside>"""
     if lesson:
-        caption = post.get("hero_caption", "Practică individuală în atelier · Pitești")
-        intro = f"""<figure class="choice-photo lesson-photo">
+        if post["slug"] == ARC_SLUG:
+            intro = render_arc_pair(post, slug)
+        else:
+            caption = post.get("hero_caption", "Practică individuală în atelier · Pitești")
+            intro = f"""<figure class="choice-photo lesson-photo">
           {render_img(post["hero_img"], post["hero_alt"], slug, priority=True, sizes="(max-width: 480px) 90vw, 440px")}
           <figcaption>{esc(caption)}</figcaption>
         </figure>"""

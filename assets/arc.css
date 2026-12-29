@@ -1,0 +1,64 @@
+.arc-pair {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  margin: 0 auto;
+  scroll-margin-top: 96px;
+}
+.arc-pair legend { padding: 0; }
+.arc-pair fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+  position: relative;
+}
+.arc-pair label {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  width: 50%;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid var(--sand-line);
+}
+.arc-pair input, .arc-pair legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.arc-pair input:checked + label {
+  color: var(--terracotta-hover);
+  border-color: currentColor;
+  background: var(--bg-limestone);
+}
+.arc-pair input:focus-visible + label {
+  outline: 2px solid var(--terracotta-hover);
+  outline-offset: -3px;
+}
+.arc-stills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+.arc-stills figure { margin: 0; }
+.arc-stills figcaption { font-size: .94rem; font-weight: 600; margin-top: 8px; text-align: center; }
+.arc-stills div { aspect-ratio: 4 / 5; position: relative; overflow: hidden; border-radius: 48% 48% 6px 6px / 39% 39% 6px 6px; }
+/* The pupils are 91 and 77 source pixels apart. Align the eye midpoints without distorting either frame. */
+.arc-stills img {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 144%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50.4%,-44.84%);
+}
+.arc-stills figure + figure img { width: 170.18%; transform: translate(-49.4%,-42.97%); }
+#arc-zoom:checked ~ .arc-stills div { aspect-ratio: 1.65; border-radius: 6px; }
+#arc-zoom:checked ~ .arc-stills img { top: 61%; width: 196%; }
+#arc-zoom:checked ~ .arc-stills figure + figure img { width: 231.64%; }
+.arc-pair > figcaption { font-size: .86rem; line-height: 1.55; color: var(--ink-muted); margin: 14px auto 0; max-width: 52ch; text-align: center; text-wrap: pretty; }
+@media (min-width: 861px) {
+  .choice-study .study-grid { align-items: start; }
+}
