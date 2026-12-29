@@ -191,6 +191,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+DIRECTION_SLUG = "directia-firelor-la-laminarea-sprancenelor"
 MAPPING_SLUG = "brow-mapping-inainte-de-pensat"
 NATURAL_SLUG = "cum-ceri-sprancene-naturale-la-salon"
 TWEEZERS_SLUG = "cum-tii-penseta-la-pensat"
@@ -443,6 +444,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
+    if post.get("slug") == DIRECTION_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
     if post.get("slug") == MAPPING_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/mapping.css?v=1">'
     if post.get("slug") == MASCARA_SLUG:
@@ -1540,6 +1543,8 @@ def render_course(course):
         f"<h4>{esc(title)}</h4><ul>" + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>"
         for title, items in course["topics"]
     )
+    if course["id"] == POST_BY_SLUG[DIRECTION_SLUG]["course_id"]:
+        topics += f'<p><a href="../blog/{DIRECTION_SLUG}/#directii"><u>Exercițiu pe fotografie · Cum așezi firele la laminare?</u></a></p>'
     wa = f"{BRAND['whatsapp_url']}?text={quote(course_message(course))}"
     return f"""
       <details class="offer course" id="{course['id']}" name="cursuri">
@@ -1891,6 +1896,37 @@ def render_lash_clock():
     </div><script src="../../assets/rimel.js?v=1" defer></script>"""
 
 
+def render_direction_exercise(post, slug):
+    detail = render_img(post["hero_img"], "Detaliu al sprâncenei, cu începutul în dreapta și coada în stânga", slug, sizes="1200px")
+    return f"""
+    <section class="direction-exercise" id="directii" aria-labelledby="zone-title">
+      <div>
+        <span class="eyebrow">Exercițiu pe fotografie</span>
+        <h2 id="zone-title">În ce direcție merg firele?</h2>
+        <p>În fotografia asta, nasul e în dreapta ta. Pornește de acolo și urmărește vârfurile până în stânga, spre tâmplă.</p>
+      </div>
+      <fieldset>
+        <legend>Alege zona pe care vrei să o vezi</legend>
+        <input type="radio" name="zona" id="zona-inceput" checked><label for="zona-inceput">Început</label>
+        <input type="radio" name="zona" id="zona-arc"><label for="zona-arc">Arc</label>
+        <input type="radio" name="zona" id="zona-coada"><label for="zona-coada">Coadă</label>
+        <div class="direction-detail">
+          {detail}
+          <svg viewBox="320 376 212 117" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="dir-front"><path d="M500 440Q498 429 491 422 M491 428V422L497 423"/><path d="M491 436Q488 427 481 420 M481 426V420L487 421"/></g>
+            <g class="dir-arch"><path d="M464 424Q452 417 438 415 M442 420L438 415L443 411"/><path d="M461 413Q448 406 434 405 M438 410L434 405L439 401"/></g>
+            <g class="dir-tail"><path d="M407 428Q391 429 377 436 M383 438L377 436L380 430"/><path d="M394 439Q379 441 365 449 M371 451L365 449L368 443"/></g>
+          </svg>
+        </div>
+        <div class="direction-note" aria-live="polite">
+          <span class="dir-front">Lângă nas ridic ușor primele fire. Vezi cum vârfurile se înclină deja spre stânga?</span>
+          <span class="dir-arch">Chiar în dreapta periuței, firele stau mai culcate. Aici întorc mâna ca să urmez linia de sus.</span>
+          <span class="dir-tail">În stânga periuței, vârfurile coboară ușor spre tâmplă. Urmărește cum se îngustează coada.</span>
+        </div>
+      </fieldset>
+    </section>"""
+
+
 def render_choice_study(post, slug, film):
     case, signs, message = post["sections"]
     def paragraphs(section):
@@ -1916,7 +1952,11 @@ def render_choice_study(post, slug, film):
           <output aria-live="polite" data-intro="{esc(opening)}." data-question="{esc(question)}">{esc(post['request'])}</output>
           <small>Poți modifica mesajul în WhatsApp înainte să îl trimiți.</small>
         </div><script src="../../assets/natural.js?v=1" defer></script>"""
-    if post["slug"] == MAPPING_SLUG:
+    zone_demo = ""
+    if post["slug"] == DIRECTION_SLUG:
+        jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
+        zone_demo = render_direction_exercise(post, slug)
+    elif post["slug"] == MAPPING_SLUG:
         jump = '<a class="mapping-jump" href="#exercitiu">Încearcă pe desen ↓</a>'
         exercise = Path(__file__).with_name("mapping.html.inc").read_text(encoding="utf-8")
     elif post.get("practice"):
@@ -1948,6 +1988,10 @@ def render_choice_study(post, slug, film):
         </figure>"""
         if post.get("offer") == "masterclass-perfectionare":
             price_link = '<a class="lesson-price" href="../../cursuri-academie/#masterclass-perfectionare">Masterclass de perfecționare ↗<small>Individual · Pitești</small></a>'
+        elif post.get("course_id"):
+            course = next(c for c in COURSES if c["id"] == post["course_id"])
+            price_link = f"""<a class="lesson-price" href="../../cursuri-academie/#{course['id']}">Programa cursului de laminare ↗
+          <small>{course_price(course)} · {esc(course['duration'])} · {esc(course['hours'])}</small></a>"""
         elif post.get("service"):
             name, duration, href = treatments[post["service"]]
             price_link = f'<a class="lesson-price" href="{esc(href)}">{esc(name)} ↗<small>{esc(duration)}</small></a>'
@@ -2065,7 +2109,7 @@ def render_choice_study(post, slug, film):
         <h2>{esc(case[0])}</h2>
         {paragraphs(case)}{chapters}
       </div>
-    </section>
+    </section>{zone_demo}
     <section class="choice-options">
       <h2>{esc(signs[0])}</h2>
       <ul>{"".join(choices)}</ul>{exercise}

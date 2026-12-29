@@ -232,6 +232,52 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "directia-firelor-la-laminarea-sprancenelor",
+        "tag": "Curs de laminare",
+        "title": "Cum așezi firele la laminarea sprâncenelor?",
+        "meta_title": "Cum așezi firele la laminarea sprâncenelor? | Adela Czitron",
+        "meta_desc": "Urmărește pe o fotografie din atelier cum schimb direcția periuței de la începutul sprâncenei spre arc și coadă. Îți arăt și ce verific când ridici mâna.",
+        "hero_img": "procedura-laminare-pieptanare-fire",
+        "hero_alt": "Periuță albă la trecerea dintre arcul și coada sprâncenei în timpul laminării",
+        "hero_caption": "Chiar lângă periuță se vede cum se schimbă direcția firelor.",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "În față îți place cum ai ridicat firele, dar când ajungi la coadă parcă ai pierdut forma. Unde schimbi mișcarea periuței?",
+        "quick_answer": "La modelul din fotografie am ridicat puțin firele de lângă nas. Pe măsură ce m-am apropiat de arc, le-am înclinat spre tâmplă. La coadă am coborât vârfurile cât să urmeze linia sprâncenei. Hai să îți arăt unde schimb mișcarea periuței.",
+        "film": ("assets/video/directia-firelor", "PT36S", "2026-12-27", "La cursul individual de laminare a sprâncenelor, Adela Czitron arată cum lucrează pe model și explică de ce adaptează unghiul firelor și presiunea mâinii."),
+        "chapters": [
+            (0, "Ce înveți la cursul de laminare"),
+            (6, "Firul de păr și rolul soluțiilor"),
+            (14, "Demonstrația pe model și asimetriile"),
+            (21, "Presiunea mâinii și direcția firelor"),
+        ],
+        "sections": [
+            ("De ce îți cer să ridici periuța?", [
+                "În timp ce ții firele cu periuța, stau exact unde le-ai dus tu. Pe mine mă interesează ce se întâmplă în secunda în care ai ridicat mâna.",
+                "Uită-te unde au rămas vârfurile. Dacă în mijloc vezi o mică treaptă, ia două fire de o parte și de alta a ei. În ce direcție merge unul? Dar celălalt?",
+                "Aici îți arăt cum să întorci puțin periuța în mână. Reiei doar porțiunea aceea, cu o apăsare mai ușoară, apoi ridici din nou mâna. Mai vezi treapta?",
+            ]),
+            ("Ce verific în oglindă", [
+                "Începutul pare prea înalt. Întreb clienta cum își poartă sprâncenele de obicei. Dacă îi place să se vadă primele fire, dar vârfurile i se par prea sus, le înclin puțin spre arc. Îi arăt din nou în oglindă.",
+                "Un arc pare mai sus decât celălalt. Rog modelul să relaxeze fruntea. Mă uit întâi la locul de unde cresc firele, apoi compar vârfurile. Uneori am ridicat mai mult firele de pe o singură parte. Acolo mă întorc cu periuța.",
+                "Coada pare mai scurtă. Urmărește cel mai lung fir de la capăt. Dacă îl piepteni în sus, unde îi ajunge vârful? Acum așază-l spre tâmplă și uită-te cât din lungimea lui se vede în contur.",
+            ]),
+            ("Ce exersezi la cursul de laminare?", [
+                "Începem cu firul de păr. Îți explic ce face fiecare soluție și cum aleg produsele. Apoi lucrez eu pe model și îți arăt din lateral cum țin periuța.",
+                "Când îți vine rândul, urmăresc cât apeși și unde schimbi direcția. Dacă te oprești la arc și îmi spui că nu știi cum să continui, rămânem acolo. Vreau să poți vedea singură ce s-a schimbat după ce ai ridicat mâna.",
+            ]),
+        ],
+        "faqs": [
+            ("Există un unghi pe care să îl folosesc la toate sprâncenele?", "Eu pornesc de la direcția în care crește firul și de la forma pe care o vrea clienta. Pe o sprânceană, primele fire stau deja ridicate. Pe alta, chiar acolo am cel mai mult de lucru."),
+            ("Cum îmi dau seama dacă apăs prea tare cu periuța?", "La curs mă uit la mâna ta din lateral. Dacă văd că se îndoaie perii și împingi deodată și firele pe care tocmai le-ai așezat, îți cer să relaxezi degetele și să încerci pe o porțiune mai mică."),
+            ("La cursul de laminare învăț și să vopsesc sprâncenele?", "Da. După ce așezăm firele, ne uităm împreună unde se suprapun și cât de închisă pare deja zona aceea. Exersăm și aplicarea vopselei, cu atenție la intensitatea culorii."),
+        ],
+        "offer": "programa",
+        "course_id": "curs-laminare-sprancene",
+        "request": "Bună, Adela! Mă interesează cursul individual de laminare a sprâncenelor din Pitești. Aș vrea să exersez direcția firelor și presiunea mâinii pe model. Ce zile ai disponibile?",
+        "related": ["brow-mapping-inainte-de-pensat", "laminare-sau-stilizare-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+    },
+    {
         "slug": "brow-mapping-inainte-de-pensat",
         "tag": "Brow mapping",
         "title": "Ce este brow mapping și de ce măsor înainte de pensat?",
@@ -724,7 +770,7 @@ BLOG_POSTS = [
             ("Ce programez dacă încă nu știu ce mi se potrivește?", "Scrie-mi ce te deranjează și cât timp îți ia dimineața să le aranjezi. Îți spun cât timp să rezervi și care e tariful. Alegem împreună ce facem după ce văd firele în atelier."),
         ],
         "request": "Bună, Adela! Nu știu dacă am nevoie de laminare sau de stilizare. Pot să îți trimit două poze cu sprâncenele mele? Cât costă o ședință și când ai un loc liber în Pitești?",
-        "related": ["ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "se-tund-sprancenele-dese", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
+        "related": ["ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "directia-firelor-la-laminarea-sprancenelor", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "se-tund-sprancenele-dese",
@@ -1003,7 +1049,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "greseli-vopsire-sprancene"],
+        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "directia-firelor-la-laminarea-sprancenelor"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",
