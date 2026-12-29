@@ -232,6 +232,42 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "sprancene-prea-subtiri-dupa-pensat",
+        "tag": "Stilizare și pensat",
+        "title": "Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri?",
+        "meta_title": "Sprâncene prea subțiri după pensat? | Adela Czitron",
+        "meta_desc": "Îți arăt cum stabilim împreună ce fire păstrăm înainte de pensat, ce poți face dacă ai subțiat coada și când să lași penseta deoparte.",
+        "hero_img": "card-arch-laminare-sprancene",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Poate ai cerut să ți se ia doar câteva fire și ai ajuns acasă să îți desenezi coada cu creionul. Uite ce stabilim împreună înainte să iau penseta.",
+        "quick_answer": "Dacă ai plecat de la pensat cu sprâncenele prea subțiri, arată-mi în oglindă unde ai fi vrut să rămână mai multe fire. Pieptănăm firele, măsurăm și îți arăt ce aș păstra. Abia după ce îți place forma pe care am desenat-o încep să pensez.",
+        "film": ("assets/video/pensat-sprancene", "PT24S", "2026-10-05", "Cum discutăm despre grosimea sprâncenelor și stabilim forma împreună înainte de pensat, în atelierul din Pitești."),
+        "sections": [
+            ("Ce înseamnă pentru tine „doar să le curățăm”?", [
+                "Poate te deranjează trei fire de pe pleoapă, dar îți place mult cum arată sprânceana deasupra lor. Sau poate vrei să păstrăm toate firele din față, inclusiv pe cele care stau puțin ridicate. Asta vreau să știu de la tine.",
+                "Îți dau un exemplu. În oglinda cu lupă, un fir de sub arc pare să stea singur. Fă un pas în spate și privește ambele sprâncene. Dacă acopăr firul cu vârful creionului, mai vezi linia de jos întreagă? Dacă apare o întrerupere, îl las acolo.",
+                "Cu ața marchez câteva repere, apoi îți arăt în oglindă unde începe sprânceana, cât păstrăm din grosime și până unde ajunge coada. Dacă vrei să schimbăm ceva, acum putem șterge linia și o putem desena din nou.",
+            ]),
+            ("Ce poți face până la programare", [
+                "Am scurtat o coadă și acum se vede diferența. Las-o pe cealaltă așa cum e. Îmi va fi mai ușor să văd până unde îți plăcea să ajungă coada. Dacă vrei să completezi cu creionul, desenează câteva fire fine doar în porțiunea care lipsește.",
+                "În oglinda cu lupă văd mereu câte un fir în plus. Lasă oglinda cu lupă și privește-ți toată fața. Dacă te întrebi „Oare pe ăsta îl scot?”, mai bine îl lași. Putem decide împreună la pensat.",
+                "Îmi place grosimea de acum și vreau să o păstrez. Fă o poză din față, cu sprâncenele așa cum le porți de obicei. Când vii, arată-mi ce îți place la ele. Putem curăța doar firele din afara formei.",
+            ]),
+            ("Cum îmi spui ce vrei să păstrăm?", [
+                "„Adela, data trecută mi-a rămas coada prea subțire. Aș vrea să văd întâi în oglindă până unde o să pensezi.”",
+                "Dacă ai o fotografie de dinainte de pensat, trimite-mi-o împreună cu una de acum. Arată-mi ce zonă completezi acum cu creionul.",
+            ]),
+        ],
+        "faqs": [
+            ("Trebuie să aștept să crească toate firele înainte să vin?", "Poți veni și dacă încă ai goluri. Îți arăt ce fire merită lăsate în pace și, dacă avem prea puține de pensat, putem amâna stilizarea."),
+            ("Poți să-mi faci sprâncenele la fel de groase ca în poza veche?", "Poza mă ajută să văd forma pe care ți-o dorești. Cât pot păstra acum depinde de firele pe care le ai. Îți arăt ce se poate obține prin pieptănare și unde rămâne un spațiu."),
+            ("Pot să aleg doar pensatul, fără vopsire sau laminare?", "Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pitești. Stabilim forma și păstrăm culoarea ta naturală."),
+        ],
+        "request": "Bună, Adela! La ultimul pensat mi-au rămas sprâncenele prea subțiri. Aș vrea să văd forma în oglindă înainte de pensat și să păstrăm cât mai mult din grosime. Când ai un loc liber în Pitești și cât costă stilizarea?",
+        "related": ["se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+    },
+    {
         "slug": "ziua-a-doua-curs-vopsire-sprancene",
         "tag": "Curs de bază · Ziua 2",
         "title": "Două cliente șatene. Alegi aceeași vopsea?",
@@ -471,7 +507,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Am o fotografie cu forma care îmi place. Pot să ți-o trimit înainte să alegem o programare?",
-        "related": ["corectarea-asimetriei-sprancenelor-tonare-vopsire", "cum-alegi-creionul-pentru-sprancene", "se-tund-sprancenele-dese"],
+        "related": ["sprancene-prea-subtiri-dupa-pensat", "cum-alegi-creionul-pentru-sprancene", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "cum-alegi-creionul-pentru-sprancene",
@@ -629,7 +665,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Aș vrea să echilibrăm forma sprâncenelor. Când pot veni la stilizare și care este tariful?",
-        "related": ["laminare-sau-stilizare-sprancene", "cum-alegi-creionul-pentru-sprancene", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
+        "related": ["sprancene-prea-subtiri-dupa-pensat", "cum-alegi-creionul-pentru-sprancene", "deschidere-chimica-tonare-sprancene-vs-decolorare"],
     },
     {
         "slug": "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1",

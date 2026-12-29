@@ -1,0 +1,16 @@
+/* The marker paths follow the original photograph from y=84 to y=674. */
+.pensat-map .study-photo { aspect-ratio: 760 / 590; }
+.pensat-map .study-photo img { top: -14.237288%; height: auto; }
+.pensat-map .study-photo::after { display: none; }
+.pensat-map .study-notes { min-height: 4.9em; }
+.pensat-map .study-notes p { line-height: 1.55; }
+@media (min-width: 861px) {
+  .choice-study .study-grid:has(.pensat-map) { grid-template-columns: 1.1fr 1fr; gap: 5%; }
+}
+@media (max-width: 440px) {
+  .pensat-map label span { gap: 4px; font-size: .79rem; }
+  .pensat-map .study-notes { min-height: 6.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pensat-map .study-photo path { transition: none !important; }
+}
