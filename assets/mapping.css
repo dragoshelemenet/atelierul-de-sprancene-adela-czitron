@@ -1,0 +1,66 @@
+.mapping-jump {
+  display: inline-block;
+  margin-top: 20px;
+  padding-block: 10px;
+  color: var(--terracotta-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.mapping-demo {
+  scroll-margin-top: 105px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 3fr;
+  gap: 20px 6%;
+}
+.mapping-plate {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-limestone);
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 8px;
+  color: var(--terracotta-hover);
+}
+.mapping-plate svg {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%; min-width: 0;
+  max-width: 520px;
+  justify-self: center;
+}
+.mapping-plate input {
+  justify-self: end;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--terracotta-hover);
+  cursor: pointer;
+}
+.mapping-plate label {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  cursor: pointer;
+  font-weight: 700;
+  padding-left: 10px;
+}
+#mapping-result {
+  grid-column: 1 / -1;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-soft);
+  font-size: .94rem;
+  line-height: 1.5;
+  min-height: 3em;
+}
+#hide-hair:checked ~ svg .tip-hair { opacity: 0; }
+#hide-hair:checked ~ div span:first-child,
+#hide-hair:not(:checked) ~ div span:last-child { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tip-hair { transition: opacity .25s ease; }
+}
+@media (max-width: 760px) {
+  .mapping-demo { grid-template-columns: minmax(0, 1fr); }
+}

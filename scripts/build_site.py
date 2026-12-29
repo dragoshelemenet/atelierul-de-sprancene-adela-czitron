@@ -191,6 +191,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+MAPPING_SLUG = "brow-mapping-inainte-de-pensat"
 NATURAL_SLUG = "cum-ceri-sprancene-naturale-la-salon"
 TWEEZERS_SLUG = "cum-tii-penseta-la-pensat"
 TECHNIQUE_SLUG = "greseli-vopsire-sprancene"
@@ -442,6 +443,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
+    if post.get("slug") == MAPPING_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/mapping.css?v=1">'
     if post.get("slug") == MASCARA_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/rimel.css?v=1">'
     if post.get("slug") == PENSAT_SLUG:
@@ -1632,7 +1635,7 @@ def build_cursuri():
   <div class="container">
     <div class="section-header">
       <h2>Cum lucrăm la curs</h2>
-      <p>La cursul de bază ai două zile de practică. În prima măsurăm și trasăm forma pe fișă, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
+      <p>La cursul de bază ai două zile de practică. În prima zi <a href="../blog/{MAPPING_SLUG}/#exercitiu"><u>exersăm măsurătorile pe desen</u></a>, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
       <p><a class="section-side-link" href="../blog/prima-zi-curs-sprancene/">Ziua 1 · Ce fire păstrăm →</a></p>
       <p><a class="section-side-link" href="../blog/{TWEEZERS_SLUG}/">Practică · Cum ții penseta →</a></p>
       <p><a class="section-side-link" href="../blog/ziua-a-doua-curs-vopsire-sprancene/">Ziua 2 · Cum alegem vopseaua →</a></p>
@@ -1913,7 +1916,10 @@ def render_choice_study(post, slug, film):
           <output aria-live="polite" data-intro="{esc(opening)}." data-question="{esc(question)}">{esc(post['request'])}</output>
           <small>Poți modifica mesajul în WhatsApp înainte să îl trimiți.</small>
         </div><script src="../../assets/natural.js?v=1" defer></script>"""
-    if post.get("practice"):
+    if post["slug"] == MAPPING_SLUG:
+        jump = '<a class="mapping-jump" href="#exercitiu">Încearcă pe desen ↓</a>'
+        exercise = Path(__file__).with_name("mapping.html.inc").read_text(encoding="utf-8")
+    elif post.get("practice"):
         prompt, options = post["practice"]
         answers = "".join(
             f'<details class="clean-acc" name="practice"><summary>{esc(option)}</summary>'

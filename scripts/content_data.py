@@ -232,6 +232,51 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "brow-mapping-inainte-de-pensat",
+        "tag": "Brow mapping",
+        "title": "Ce este brow mapping și de ce măsor înainte de pensat?",
+        "meta_title": "Brow mapping înainte de pensat | Adela Czitron",
+        "meta_desc": "Cum stabilesc începutul, arcul și coada sprâncenei? Ascunde ultimul fir pe desen și vezi cât din lungimea cozii ai pierde dacă l-ai pensa.",
+        "hero_img": "procedura-masurare-ata-simetrie",
+        "hero_alt": "Verificarea reperelor celor două sprâncene cu ața de măsurat",
+        "hero_caption": "Cu ața întinsă, văd ambele sprâncene în raport cu aceeași linie.",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Un fir crește sub linia pe care ai trasat-o, dar vârful lui ajunge exact unde vrei să se termine coada. Îl păstrezi?",
+        "quick_answer": "Brow mapping înseamnă că măsor și desenez forma sprâncenelor înainte de pensat. Marchez începutul, arcul și coada, apoi pieptăn firele peste desen. Așa văd ce vreau să păstrez. Uneori, un singur fir îmi dă lungimea cozii.",
+        "film": ("assets/video/brow-mapping", "PT27S", "2026-10-30", "Adela Czitron arată cum stabilește reperele sprâncenelor pe model înainte de pensat, la cursul individual din Pitești."),
+        "chapters": [
+            (0, "De ce măsor înainte de pensat"),
+            (5, "Firul care pare în plus"),
+            (8, "Cum verific reperele pe model"),
+            (17, "Ce te întreb când iei penseta"),
+        ],
+        "sections": [
+            ("Unde se termină sprânceana?", [
+                "Pune vârful creionului lângă rădăcina ultimului fir din coadă. Acum urmărește firul până la capăt. Unde ai pus semnul și unde se termină, de fapt, sprânceana?",
+                "Dacă te uiți doar la rădăcină, ai zice că firul e prea jos. Ia periuța și așază-l în direcția celorlalte fire. Uite cât de departe ajunge vârful lui.",
+                "Aici aș lăsa penseta pe masă. Vreau să văd întâi cum arată coada când clienta se uită drept în oglindă.",
+            ]),
+            ("Cele trei repere pe care le marchez", [
+                "Începutul. Pornesc de la mijlocul feței și compar primele fire de lângă nas. Dacă pe o parte sunt mai deschise, le dau puțin în sus cu periuța. Așa văd de unde începe sprânceana, chiar dacă din față se vede mai bine doar partea deasă.",
+                "Arcul. Urmăresc cu creionul linia de sus până unde începe să coboare spre tâmplă. Rog clienta să relaxeze fruntea. Dacă își ridică o sprânceană când se privește în oglindă, o să văd și arcul mai sus.",
+                "Coada. Marchez capătul pe care vreau să îl păstrez. Apoi mă întorc cu privirea de la semn spre arc. Care dintre fire ajunge până la semn? Pe acela vreau să mi-l arăți înainte să începi să pensezi.",
+            ]),
+            ("Cum exersăm măsurătorile la curs?", [
+                "În prima zi desenăm pe fișă, apoi trecem la cele două modele. Pe fișă poți muta coada dintr-o linie de creion. Pe model ai de urmărit și cum se așază firele când lași periuța din mână.",
+                "Când îmi arăți un fir pe care ai vrea să îl iei, te întreb unde se va termina sprânceana fără el.",
+            ]),
+        ],
+        "faqs": [
+            ("La ce folosește ața dacă urmează să mă pensezi cu penseta?", "O întind ca să pot compara cele două sprâncene pe aceeași linie. Ața cu care măsor îmi lasă un reper pe piele. Pentru pensat pot folosi în continuare penseta."),
+            ("Ce faci dacă o sprânceană are coada mai scurtă?", "Îți arăt în oglindă până unde ajung firele pe fiecare parte. Pot să prelungesc puțin coada mai scurtă cu creionul, ca să vezi cum arată amândouă înainte să decidem dacă schimbăm ceva la cea lungă."),
+            ("Pot să văd forma înainte de pensat?", "Da. Îți arăt desenul și îți pieptăn firele. Dacă ți se pare că am marcat începutul prea departe de nas sau că am ridicat prea mult arcul, acum e momentul să îmi spui. Șterg semnul și îl refacem împreună."),
+        ],
+        "offer": "programa",
+        "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez măsurătorile și desenul sprâncenelor pe model. Când ai următoarea perioadă liberă?",
+        "related": ["prima-zi-curs-sprancene", "cum-tii-penseta-la-pensat", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+    },
+    {
         "slug": "cum-ceri-sprancene-naturale-la-salon",
         "tag": "Prima programare",
         "title": "Cum ceri sprâncene naturale la salon?",
@@ -345,7 +390,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez poziția mâinii și prinderea unui singur fir cu penseta. Când ai două zile disponibile?",
-        "related": ["prima-zi-curs-sprancene", "pensat-cu-ceara-sau-cu-ata", "sprancene-prea-subtiri-dupa-pensat"],
+        "related": ["brow-mapping-inainte-de-pensat", "prima-zi-curs-sprancene", "pensat-cu-ceara-sau-cu-ata"],
     },
     {
         "slug": "greseli-vopsire-sprancene",
@@ -609,7 +654,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "cum-tii-penseta-la-pensat", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "brow-mapping-inainte-de-pensat", "cum-tii-penseta-la-pensat"],
     },
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",
