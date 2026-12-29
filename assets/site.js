@@ -34,15 +34,87 @@
     if (compact.addEventListener) compact.addEventListener('change', function () { setMenu(false); });
   }
 
-  // Load a single official Maps view, only after an explicit choice.
-  var tour = document.querySelector('[data-tour]');
-  if (tour) {
-    var views = tour.querySelectorAll('[data-scene]');
-    var stage = tour.querySelector('.tour-stage');
-    var external = tour.querySelector('.tour-external');
-    var hint = tour.querySelector('.tour-hint');
-    var start = tour.querySelector('.tour-start');
+  // Google embeds are optional. A deep link, scrolling or dismissing the dialog never grants access.
+  (function () {
+    var dialog = document.querySelector('[data-cookie-dialog]');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var key = 'adela.maps.v1';
+    var tour = document.querySelector('[data-tour]');
+    var stage = tour && tour.querySelector('.tour-stage');
+    var start = tour && tour.querySelector('.tour-start');
+    var views = tour && tour.querySelectorAll('[data-scene]');
+    var external = tour && tour.querySelector('.tour-external');
+    var hint = tour && tour.querySelector('.tour-hint');
+    var initialHint = hint && hint.textContent;
+    var status = dialog.querySelector('[data-cookie-status]');
+    var deny = dialog.querySelector('[data-cookie-deny]');
+    var feedback = document.querySelector('[data-cookie-feedback]');
+    var memory = null, pending = null, expiryTimer, feedbackTimer;
+
+    function read() {
+      var pref = memory;
+      if (!pref) {
+        try { pref = JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
+      }
+      if (!pref || typeof pref.maps !== 'boolean' || !Number.isSafeInteger(pref.expires)) return null;
+      if (pref.expires <= Date.now()) {
+        memory = null;
+        try { localStorage.removeItem(key); } catch (_) {}
+        return null;
+      }
+      return pref;
+    }
+
+    function resetMap() {
+      if (!tour) return;
+      if (!start.isConnected) stage.replaceChildren(start);
+      views.forEach(function (link) { link.removeAttribute('aria-current'); });
+      external.hidden = true;
+      hint.textContent = initialHint;
+    }
+
+    function sync() {
+      clearTimeout(expiryTimer);
+      var pref = read();
+      if (!pref || !pref.maps) resetMap();
+      if (pref) expiryTimer = setTimeout(sync, Math.min(2147483000, pref.expires - Date.now() + 1));
+      status.textContent = !pref ? 'Google Maps este oprit.' :
+        (pref.maps ? 'Google Maps este permis.' : 'Ai refuzat Google Maps.');
+      deny.textContent = pref && pref.maps ? 'Retrag acordul' : 'Refuz';
+    }
+
+    function ask(view) {
+      pending = view;
+      sync();
+      dialog.showModal();
+    }
+
+    function decide(allowed) {
+      var until = new Date();
+      until.setUTCMonth(until.getUTCMonth() + 6);
+      var pref = { maps: allowed, expires: until.getTime() };
+      memory = null;
+      try { localStorage.setItem(key, JSON.stringify(pref)); }
+      catch (_) {
+        memory = pref;
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+      var target = pending;
+      pending = null;
+      dialog.close();
+      sync();
+      if (allowed && target) openView(target);
+      feedback.textContent = (allowed ? 'Google Maps permis.' : 'Google Maps oprit.') +
+        (memory ? ' Alegerea se aplică doar pe această pagină.' : ' Preferință salvată.');
+      feedback.hidden = false;
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(function () { feedback.hidden = true; }, 3600);
+    }
+
     function openView(view) {
+      var pref = read();
+      if (!pref || !pref.maps) { ask(view); return; }
+      var moveFocus = document.activeElement === start;
       var frame = document.createElement('iframe');
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -63,22 +135,37 @@
       hint.textContent = view.dataset.hint;
       external.href = view.href;
       external.hidden = false;
+      if (moveFocus) view.focus({ preventScroll: true });
     }
+
+    document.querySelectorAll('[data-cookie-settings], [data-cookie-open]').forEach(function (el) {
+      el.hidden = false;
+      if (el.hasAttribute('data-cookie-open')) el.addEventListener('click', function () { ask(null); });
+    });
+    dialog.querySelector('[data-cookie-close]').addEventListener('click', function () { dialog.close(); });
+    dialog.querySelector('[data-cookie-allow]').addEventListener('click', function () { decide(true); });
+    deny.addEventListener('click', function () { decide(false); });
+    window.addEventListener('storage', function (e) {
+      if (e.key === key || e.key === null) { memory = null; sync(); }
+    });
+    window.addEventListener('pageshow', sync);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+    sync();
+    if (!tour) return;
     function selectView(event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      var isStart = event.currentTarget === start;
-      openView(isStart ? views[0] : event.currentTarget);
-      if (isStart) views[0].focus({ preventScroll: true });
+      openView(event.currentTarget === start ? views[0] : event.currentTarget);
     }
     start.addEventListener('click', selectView);
     views.forEach(function (view) { view.addEventListener('click', selectView); });
     function openLinkedTour() {
-      if (window.location.hash === '#tur-360' && start.isConnected) openView(views[0]);
+      var pref = read();
+      if (window.location.hash === '#tur-360' && start.isConnected && pref && pref.maps) openView(views[0]);
     }
     window.addEventListener('hashchange', openLinkedTour);
     openLinkedTour();
-  }
+  })();
 
   // Keep the first six Instagram covers and their original links without JS.
   var social = document.getElementById('instagram');

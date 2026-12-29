@@ -428,11 +428,7 @@ def render_shell(
   <link rel="manifest" href="{p}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Blog Atelierul de Sprâncene Adela Czitron" href="{p}feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="{p}assets/fonts/AdelaDisplay.woff2?v=4" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="{p}assets/site.css?v=50">
+  <link rel="stylesheet" href="{p}assets/site.css?v=51">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -489,11 +485,26 @@ def render_shell(
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Atelierul de Sprâncene Adela Czitron • <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}">Confidențialitate</a> • <a href="{esc(href_to('termeni-si-conditii/', slug_path))}">Termeni</a></span>
+        <span>© 2026 Atelierul de Sprâncene Adela Czitron • <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}">Confidențialitate</a> • <a href="{esc(href_to('termeni-si-conditii/', slug_path))}">Termeni</a><span hidden data-cookie-settings> • <button type="button" class="cookie-settings" data-cookie-open aria-haspopup="dialog">Setări cookie-uri</button></span></span>
         <span>Design &amp; SEO: <a href="https://wsod.cloud/" target="_blank" rel="sponsored nofollow">wsod.cloud</a></span>
       </div>
     </div>
   </footer>
+
+  <dialog class="cookie-panel" aria-labelledby="cookie-title" aria-describedby="cookie-info cookie-save" data-cookie-dialog>
+    <button class="cookie-close" type="button" data-cookie-close aria-label="Închide fără modificări">×</button>
+    <p class="eyebrow">Setări cookie-uri</p>
+    <h2 id="cookie-title">Google Maps și turul 360°</h2>
+    <p id="cookie-info">Pentru a afișa harta și intrarea în atelier, Google primește adresa IP și informații despre browser și poate folosi cookie-uri. Poți refuza și folosi în continuare site-ul și programările.</p>
+    <p id="cookie-save">Păstrăm alegerea în acest browser 6 luni. O poți schimba oricând din „Setări cookie-uri”.</p>
+    <a class="cookie-policy" href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#harta">Cum folosim datele</a>
+    <p class="cookie-status" data-cookie-status></p>
+    <div class="cookie-actions">
+      <button type="button" data-cookie-deny>Refuz</button>
+      <button type="button" data-cookie-allow>Accept</button>
+    </div>
+  </dialog>
+  <div class="cookie-feedback" role="status" aria-live="polite" hidden data-cookie-feedback></div>
 
   <div class="mobile-sticky-bar" aria-label="Contact rapid pe mobil">
     <a class="btn btn-outline" href="tel:{BRAND['phone_e164']}" aria-label="Sună la {esc(BRAND['phone_display'])}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h3l2 5-2 2c1 2.7 3.3 5 6 6l2-2 5 2v3c0 1.1-.9 2-2 2C10 20 4 14 3 5c0-1.1.9-2 2-2Z"/></svg>Sună</a>
@@ -503,7 +514,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=18"></script>
+  <script defer src="{p}assets/site.js?v=19"></script>
 </body>
 </html>
 """
@@ -1938,7 +1949,8 @@ def build_arrival():
             <span class="btn btn-primary">Pornește turul 360°</span>
           </a>
         </div>
-        <p class="tour-hint" aria-live="polite">Imaginile din Google Maps se încarcă la alegerea unei vederi.</p>
+        <p class="tour-hint" aria-live="polite">Harta și turul 360° se încarcă doar cu acordul tău.</p>
+        <button class="cookie-settings tour-settings" type="button" hidden data-cookie-open aria-haspopup="dialog">Setări cookie-uri</button>
         <a class="tour-external" hidden href="{esc(scenes[0][3])}" target="_blank" rel="noopener noreferrer">Deschide în Google Maps ↗</a>
       </div>
     </div>
@@ -2015,7 +2027,7 @@ def build_legal_and_404():
     # Privacy
     p_slug = "politica-de-confidentialitate/"
     p_title = "Politică de Confidențialitate | Adela Czitron Pitești"
-    p_desc = "Informații despre confidențialitatea datelor pe site-ul Atelierul de Sprâncene Adela Czitron Pitești (zero cookie-uri publicitare de urmărire)."
+    p_desc = "Cum folosim datele pentru programări și cursuri la Atelierul de Sprâncene Adela Czitron din Pitești și cum alegi dacă se încarcă Google Maps."
     p_body = f"""
 <section class="page-hero">
   <div class="container">
@@ -2025,13 +2037,23 @@ def build_legal_and_404():
 </section>
 <section class="section">
   <div class="container article-shell article-prose">
-    <h2>1. Fără cookie-uri de urmărire sau publicitate pe site</h2>
-    <p>Acest website de prezentare al Atelierului de Sprâncene Adela Czitron din Pitești este construit static, fără scripturi invazive de profilare publicitară și fără formulare care să stocheze datele dumneavoastră într-o bază de date externă pe server.</p>
-    <p>Pe pagina „Cum ajung”, harta și panoramele se încarcă de la Google doar după ce alegeți o vedere sau porniți turul. Google primește atunci date tehnice precum adresa IP a dispozitivului. <a href="https://policies.google.com/privacy?hl=ro" target="_blank" rel="noopener noreferrer">Politica de confidențialitate Google</a></p>
-    <h2>2. Cum ne contactați</h2>
-    <p>Atunci când apăsați pe butoanele de telefon, WhatsApp, Instagram sau Google Maps, sunteți direcționat către aplicația respectivă pentru a comunica direct cu Adela Czitron la numărul {esc(BRAND['phone_display'])}. Datele transmise voluntar în conversație (nume, număr de telefon, preferința de programare sau înscriere la curs) sunt folosite strict pentru confirmarea programării sau a cursului solicitat.</p>
-    <h2>3. Drepturile dumneavoastră conform GDPR</h2>
-    <p>Aveți oricând dreptul de acces, rectificare sau ștergere a datelor de contact transmise în vederea unei programări, printr-un mesaj direct la numărul {esc(BRAND['phone_display'])}.</p>
+    <h2>Contact pentru datele tale</h2>
+    <p>Adela Czitron, Atelierul de Sprâncene, {esc(BRAND['full_address'])}. Pentru întrebări despre datele tale, sună sau scrie pe WhatsApp la <a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>.</p>
+    <h2>Când vizitezi site-ul</h2>
+    <p>Site-ul folosește GitHub Pages pentru găzduire și Cloudflare pentru distribuție și protecție. Pentru livrarea paginilor și prevenirea abuzurilor, acești furnizori pot prelucra date tehnice precum adresa IP, ora cererii, pagina solicitată și tipul browserului. Interesul legitim urmărit este funcționarea în siguranță a site-ului.</p>
+    <p>Nu folosim instrumente de publicitate, analiză a vizitelor sau înregistrare a sesiunilor. Fotografiile și videoclipurile din pagini sunt găzduite pe site. Linkurile spre WhatsApp, Instagram, Facebook și Google Maps deschid servicii externe care aplică propriile reguli de confidențialitate.</p>
+    <h2 id="harta">Google Maps și Street View</h2>
+    <p>În pagina <a href="../cum-ajung/">Cum ajung</a> poți vedea adresa și indicațiile scrise fără să activezi Google Maps. Dacă accepți, putem încărca harta și vederea stradală de la Google pentru a te ajuta să găsești intrarea. Temeiul este acordul tău. Google primește date tehnice, inclusiv adresa IP și detalii despre browser, și poate citi sau salva cookie-uri pentru afișarea serviciului, securitate și preferințe.</p>
+    <p>Salvăm numai opțiunea ta pentru hartă și data expirării în memoria locală a browserului, sub cheia <code>adela.maps.v1</code>. Alegerea se aplică timp de 6 luni, indiferent dacă accepți sau refuzi. Dacă browserul blochează stocarea, alegerea poate fi păstrată doar pe pagina deschisă.</p>
+    <p>Poți retrage acordul din „Setări cookie-uri” în partea de jos a oricărei pagini. Retragerea oprește afișarea hărții integrate. Nu afectează prelucrarea anterioară și nu șterge datele deja primite de Google. Din setările de confidențialitate ale browserului poți șterge datele site-urilor și bloca modulele cookie ale terților.</p>
+    <p hidden data-cookie-settings><button type="button" class="cookie-settings" data-cookie-open aria-haspopup="dialog">Setări cookie-uri</button></p>
+    <h2>Programări și cursuri</h2>
+    <p>Atunci când ne contactezi pentru o programare sau un curs, folosim numele, datele de contact și detaliile pe care ni le comunici pentru a răspunde cererii, a stabili programarea și a presta serviciul solicitat. Temeiul este pregătirea sau executarea contractului la cererea ta. Fără o modalitate de contact nu putem confirma rezervarea.</p>
+    <p>Durata păstrării depinde de timpul necesar soluționării cererii și gestionării programării sau cursului, precum și de eventualele obligații legale de păstrare a documentelor aferente. Site-ul nu are un formular care să stocheze mesajele.</p>
+    <h2>Furnizori externi</h2>
+    <p>Unii furnizori pot prelucra date în afara Spațiului Economic European. Detaliile despre păstrarea datelor, transferuri și garanțiile aplicate se găsesc în politicile <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare</a>, <a href="https://policies.google.com/privacy?hl=ro" rel="noreferrer">Google</a>, <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noreferrer">WhatsApp</a> și <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta</a>.</p>
+    <h2>Drepturile tale</h2>
+    <p>Poți solicita accesul la date, rectificarea, ștergerea, restricționarea prelucrării sau portabilitatea, în condițiile GDPR. Te poți opune prelucrării bazate pe interes legitim și îți poți retrage consimțământul oricând. Ne poți contacta la numărul de mai sus sau poți depune o plângere la <a href="https://www.dataprotection.ro/" rel="noreferrer">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
   </div>
 </section>
 """

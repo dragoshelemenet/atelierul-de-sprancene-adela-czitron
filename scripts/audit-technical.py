@@ -13,11 +13,21 @@ class Check(HTMLParser):
         self.viewport = self.deferred = self.lang = False
         self.high = []
         self.heroes = set()
+        self.consent = set()
         self.canonicals = 0
         self.noindex = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        # Third-party frames must be created only after the visitor opts in.
+        assert tag not in {"iframe", "embed", "object"}, (self.path, tag)
+        self.consent.update(name for name in a if name.startswith("data-cookie-"))
+        resource = tag in {"script", "img", "video", "audio", "source", "track"}
+        resource |= tag == "link" and a.get("rel") not in {"canonical", "alternate"}
+        if resource:
+            for field in ("href", "src", "srcset", "poster"):
+                assert "//" not in a.get(field, ""), (self.path, tag, field)
+
         if tag == 'html':
             self.lang = a.get('lang') == 'ro'
         if tag == 'meta' and a.get('name') == 'viewport':
@@ -48,6 +58,8 @@ pages = list(ROOT.rglob('*.html'))
 for path in pages:
     check = Check(path)
     check.feed(path.read_text(encoding='utf-8'))
+    assert {"data-cookie-dialog", "data-cookie-allow", "data-cookie-deny",
+            "data-cookie-settings", "data-cookie-open"} <= check.consent, path
     assert check.viewport and check.lang and check.deferred, path
     if path == ROOT / 'index.html':
         assert check.heroes == {'(max-width: 740px)', '(min-width: 741px)'}, path
