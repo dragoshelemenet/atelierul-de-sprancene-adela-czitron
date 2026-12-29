@@ -79,7 +79,7 @@
       if (!pref || !pref.maps) resetMap();
       if (pref) expiryTimer = setTimeout(sync, Math.min(2147483000, pref.expires - Date.now() + 1));
       status.textContent = !pref ? 'Google Maps este oprit.' :
-        (pref.maps ? 'Google Maps este permis.' : 'Ai refuzat Google Maps.');
+        (pref.maps ? 'Google Maps este permis.' : 'Ați refuzat încărcarea hărții.');
       deny.textContent = pref && pref.maps ? 'Retrag acordul' : 'Refuz';
     }
 
@@ -718,7 +718,7 @@
     button.addEventListener('click', () => {
       opener = button;
       const pref = choice();
-      state.textContent = pref?.allow ? 'Statisticile sunt pornite.' : 'Statisticile sunt oprite.';
+      state.textContent = pref?.allow ? 'Colectarea statisticilor este activată.' : 'Colectarea statisticilor este dezactivată.';
       deny.textContent = pref?.allow ? 'Retrag acordul' : 'Refuz';
       panel.hidden = state.hidden = false;
       mapSettings.hidden = typeof document.querySelector('[data-cookie-dialog]')?.showModal !== 'function';

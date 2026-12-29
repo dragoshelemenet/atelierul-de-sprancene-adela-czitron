@@ -4238,8 +4238,8 @@ html { scroll-padding-block: 92px 20px; }
 
 /* Optional statistics. Leave the phone and booking actions usable. */
 #atelier-stats {
-  position: fixed; z-index: 125; bottom: 20px; left: 20px;
-  width: min(394px, calc(100% - 40px)); max-height: calc(100dvh - 40px); overflow: auto;
+  position: fixed; z-index: 125; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(1000px, calc(100% - 40px)); max-height: calc(100dvh - 40px); overflow: auto;
   border: 1px solid var(--sand-line); border-radius: var(--radius-md);
   padding: 21px 23px; color: var(--ink); background: var(--bg-card);
   box-shadow: 0 8px 32px rgb(52 32 19 / 16%);
@@ -4254,7 +4254,18 @@ html { scroll-padding-block: 92px 20px; }
 #atelier-stats [data-stats-deny]:hover { background: var(--terracotta-soft); }
 @media (max-width: 740px) {
   #atelier-stats {
-    bottom: calc(78px + env(safe-area-inset-bottom)); left: 12px; width: calc(100% - 24px);
+    bottom: calc(78px + env(safe-area-inset-bottom)); width: calc(100% - 24px);
     padding: 16px 18px; max-height: calc(100dvh - 102px - env(safe-area-inset-bottom));
   }
+}
+
+#atelier-stats { text-align: center; }
+#atelier-stats .stats-copy p:last-of-type:not([hidden]) { margin-bottom: 12px; }
+@media (min-width: 860px) {
+  #atelier-stats {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 30%);
+    column-gap: 32px; align-items: center; text-align: left; padding: 20px 28px;
+  }
+  #atelier-stats .stats-copy p, #atelier-stats .stats-copy p:last-of-type:not([hidden]) { margin: 7px 0 0; }
+  #atelier-stats .cookie-settings { grid-column: 1 / -1; justify-self: start; }
 }

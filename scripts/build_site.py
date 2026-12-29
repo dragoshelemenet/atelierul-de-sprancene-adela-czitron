@@ -435,7 +435,7 @@ def render_shell(
   <link rel="manifest" href="{p}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Blog Atelierul de Sprâncene Adela Czitron" href="{p}feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="{p}assets/fonts/AdelaDisplay.woff2?v=4" crossorigin>
-  <link rel="stylesheet" href="{p}assets/site.css?v=52">{guide_css}
+  <link rel="stylesheet" href="{p}assets/site.css?v=53">{guide_css}
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body id="top">
@@ -499,9 +499,11 @@ def render_shell(
   </footer>
 
   <aside id="atelier-stats" aria-labelledby="stats-title" hidden>
-    <h2 id="stats-title">Statistici de vizitare</h2>
-    <p>Ne dai voie să vedem în WSOD ce pagini citești și dacă apeși pe telefon sau WhatsApp? Alegerea rămâne în browser 6 luni. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Detalii</a></p>
-    <p data-stats-state hidden></p>
+    <div class="stats-copy">
+      <h2 id="stats-title">Cookie-uri și statistici</h2>
+      <p>Cu acordul dumneavoastră, analizăm traficul pe site și utilizarea butoanelor de contact. Preferința se păstrează în browser timp de 6 luni. <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#statistici">Politica de confidențialitate</a></p>
+      <p data-stats-state hidden></p>
+    </div>
     <div class="cookie-actions">
       <button type="button" data-stats-deny>Refuz</button>
       <button type="button" data-stats-allow>Accept</button>
@@ -513,8 +515,8 @@ def render_shell(
     <button class="cookie-close" type="button" data-cookie-close aria-label="Închide fără modificări">×</button>
     <p class="eyebrow">Setări cookie-uri</p>
     <h2 id="cookie-title">Google Maps și turul 360°</h2>
-    <p id="cookie-info">Pentru a afișa harta și intrarea în atelier, Google primește adresa IP și informații despre browser și poate folosi cookie-uri. Poți refuza și folosi în continuare site-ul și programările.</p>
-    <p id="cookie-save">Păstrăm alegerea 6 luni. O poți schimba din „Setări cookie-uri”, separat de statistici.</p>
+    <p id="cookie-info">Pentru afișarea hărții și a turului virtual, Google primește adresa IP și informații despre browser și poate utiliza cookie-uri. Refuzul nu afectează accesul la datele de contact sau posibilitatea de a face o programare.</p>
+    <p id="cookie-save">Preferința se păstrează 6 luni. O puteți modifica oricând din „Setări cookie-uri”, separat de acordul pentru statistici.</p>
     <a class="cookie-policy" href="{esc(href_to('politica-de-confidentialitate/', slug_path))}#harta">Cum folosim datele</a>
     <p class="cookie-status" data-cookie-status></p>
     <div class="cookie-actions">
@@ -532,7 +534,7 @@ def render_shell(
 
 {render_lightbox() if 'class="gallery-item"' in body_html else ""}
 
-  <script defer src="{p}assets/site.js?v=20"></script>
+  <script defer src="{p}assets/site.js?v=21"></script>
 </body>
 </html>
 """
@@ -2190,28 +2192,28 @@ def build_legal_and_404():
 </section>
 <section class="section">
   <div class="container article-shell article-prose">
-    <h2>Contact pentru datele tale</h2>
-    <p>Adela Czitron, Atelierul de Sprâncene, {esc(BRAND['full_address'])}. Pentru întrebări despre datele tale, sună sau scrie pe WhatsApp la <a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>.</p>
-    <h2>Când vizitezi site-ul</h2>
+    <h2>Date de contact</h2>
+    <p>Adela Czitron, Atelierul de Sprâncene, {esc(BRAND['full_address'])}. Pentru întrebări privind prelucrarea datelor personale, ne puteți contacta telefonic sau prin WhatsApp la <a href="tel:{BRAND['phone_e164']}">{esc(BRAND['phone_display'])}</a>.</p>
+    <h2>Accesarea site-ului</h2>
     <p>Site-ul folosește GitHub Pages pentru găzduire și Cloudflare pentru distribuție și protecție. Pentru livrarea paginilor și prevenirea abuzurilor, acești furnizori pot prelucra date tehnice precum adresa IP, ora cererii, pagina solicitată și tipul browserului. Interesul legitim urmărit este funcționarea în siguranță a site-ului.</p>
     <p>Nu folosim reclame personalizate și nu înregistrăm ecranul. Fotografiile și videoclipurile din pagini sunt găzduite pe site. Linkurile spre WhatsApp, Instagram, Facebook și Google Maps deschid servicii externe care aplică propriile reguli de confidențialitate.</p>
     <h2 id="statistici">Statistici de vizitare</h2>
-    <p>Dacă apeși „Accept” la statistici, atelierul folosește WSOD Marketing Hub ca să afle ce pagini sunt utile și cât de ușor găsești o cale de contact. WSOD primește pagina vizitată, domeniul de pe care ai venit, timpul petrecut pe pagină, cât ai derulat și clicurile pe telefon sau WhatsApp. Nu trimitem textul mesajelor, numărul tău de telefon sau parametrii din adresa paginii.</p>
+    <p>Cu acordul dumneavoastră, atelierul utilizează serviciul de analiză a traficului WSOD Marketing Hub pentru a evalua interesul pentru paginile site-ului și utilizarea opțiunilor de contact. Serviciul înregistrează pagina vizitată, domeniul de proveniență, durata vizitei, procentul de pagină parcurs și clicurile pe butoanele de apel și WhatsApp. Aceste statistici nu includ conținutul mesajelor, numărul dumneavoastră de telefon sau parametrii din adresa paginii.</p>
     <p>Serverul folosește detalii despre browser, dispozitiv, limbă și, când sunt disponibile, țară și oraș. Din adresa IP și informații despre browser calculează un cod care se schimbă zilnic, ca să estimeze numărul de vizitatori. Istoricul statistic păstrează evenimentele și codul scurt, fără adresa IP în clar. Numărătorile zilnice acoperă ultimele 45 de zile cu activitate. Totalurile și istoricul evenimentelor se păstrează separat.</p>
-    <p>Statisticile sunt opționale. Păstrăm alegerea și data expirării în memoria locală a browserului, sub cheia <code>adela.stats.v1</code>, timp de 6 luni. Poți refuza sau retrage acordul oricând din „Setări cookie-uri”. Colectarea se oprește imediat. Poți folosi site-ul și poți face programări indiferent ce alegi.</p>
+    <p>Statisticile sunt opționale. Browserul păstrează preferința și data expirării în memoria locală timp de 6 luni. Puteți refuza sau retrage acordul oricând din „Setări cookie-uri”. Retragerea oprește imediat colectarea statisticilor. Accesul la site și la programări rămâne disponibil indiferent de opțiunea aleasă.</p>
     <p hidden data-cookie-settings><button type="button" class="cookie-settings" data-stats-open aria-controls="atelier-stats">Setări cookie-uri</button></p>
     <h2 id="harta">Google Maps și Street View</h2>
-    <p>În pagina <a href="../cum-ajung/">Cum ajung</a> poți vedea adresa și indicațiile scrise fără să activezi Google Maps. Dacă accepți, putem încărca harta și vederea stradală de la Google pentru a te ajuta să găsești intrarea. Temeiul este acordul tău. Google primește date tehnice, inclusiv adresa IP și detalii despre browser, și poate citi sau salva cookie-uri pentru afișarea serviciului, securitate și preferințe.</p>
-    <p>Salvăm separat opțiunea ta pentru hartă și data expirării în memoria locală a browserului, sub cheia <code>adela.maps.v1</code>. Alegerea se aplică timp de 6 luni, indiferent dacă accepți sau refuzi. Dacă browserul blochează stocarea, alegerea poate fi păstrată doar pe pagina deschisă.</p>
-    <p>Poți retrage acordul din „Setări cookie-uri” în partea de jos a oricărei pagini. Retragerea oprește afișarea hărții integrate. Nu afectează prelucrarea anterioară și nu șterge datele deja primite de Google. Din setările de confidențialitate ale browserului poți șterge datele site-urilor și bloca modulele cookie ale terților.</p>
+    <p>În pagina <a href="../cum-ajung/">Cum ajung</a> puteți consulta adresa și indicațiile de orientare fără a activa Google Maps. Harta și imaginile stradale furnizate de Google se încarcă numai cu acordul dumneavoastră. Google primește date tehnice, inclusiv adresa IP și detalii despre browser, și poate citi sau salva cookie-uri pentru afișarea serviciului, securitate și preferințe.</p>
+    <p>Browserul păstrează separat opțiunea pentru hartă și data expirării în memoria locală timp de 6 luni, atât în cazul acceptării, cât și al refuzului. Dacă browserul blochează stocarea, alegerea poate fi păstrată doar pe pagina deschisă.</p>
+    <p>Puteți retrage acordul din „Setări cookie-uri” în partea de jos a oricărei pagini. Retragerea oprește afișarea hărții integrate. Nu afectează prelucrarea anterioară și nu șterge datele deja primite de Google. Din setările de confidențialitate ale browserului puteți șterge datele site-urilor și bloca modulele cookie ale terților.</p>
     <p hidden data-cookie-settings><button type="button" class="cookie-settings" data-cookie-open aria-haspopup="dialog">Setări Google Maps</button></p>
     <h2>Programări și cursuri</h2>
-    <p>Atunci când ne contactezi pentru o programare sau un curs, folosim numele, datele de contact și detaliile pe care ni le comunici pentru a răspunde cererii, a stabili programarea și a presta serviciul solicitat. Temeiul este pregătirea sau executarea contractului la cererea ta. Fără o modalitate de contact nu putem confirma rezervarea.</p>
+    <p>Atunci când ne contactați pentru o programare sau un curs, folosim numele, datele de contact și detaliile pe care ni le comunicați pentru a răspunde cererii, a stabili programarea și a presta serviciul solicitat. Temeiul este pregătirea sau executarea contractului la cererea dumneavoastră. Fără o modalitate de contact nu putem confirma rezervarea.</p>
     <p>Durata păstrării depinde de timpul necesar soluționării cererii și gestionării programării sau cursului, precum și de eventualele obligații legale de păstrare a documentelor aferente. Site-ul nu are un formular care să stocheze mesajele.</p>
     <h2>Furnizori externi</h2>
     <p>Unii furnizori pot prelucra date în afara Spațiului Economic European. Detaliile despre păstrarea datelor, transferuri și garanțiile aplicate se găsesc în politicile <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare</a>, <a href="https://policies.google.com/privacy?hl=ro" rel="noreferrer">Google</a>, <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noreferrer">WhatsApp</a> și <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer">Meta</a>.</p>
-    <h2>Drepturile tale</h2>
-    <p>Poți solicita accesul la date, rectificarea, ștergerea, restricționarea prelucrării sau portabilitatea, în condițiile GDPR. Te poți opune prelucrării bazate pe interes legitim și îți poți retrage consimțământul oricând. Ne poți contacta la numărul de mai sus sau poți depune o plângere la <a href="https://www.dataprotection.ro/" rel="noreferrer">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
+    <h2>Drepturile dumneavoastră</h2>
+    <p>Puteți solicita accesul la date, rectificarea, ștergerea, restricționarea prelucrării sau portabilitatea, în condițiile GDPR. Vă puteți opune prelucrării bazate pe interes legitim și vă puteți retrage consimțământul oricând. Ne puteți contacta la numărul de mai sus sau puteți depune o plângere la <a href="https://www.dataprotection.ro/" rel="noreferrer">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
   </div>
 </section>
 """
@@ -2232,9 +2234,12 @@ def build_legal_and_404():
 <section class="section">
   <div class="container article-shell article-prose">
     <h2>1. Scopul site-ului</h2>
-    <p>Informațiile, fotografiile cu lucrări reale și ghidurile publicate pe acest site aparțin Atelierului de Sprâncene Adela Czitron ({esc(BRAND['full_address'])}) și au rol informativ pentru cliente și cursante.</p>
-    <h2>2. Drepturi de autor asupra fotografiilor</h2>
-    <p>Toate portretele și fotografiile înainte și după cu lucrări din atelier sunt proprietatea Adela Czitron și nu pot fi preluate sau folosite în scop comercial de alte saloane ori pagini fără acordul scris al autoarei.</p>
+    <p>Site-ul prezintă serviciile, lucrările și cursurile oferite de Atelierul de Sprâncene Adela Czitron, la adresa {esc(BRAND['full_address'])}. Articolele și ghidurile au rol informativ.</p>
+    <h2 id="drepturi-de-autor">2. Drepturi de autor și utilizarea materialelor</h2>
+    <p>Textele originale scrise de Adela Czitron, inclusiv articolele, ghidurile și materialele de curs create de aceasta, sunt protejate prin drepturi de autor. Fotografiile lucrărilor, imaginile comparative și materialele video sunt protejate în aceeași măsură. Drepturile asupra materialelor realizate de alți autori aparțin titularilor respectivi.</p>
+    <p>Cu excepția utilizărilor permise de lege, este interzisă copierea, adaptarea, traducerea, distribuirea sau republicarea integrală ori parțială a materialelor fără acordul prealabil scris al titularului drepturilor. Interdicția se aplică inclusiv publicării pe alte site-uri, pe rețele sociale, în reclame și în suporturi de curs, indiferent dacă utilizarea are sau nu scop comercial.</p>
+    <p>Puteți distribui un link către pagina originală. Menționarea sursei nu înlocuiește acordul atunci când acesta este necesar. Rămân permise citatele scurte în condițiile prevăzute de Legea nr. 8/1996 privind dreptul de autor și drepturile conexe.</p>
+    <p>Pentru a solicita permisiunea de utilizare, <a href="../contact/">contactați atelierul</a> și precizați materialul, scopul și locul publicării.</p>
     <h2>3. Programări și reprogramări</h2>
     <p>Programările în salon și stabilirea zilelor pentru cursurile individuale 1-la-1 se confirmă direct telefonic sau pe WhatsApp la {esc(BRAND['phone_display'])}. Dacă intervine o situație neprevăzută, vă rugăm să anunțați cu cel puțin 24 de ore înainte pentru a putea oferi locul unei alte cliente.</p>
   </div>
