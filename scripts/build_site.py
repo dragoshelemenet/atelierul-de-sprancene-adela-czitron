@@ -82,6 +82,8 @@ def render_img(
     srcset = f"{p}{s760['file']}{v} {s760['w']}w, {p}{s1200['file']}{v} {s1200['w']}w"
     load_attr = 'fetchpriority="high" decoding="async"' if priority else 'loading="lazy" decoding="async"'
     cls_attr = f' class="{esc(cls)}"' if cls else ""
+    if media_slug == "arhitectura-sprancene-naturale-1" and not current_slug:
+        cls_attr += ' style="object-position:50% 2%"'
     if media_slug == "sprancene-detaliu-macro-before-after" and current_slug in ("", "blog/"):
         cls_attr += ' style="object-position:50% 27%"'
     image = (
@@ -179,10 +181,16 @@ def base_org_graph() -> list:
 BROW_SLUG = "se-tund-sprancenele-dese"
 BROW_REQUEST = "Bună, Adela! Am citit ghidul despre sprâncene dese. Cât costă o ședință de stilizare și pensat în Pitești și când ai un loc liber?"
 
-POST_DATES = {f"blog/{item['slug']}/": item["date"] for item in BLOG_POSTS}
+POST_BY_SLUG = {item["slug"]: item for item in BLOG_POSTS}
+POST_BY_PATH = {f"blog/{item['slug']}/": item for item in BLOG_POSTS}
+POST_DATES = {path: item["date"] for path, item in POST_BY_PATH.items()}
 UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/", "laminare-gene-korean-pitesti/",
            "laminare-sprancene-pitesti/", "blog/corectarea-asimetriei-sprancenelor-tonare-vopsire/",
-           "blog/laminare-gene-coreeana-korean-lash-lift-ghid/"}
+           "blog/laminare-gene-coreeana-korean-lash-lift-ghid/",
+           "blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/",
+           "blog/deschidere-chimica-tonare-sprancene-vs-decolorare/",
+           "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/",
+           "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/"}
 
 
 def modified(slug):
@@ -387,7 +395,8 @@ def render_shell(
             f'<link rel="alternate" hreflang="x-default" href="{esc(canonical)}">'
         )
 
-    course_page = slug_path == "cursuri-academie/"
+    post = POST_BY_PATH.get(slug_path, {})
+    course_page = slug_path == "cursuri-academie/" or post.get("offer") == "programa"
     cta = "Înscrieri" if course_page else "Programări"
     message = {
         f"blog/{BROW_SLUG}/": BROW_REQUEST,
@@ -395,8 +404,11 @@ def render_shell(
         "laminare-sprancene-pitesti/": "Bună, Adela! Aș dori o programare pentru sprâncene în Pitești.",
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
-    wa_programare = whatsapp(message)
+    wa_programare = whatsapp(post.get("request", message))
     guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if slug_path == f"blog/{BROW_SLUG}/" else ""
+
+    if slug_path.startswith("blog/") and not guide_css:
+        guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
     return f"""<!doctype html>
 <html lang="ro">
@@ -1900,7 +1912,7 @@ def render_brow_study(post, slug):
 def build_blog():
     slug = "blog/"
     title = "Jurnalul atelierului | Sprâncene și gene cu Adela Czitron"
-    desc = "Cum alegi creionul de sprâncene? Ce poți păstra dintr-o poză de inspirație? Adela îți arată exemple din atelierul din Pitești și explică ce înveți la curs."
+    desc = "Îți arăt cum aleg forma și culoarea sprâncenelor, ce poți face acasă după laminare și cum lucrăm împreună la cursurile individuale din Pitești."
 
     cards = []
     for idx, post in enumerate(BLOG_POSTS):
@@ -1911,10 +1923,10 @@ def build_blog():
             f'{render_img(post["hero_img"], post["title"], slug, priority=(idx == 0), sizes="(max-width: 760px) 92vw, 520px")}'
             f"</a>"
             f'<div class="post-card-body">'
-            f'<span class="post-tag">{esc(post["tag"])} • Lectură {esc(post["read_min"])}</span>'
-            f'<h3><a href="{esc(p_slug)}">{esc(post["title"])}</a></h3>'
+            f'<span class="post-tag">{esc(post["tag"])} · {esc(post["read_min"])}</span>'
+            f'<h2><a href="{esc(p_slug)}">{esc(post["title"])}</a></h2>'
             f'<p>{esc(post["excerpt"])}</p>'
-            f'<a class="post-link" href="{esc(p_slug)}">Citește articolul →</a>'
+            f'<a class="post-link" href="{esc(p_slug)}" aria-label="Citește articolul · {esc(post["title"])}">Citește articolul →</a>'
             f"</div></article>"
         )
 
@@ -1924,20 +1936,28 @@ def build_blog():
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Blog</span></nav>
     <h1>Jurnalul atelierului</h1>
     <div class="quick-answer-box" style="max-width:780px">
-      Sfaturi de îngrijire și tehnici pentru sprâncene și gene, explicate pe cazuri din atelier.
+      Ce pot păstra dintr-o poză care îți place? Când tund sprâncenele? Îți răspund aici, cu exemple din atelier.
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="cards-2-grid">
+    <div class="cards-2-grid journal-grid">
       {"".join(cards)}
     </div>
   </div>
 </section>
 """
-    jld = build_json_ld(slug, title, desc, [("Acasă", ""), ("Blog", slug)])
+    listing = {
+        "@type": "ItemList", "@id": f"{SITE_URL}blog/#articole",
+        "name": "Jurnalul atelierului",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": p["title"], "url": f"{SITE_URL}blog/{p['slug']}/"}
+            for i, p in enumerate(BLOG_POSTS, 1)
+        ],
+    }
+    jld = build_json_ld(slug, title, desc, [("Acasă", ""), ("Blog", slug)], extra_nodes=[listing])
     write_page(slug, render_shell(
         slug, title, desc, body, jld, active_nav=slug,
         og_image_rel=JOURNAL_CARD,
@@ -1956,33 +1976,35 @@ def build_blog():
         for idx, (sec_h2, paras) in enumerate(post["sections"]):
             p_html = "".join(f"<p>{esc(pr)}</p>" for pr in paras)
             fig_block = ""
-            if idx == 0 and len(figs) >= 2:
-                fig_block = (
-                    '<div class="article-figure-grid">'
-                    f'<figure class="article-figure">{render_img(figs[0][0], figs[0][1], a_slug, sizes="(max-width: 760px) 92vw, 370px")}<figcaption>{esc(figs[0][1])}</figcaption></figure>'
-                    f'<figure class="article-figure">{render_img(figs[1][0], figs[1][1], a_slug, sizes="(max-width: 760px) 92vw, 370px")}<figcaption>{esc(figs[1][1])}</figcaption></figure>'
-                    "</div>"
+            pair = figs[2 * idx:2 * idx + 2]
+            if pair:
+                compare = idx == 0 and post.get("comparison")
+                group = "article-figure-grid comparison" if compare else "article-figure-grid"
+                figures = "".join(
+                    f'<figure class="article-figure">{render_img(name, caption, a_slug, sizes="(max-width: 760px) 92vw, 370px")}'
+                    f'<figcaption>{esc(caption)}</figcaption></figure>'
+                    for name, caption in pair
                 )
-            elif idx == 1 and len(figs) >= 4:
-                fig_block = (
-                    '<div class="article-figure-grid">'
-                    f'<figure class="article-figure">{render_img(figs[2][0], figs[2][1], a_slug, sizes="(max-width: 760px) 92vw, 370px")}<figcaption>{esc(figs[2][1])}</figcaption></figure>'
-                    f'<figure class="article-figure">{render_img(figs[3][0], figs[3][1], a_slug, sizes="(max-width: 760px) 92vw, 370px")}<figcaption>{esc(figs[3][1])}</figcaption></figure>'
-                    "</div>"
-                )
+                fig_block = f'<div class="{group}">{figures}</div>'
             sections_html.append(f"<h2>{esc(sec_h2)}</h2>{p_html}{fig_block}")
 
-        other_links = []
-        for other in BLOG_POSTS:
-            if other["slug"] == BROW_SLUG and post["slug"] not in (
-                "corectarea-asimetriei-sprancenelor-tonare-vopsire",
-                "deschidere-chimica-tonare-sprancene-vs-decolorare",
-            ):
-                continue
-            if other["slug"] != post["slug"] and len(other_links) < 3:
-                other_links.append(
-                    f'<a href="../{esc(other["slug"])}/"><span>{esc(other["title"])}</span><span aria-hidden="true">→</span></a>'
-                )
+        other_links = [
+            f'<a href="../{esc(key)}/"><span>{esc(POST_BY_SLUG[key]["title"])}</span><span aria-hidden="true">→</span></a>'
+            for key in post["related"]
+        ]
+        offer = post["offer"]
+        if offer == "programa":
+            target, label = "cursuri-academie/#programa", "Programă și prețuri"
+            question = "Ce ai vrea să înveți la curs?"
+        else:
+            target = f"servicii/#{offer}"
+            label = next(t[1] for t in TREATMENTS if t[0] == offer)
+            question = "Ai o întrebare pentru mine?"
+        published = datetime.fromisoformat(post["date"]).strftime("%d.%m.%Y")
+        updated = modified(a_slug)
+        date_text = f'<time datetime="{post["date"]}">{published}</time>'
+        if updated != post["date"]:
+            date_text += f' · Actualizat <time datetime="{updated}">{datetime.fromisoformat(updated):%d.%m.%Y}</time>'
 
         extra = [
             {
@@ -2005,15 +2027,16 @@ def build_blog():
   <div class="container page-hero-split">
     <div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Acasă</a> <span>/</span> <a href="../">Blog</a> <span>/</span> <span>{esc(post['tag'])}</span></nav>
-      <span class="eyebrow">Adela Czitron · {esc(post['read_min'])}</span>
+      <span class="eyebrow"><a href="../../despre-adela/">Adela Czitron</a> · {esc(post['read_min'])}</span>
       <h1>{esc(post['title'])}</h1>
       <div class="quick-answer-box">
         {esc(post['quick_answer'])}
       </div>
+      <div class="journal-dates">{date_text}</div>
     </div>
     <div class="hero-arch-wrap">
       <div class="hero-arch-frame" style="max-width:330px">
-        <div class="hero-arch-inner"{' style="aspect-ratio:4/5;border-radius:6px"' if post.get("full_portrait") else ""}>
+        <div class="hero-arch-inner{' flat-cover' if post.get('full_portrait') else ''}">
           {render_img(post['hero_img'], post['title'], a_slug, priority=True, cls="lesson-cover" if post["hero_img"] == "curs-individual-demonstratie-adela" else "", sizes="(max-width: 760px) 80vw, 330px")}
         </div>
       </div>
@@ -2026,10 +2049,10 @@ def build_blog():
     {"".join(sections_html)}
 
     <div class="article-contact">
-      <h3>Ai o întrebare pentru Adela?</h3>
+      <h3>{question}</h3>
       <div class="hero-ctas" style="margin-bottom:0">
-        <a class="btn btn-primary" href="{BRAND['whatsapp_url']}?text=Bun%C4%83%2C%20Adela!%20Am%20citit%20articolul%20de%20pe%20site%20%C8%99i%20a%C8%99%20dori%20mai%20multe%20detalii." target="_blank" rel="noopener noreferrer">Scrie pe WhatsApp</a>
-        <a class="btn btn-outline" href="../../{'cursuri-academie/' if 'cursul' in post['slug'] else 'servicii/'}">{'Cursuri și prețuri' if 'cursul' in post['slug'] else 'Alege serviciul'}</a>
+        <a class="btn btn-primary" data-booking href="{esc(whatsapp(post['request']))}" target="_blank" rel="noopener noreferrer">Scrie-mi pe WhatsApp</a>
+        <a class="btn btn-outline" href="../../{esc(target)}">{esc(label)}</a>
       </div>
     </div>
 
@@ -2042,7 +2065,7 @@ def build_blog():
   </div>
 </article>
 
-{render_faqs_html(post["faqs"], "Întrebări frecvente pe această temă")}
+{render_faqs_html(post["faqs"], "Întrebări frecvente")}
 """
         a_jld = build_json_ld(
             a_slug,

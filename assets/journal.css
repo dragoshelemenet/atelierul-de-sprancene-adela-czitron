@@ -1,0 +1,53 @@
+/* Jurnalul atelierului */
+.journal-grid { gap: clamp(32px, 5vw, 56px) 32px; }
+.journal-grid .post-card-body h2 {
+  font: 550 clamp(1.45rem, 2.45vw, 2rem)/1.22 var(--font-serif);
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.journal-grid h2 a:hover, .article-intro .eyebrow a:hover { color: var(--terracotta-hover); }
+.journal-grid .post-link { align-self: start; padding-block: 9px; }
+/* The original portrait stacks two photos. Keep the wide preview within the upper one. */
+.journal-grid .post-card-img img[src*="arhitectura-sprancene-naturale-1"] {
+  object-position: center top;
+  transform-origin: center top;
+  scale: 1.13;
+}
+.journal-grid .post-card-img:focus-visible { outline-offset: -3px; }
+.journal-grid .post-card-img img[src*="curs-individual-"] { object-position: center 14%; }
+.journal-grid .post-card-img img[src*="pieptanare-fire"] { object-position: center 38%; }
+.journal-grid .post-card-img img[src*="definire-sprancene-bruneta"] { object-position: center 36%; }
+@media (min-width: 760px) {
+  .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journal-grid .post-card:first-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 5%;
+    padding-bottom: clamp(32px, 5vw, 56px);
+    border-bottom: 1px solid var(--sand-line);
+  }
+  .journal-grid .post-card:first-child .post-card-body { padding: 0; gap: 16px; }
+  .journal-grid .post-card:first-child h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
+}
+.journal-dates { color: var(--ink-muted); margin-top: 16px; font-size: .82rem; }
+.article-intro .hero-arch-frame:has(.eye-pair),
+.article-intro .hero-arch-frame:has(.flat-cover) { border-radius: 10px; }
+.article-intro .flat-cover, .article-intro .hero-arch-inner:has(.eye-pair) { border-radius: 6px; aspect-ratio: 4 / 5; }
+.article-intro .hero-arch-inner .cropped-pair .eye-source { top: 50%; }
+.article-prose > h2:first-child { margin-top: 0; }
+.article-prose p, .article-figure figcaption { text-wrap: pretty; }
+.article-figure > img { height: auto; }
+.article-figure-grid.comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.article-figure-grid.comparison .article-figure > img { aspect-ratio: 4 / 5; }
+.article-contact .btn { max-width: 100%; white-space: normal; }
+@media (max-width: 740px) {
+  .article-figure-grid.comparison { gap: 8px; }
+  .comparison .article-figure figcaption { padding: 10px; font-size: .8rem; }
+  .article-intro .hero-arch-inner:has(.eye-pair) { aspect-ratio: 4 / 3; }
+  .article-intro .hero-arch-inner .cropped-pair .eye-source { top: 57%; }
+  .article-intro .hero-arch-inner .portrait-lamination .eye-source { top: 60%; }
+  .article-figure-grid:not(.comparison) { max-width: 420px; margin-inline: auto; }
+  .article-contact .hero-ctas { justify-content: flex-start; }
+}
