@@ -84,6 +84,8 @@ def render_img(
     cls_attr = f' class="{esc(cls)}"' if cls else ""
     if media_slug == "card-arch-stilizare-tonare-vopsit" and current_slug in ("", "blog/") and alt == POST_BY_SLUG[TINT_SLUG]["title"]:
         cls_attr += ' style="object-position:50% 33%"'
+    if media_slug == "curs-individual-practica-cursanta-model" and current_slug in ("", "blog/"):
+        cls_attr += ' style="object-position:50% 34%"'
     if media_slug == "consultatie-atelier-sprancene-pitesti" and current_slug in ("", "blog/"):
         cls_attr += ' style="object-position:50% 40%"'
     if media_slug == "arhitectura-sprancene-naturale-1" and not current_slug:
@@ -182,6 +184,7 @@ def base_org_graph() -> list:
     ]
 
 
+LESSON_SLUG = "prima-zi-curs-sprancene"
 TINT_SLUG = "cat-tine-vopseaua-pe-sprancene"
 CHOICE_SLUG = "laminare-sau-stilizare-sprancene"
 BROW_SLUG = "se-tund-sprancenele-dese"
@@ -417,14 +420,16 @@ def render_shell(
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
     wa_programare = whatsapp(post.get("request", message))
-    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG) else ""
+    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG, LESSON_SLUG) else ""
 
     if slug_path.startswith("blog/") and not guide_css:
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
+    if post.get("slug") == LESSON_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=1">'
     if post.get("slug") == TINT_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/durata-vopsire.css?v=1">'
-    if slug_path == "blog/" or post.get("slug") in (CHOICE_SLUG, TINT_SLUG):
+    if slug_path == "blog/" or post.get("slug") in (CHOICE_SLUG, TINT_SLUG, LESSON_SLUG):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/laminare-sau-stilizare.css?v=1">'
 
     return f"""<!doctype html>
@@ -1595,6 +1600,7 @@ def build_cursuri():
     <div class="section-header">
       <h2>Cum lucrăm la curs</h2>
       <p>La cursul de bază ai două zile de practică. În prima măsurăm și trasăm forma pe fișă, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
+      <p><a class="section-side-link" href="../blog/{LESSON_SLUG}/">Vezi cum decidem ce fire păstrăm în prima zi de curs →</a></p>
       <details class="offer">
         <summary>Ce exersezi înainte să vină prima ta clientă</summary>
         <p>Încearcă să explici de ce ai păstrat un anumit fir. Dacă răspunsul e doar „așa era pe fișă”, întoarce-te la fotografia de la început și verifică ce se întâmplă cu linia de jos când îl acoperi cu creionul.</p>
@@ -1804,7 +1810,28 @@ def render_choice_study(post, slug, film):
         return "".join(f"<p>{esc(text)}</p>" for text in section[1])
 
     treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
-    if post["slug"] == TINT_SLUG:
+    lesson = post["slug"] == LESSON_SLUG
+    chapters = price_link = ""
+    if lesson:
+        course = next(c for c in COURSES if c["id"] == "curs-baza")
+        intro = f"""<figure class="choice-photo lesson-photo">
+          {render_img(post["hero_img"], "Cursantă lucrând cu penseta pe model în atelierul din Pitești", slug, priority=True, sizes="(max-width: 480px) 90vw, 440px")}
+          <figcaption>Practică individuală în atelier · Pitești</figcaption>
+        </figure>"""
+        price_link = f"""<a class="lesson-price" href="../../cursuri-academie/#{course['id']}">Programa cursului de bază ↗
+          <small>{course_price(course)} pentru ambele zile · {esc(course['hours'])}</small></a>"""
+        buttons = []
+        for second, label in post["chapters"]:
+            clock = f"{second // 60:02}:{second % 60:02}"
+            buttons.append(f"""<button type="button" data-second="{second}" aria-controls="lectie">
+              <time datetime="PT{second}S">{clock}</time><span>{esc(label)}</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 2L14 8 4 14Z"/></svg>
+            </button>""")
+        chapters = f"""<div class="lesson-chapters" role="group" aria-label="Redă de la capitolul ales" hidden>
+          {"".join(buttons)}
+        </div><script src="../../assets/prima-zi.js?v=1" defer></script>"""
+        links = [None] * len(signs[1])
+    elif post["slug"] == TINT_SLUG:
         intro = f"""<figure class="choice-photo tint-photo">
           {render_img(post["hero_img"], "Aplicarea culorii cu pensula la coada sprâncenei", slug, priority=True, sizes="(max-width: 460px) 90vw, 410px")}
           <figcaption>
@@ -1829,8 +1856,12 @@ def render_choice_study(post, slug, film):
     months = "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split()
     byline = f"{published.day} {months[published.month - 1]} {published.year}"
     choices = []
-    for (name, duration, link), text in zip(links, signs[1], strict=True):
+    for destination, text in zip(links, signs[1], strict=True):
         observation, advice = text.split(". ", 1)
+        if destination is None:
+            choices.append(f"<li><h3>{esc(observation)}</h3><p>{esc(advice)}</p></li>")
+            continue
+        name, duration, link = destination
         timing = f"<small>{esc(duration)}</small>" if duration else ""
         choices.append(f"""<li>
           <div><h3>„{esc(observation)}”</h3><p>{esc(advice)}</p></div>
@@ -1841,7 +1872,7 @@ def render_choice_study(post, slug, film):
         for key in post["related"]
     )
     return f"""
-<article class="brow-study choice-study">
+<article class="brow-study choice-study{' lesson-page' if lesson else ''}">
   <header class="study-intro">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Navigare"><a href="../../">Acasă</a> <span>/</span> <a href="../">Blog</a> <span>/</span> <span>{esc(post["tag"])}</span></nav>
@@ -1863,13 +1894,13 @@ def render_choice_study(post, slug, film):
   </header>
   <div class="container">
     <section class="study-brush" id="in-atelier">
-      <video width="720" height="1280" controls playsinline preload="none"
+      <video{' id="lectie"' if lesson else ''} width="720" height="1280" controls playsinline preload="none"
              poster="../../{film}.jpg" src="../../{film}.mp4" aria-label="{esc(case[0])}">
         <a href="../../{film}.mp4">{esc(case[0])}</a>
       </video>
       <div>
         <h2>{esc(case[0])}</h2>
-        {paragraphs(case)}
+        {paragraphs(case)}{chapters}
       </div>
     </section>
     <section class="choice-options">
@@ -1881,7 +1912,7 @@ def render_choice_study(post, slug, film):
     <div class="container">
       <div>
         <h2>{esc(message[0])}</h2>
-        <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, Pitești ↗</a>
+        <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, Pitești ↗</a>{price_link}
       </div>
       <div>
         {paragraphs(message)}
@@ -1902,8 +1933,12 @@ BROW_FILM_TITLE = "De ce nu tund de obicei sprâncenele dese"
 
 
 def build_brow_guide(post, slug):
-    if post["slug"] in (TINT_SLUG, CHOICE_SLUG):
-        if post["slug"] == TINT_SLUG:
+    if post["slug"] in (TINT_SLUG, CHOICE_SLUG, LESSON_SLUG):
+        if post["slug"] == LESSON_SLUG:
+            film, duration, uploaded = "assets/video/prima-zi-curs", "PT1M30S", "2026-08-20"
+            film_title = post["title"]
+            film_desc = "Prima zi de curs în Pitești, de la măsurători și rarefiere la practica pe model."
+        elif post["slug"] == TINT_SLUG:
             film, duration, uploaded = TINT_FILM, "PT26S", "2026-12-02"
             film_title = "De ce se estompează conturul sprâncenelor după vopsire?"
             film_desc = "Îți arăt de ce pielea se vede din nou între fire chiar dacă sprâncenele sunt încă vopsite."
@@ -2109,7 +2144,7 @@ def build_blog():
     # Individual Blog Posts
     for post in BLOG_POSTS:
         a_slug = f"blog/{post['slug']}/"
-        if post["slug"] in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG):
+        if post["slug"] in (BROW_SLUG, CHOICE_SLUG, TINT_SLUG, LESSON_SLUG):
             build_brow_guide(post, a_slug)
             continue
         sections_html = []

@@ -232,6 +232,47 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "prima-zi-curs-sprancene",
+        "tag": "Curs de bază",
+        "title": "Ce faci în prima zi la cursul de sprâncene?",
+        "meta_title": "Prima zi la cursul de sprâncene în Pitești | Adela Czitron",
+        "meta_desc": "Poți veni la curs fără experiență? Îți arăt cum trecem de la desen la pensat, ce verificăm în oglindă și cum lucrezi pe două modele în prima zi.",
+        "hero_img": "curs-individual-practica-cursanta-model",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Poți veni la curs chiar dacă încă nu știi cum să ții penseta. În prima zi lucrezi pe două modele. Uite ce urmărim împreună înainte să iei primul fir.",
+        "quick_answer": "„Adela, dar eu nici nu știu să țin penseta. Pot să vin la curs?” Da, tocmai de acolo începem. Îți arăt cum lucrez, exersezi forma pe hârtie și, în aceeași zi, pensezi două modele. Stau lângă tine și îți urmăresc mâna.",
+        "chapters": [
+            (0, "Ce observăm în oglindă"),
+            (26, "Cum trasăm linia de mijloc"),
+            (33, "Rarefierea și alegerea pensetei"),
+            (53, "Lucrezi tu pe model"),
+        ],
+        "sections": [
+            ("Pe care dintre fire îl păstrezi?", [
+                "Uită-te la marginea de jos a sprâncenei. Vezi un fir care iese puțin din rând și îți vine să-l iei. Eu te întreb ce se întâmplă cu linia de jos dacă îl acoperi cu vârful creionului.",
+                "Uneori, exact firul acela leagă două porțiuni mai rare. Dacă îl scoți, rămâne un gol pe care apoi o să vrei să-l umpli cu vopsea. De asta facem măsurătorile înainte să punem mâna pe pensetă.",
+            ]),
+            ("De la desen la al doilea model", [
+                "Pe fișa de desen. Îți arăt cum trasez linia de mijloc a feței și unde așez începutul, arcul și coada fiecărei sprâncene. Asta înseamnă mapping. Dacă ai dus arcul prea sus, ne întoarcem la reperul de la care ai pornit și refaci tu linia.",
+                "La primul model. Îi cer modelului să privească drept înainte și să relaxeze fruntea. Dacă o sprânceană pare mai groasă în mijloc, despart firele ca să vezi câte se suprapun. Când conturul e bun, putem rări zona aceea și păstra grosimea sprâncenei.",
+                "La al doilea model. Te rog să-mi arăți tu de unde ai începe și de ce. Dacă ai ales firul și îți scapă din pensetă, ne oprim. Mă uit unde îți sprijini degetele și îți arăt cum să schimbi poziția mâinii. Încerci din nou, cât încă suntem amândouă lângă model.",
+            ]),
+            ("Ce facem cu poza de la final?", [
+                "Îți arăt cum să ții telefonul și de unde să vină lumina. Apoi punem poza lângă cea de la început. Poți să-mi arăți unde ai luat din densitate și unde ai păstrat un fir care părea în plus?",
+                "A doua zi trecem la culoare. Lucrezi pe alte două modele și înveți inclusiv cum poți completa prin vopsire o porțiune în care lipsesc fire.",
+            ]),
+        ],
+        "faqs": [
+            ("Trebuie să exersez pe cineva înainte de curs?", "Poți veni chiar dacă n-ai mai pensat pe nimeni. Cu două săptămâni înainte îți trimit suportul tipărit. Când îl citești, notează ce ai vrea să îți arăt pe model."),
+            ("Ce fac dacă am trasat o sprânceană mai sus?", "Lasă penseta deoparte și arată-mi unde vezi diferența. Ne uităm la model în oglindă, cu fruntea relaxată. Verificăm împreună dacă diferența era acolo de la început sau a apărut când ai desenat forma."),
+            ("Vin cu penseta și produsele mele?", "Eu asigur materialele de lucru. La curs îți arăt cum aleg penseta când vreau să prind un singur fir și poți exersa cu ea înainte să îți alegi trusa."),
+        ],
+        "offer": "programa",
+        "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
+        "related": ["cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1", "se-tund-sprancenele-dese", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+    },
+    {
         "slug": "cat-tine-vopseaua-pe-sprancene",
         "tag": "Vopsire",
         "title": "Cât ține vopseaua pe sprâncene?",
@@ -578,7 +619,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "laminare-gene-coreeana-korean-lash-lift-ghid"],
+        "related": ["prima-zi-curs-sprancene", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "laminare-gene-coreeana-korean-lash-lift-ghid"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",

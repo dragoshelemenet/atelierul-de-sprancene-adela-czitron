@@ -1,0 +1,42 @@
+.lesson-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.65;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border-radius: 50% 50% 8px 8px / 43% 43% 8px 8px;
+}
+.lesson-chapters { margin-top: 24px; border-bottom: 1px solid var(--sand-line); }
+.lesson-chapters button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 3.4em 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 47px;
+  padding: 11px 3px;
+  border: none;
+  border-top: 1px solid var(--sand-line);
+  background: transparent;
+  text-align: left;
+  font: 600 .95rem/1.45 var(--font-sans);
+  cursor: pointer;
+  color: var(--ink);
+}
+.lesson-chapters time { color: var(--terracotta-hover); font-variant-numeric: tabular-nums; }
+.lesson-chapters svg { width: 15px; fill: currentColor; }
+.lesson-chapters button:hover, .lesson-chapters [aria-current] { color: var(--terracotta-hover); background: var(--bg-limestone); }
+.lesson-chapters button:focus-visible { outline: 2px solid var(--terracotta); }
+.lesson-price { display: block; margin-top: 24px; }
+.lesson-price small { display: block; font-size: .92rem; color: var(--bg-cream); margin-top: 5px; }
+@media (max-width: 700px) {
+  .lesson-page .study-brush { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .lesson-page .study-brush > div { display: contents; }
+  .lesson-page .study-brush p, .lesson-page .study-brush h2 { margin: 0; }
+  .lesson-page .study-brush video { margin: 0 auto; max-width: 76%; scroll-margin: 80px 72px; }
+  .lesson-chapters { order: 2; margin: 0; }
+}
+.lesson-page .choice-options li { display: block; }
+.lesson-page .choice-options h3 { color: var(--terracotta-hover); }
+.lesson-page .choice-options p { max-width: 80ch; }
