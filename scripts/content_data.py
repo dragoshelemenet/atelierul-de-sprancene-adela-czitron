@@ -232,6 +232,56 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "pensat-cu-ceara-sau-cu-ata",
+        "tag": "Stilizare și pensat",
+        "title": "Pensat cu ceară sau cu ață?",
+        "meta_title": "Pensat cu ceară sau cu ață? Cum aleg | Adela Czitron",
+        "meta_desc": "Folosesc ceara cel mai des. Îți arăt cum lucrez cu ața, de ce te întreb dacă folosești retinol și când e mai bine să amânăm pensatul.",
+        "hero_img": "procedura-masurare-ata-simetrie",
+        "hero_alt": "Cu ața întinsă deasupra sprâncenelor verific reperele pentru contur",
+        "hero_caption": "Aici măsor cu ața. În etapa asta păstrăm toate firele.",
+        "service": "stilizare",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Poate m-ai văzut cu ața în mână la începutul ședinței, iar apoi am folosit ceară. Îți arăt ce fac cu fiecare și când schimb metoda.",
+        "quick_answer": "La pensat folosesc ceară cam în 8 din 10 cazuri. Dacă folosești retinol, urmezi un tratament pentru acnee sau ai făcut recent un peeling, spune-mi înainte. În funcție de cum arată pielea și de ce ți-a recomandat dermatologul, putem alege ața sau putem amâna ședința.",
+        "film": ("assets/video/ceara-sau-ata", "PT23S", "2026-11-17", "Adela Czitron arată cum lucrează cu ceară și cu ață la conturul sprâncenelor și când ia în calcul schimbarea metodei."),
+        "chapters": [
+            (0, "Ceară sau ață?"),
+            (6, "Cum aplic ceara pe contur"),
+            (10, "Cum prind firele cu ața"),
+            (16, "Dacă ai făcut recent un peeling"),
+        ],
+        "sections": [
+            ("De ce mă vezi cu ața în mână de două ori?", [
+                "Prima dată o țin întinsă. Marchez începutul sprâncenei, punctul de înălțime și coada. Îți dau oglinda și îmi spui dacă vrei să păstrăm mai mult din grosime, mai ales acolo unde îți completezi sprânceana cu creionul.",
+                "Dacă alegem pensatul cu ață, de data asta răsucesc firul de bumbac. Deschid și închid degetele, iar porțiunea răsucită prinde firele fine din afara conturului și le scoate din rădăcină.",
+                "Cu ceara urmăresc aceeași linie. O aplic cu spatula pe porțiunea pe care vreau să o curăț. În ambele cazuri mă ghidez după forma pe care am stabilit-o împreună.",
+            ]),
+            ("Ce e bine să îmi spui înainte de pensat", [
+                "Am început să folosesc retinol. Chiar dacă data trecută am folosit ceară, spune-mi ce ai schimbat de atunci. Când desprind ceara, se poate lua și un strat de piele. Contează inclusiv ce aplici seara, acasă.",
+                "Urmez un tratament pentru acnee. Întreabă dermatologul dacă poți face epilare facială și prin ce metodă. Dacă iei izotretinoină sau ai luat în ultimele șase luni, evităm ceara. Păstrează schema de tratament stabilită cu medicul.",
+                "Am făcut un peeling acum câteva zile. Contează ce fel de peeling ai făcut și cum s-a refăcut pielea. Dacă zona se descuamează sau încă te ustură, amânăm inclusiv pensatul cu ață. Urmează indicațiile primite după procedură.",
+            ]),
+            ("Cum ceri o programare fără ceară?", [
+                "„Adela, aș vrea să păstrez grosimea sprâncenelor și să curățăm doar puful de sub arc. Putem să lucrăm fără ceară?”",
+                "E suficient să îmi spui asta când îmi scrii. La atelier, înainte să începem, îmi arăți în oglindă până unde vrei să curățăm.",
+            ]),
+        ],
+        "references": [
+            ("Retinol și epilare cu ceară", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-wax"),
+            ("Ceară, ață și tratamente pentru acnee", "https://www.aad.org/public/everyday-care/skin-care-basics/hair/remove-unwanted-hair"),
+            ("Îngrijirea după peeling", "https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs"),
+        ],
+        "faqs": [
+            ("Pot să aleg pensatul cu ață de la prima programare?", "Da, poți să-mi spui de la început că preferi ața. Verificăm împreună zona înainte de pensat și stabilim ce fire păstrăm."),
+            ("Dacă vreau doar să scap de puf, trebuie să schimbăm și forma?", "Putem curăța doar puful. De exemplu, îți arăt unde se termină puful de sub arc și unde încep firele care dau grosime sprâncenei. Pe acelea le păstrez."),
+            ("Cât timp să îmi rezerv pentru pensat fără vopsire?", "Pentru stilizare și pensat îți rezerv 45 de minute. În timpul acesta verificăm forma, o desenăm și curățăm firele din afara conturului."),
+        ],
+        "request": "Bună, Adela! Aș vrea o programare pentru stilizare în Pitești. Putem să lucrăm cu ață, fără ceară? Cât costă și când ai un loc liber?",
+        "related": ["sprancene-prea-subtiri-dupa-pensat", "se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene"],
+    },
+    {
         "slug": "rimel-dupa-laminarea-genelor",
         "tag": "Îngrijirea genelor",
         "title": "Când pot folosi rimel după laminarea genelor?",
@@ -300,7 +350,7 @@ BLOG_POSTS = [
             ("Pot să aleg doar pensatul, fără vopsire sau laminare?", "Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pitești. Stabilim forma și păstrăm culoarea ta naturală."),
         ],
         "request": "Bună, Adela! La ultimul pensat mi-au rămas sprâncenele prea subțiri. Aș vrea să văd forma în oglindă înainte de pensat și să păstrăm cât mai mult din grosime. Când ai un loc liber în Pitești și cât costă stilizarea?",
-        "related": ["se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+        "related": ["pensat-cu-ceara-sau-cu-ata", "se-tund-sprancenele-dese", "laminare-sau-stilizare-sprancene"],
     },
     {
         "slug": "ziua-a-doua-curs-vopsire-sprancene",

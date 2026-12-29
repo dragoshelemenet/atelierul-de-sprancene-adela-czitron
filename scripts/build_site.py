@@ -187,6 +187,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+WAX_SLUG = "pensat-cu-ceara-sau-cu-ata"
 MASCARA_SLUG = "rimel-dupa-laminarea-genelor"
 PENSAT_SLUG = "sprancene-prea-subtiri-dupa-pensat"
 TINT_SLUG = "cat-tine-vopseaua-pe-sprancene"
@@ -1157,6 +1158,7 @@ def build_servicii():
         <summary>1. Analiza fizionomiei cu ochii deschiși înainte de orice pensat</summary>
         <div class="acc-body">
           <p>Nu începem niciodată direct pe patul cosmetic fără să vedem cum se mișcă sprâncenele tale când vorbești și privești înainte. Așa identificăm asimetriile de mimică și stabilim împreună cât de naturală sau definită vrei să fie nuanța finală.</p>
+          <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Când aleg ceara și când folosesc ața la pensat? →</a></p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1309,6 +1311,7 @@ def build_sprancene():
         <div class="acc-body">
           <p>Înainte să iau penseta, îți arăt ce fire susțin linia de jos și coada. Stabilim împreună cât păstrăm din grosime.</p>
           <p><a class="section-side-link" href="../blog/{PENSAT_SLUG}/">Ce facem dacă ultima dată au rămas prea subțiri? →</a></p>
+          <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Cum curăț puful cu ceară sau cu ață →</a></p>
         </div>
       </details>
       <details class="clean-acc" open>
@@ -1892,12 +1895,17 @@ def render_choice_study(post, slug, film):
           </details>
         </aside>"""
     if lesson:
-        course = next(c for c in COURSES if c["id"] == "curs-baza")
+        caption = post.get("hero_caption", "Practică individuală în atelier · Pitești")
         intro = f"""<figure class="choice-photo lesson-photo">
           {render_img(post["hero_img"], post["hero_alt"], slug, priority=True, sizes="(max-width: 480px) 90vw, 440px")}
-          <figcaption>Practică individuală în atelier · Pitești</figcaption>
+          <figcaption>{esc(caption)}</figcaption>
         </figure>"""
-        price_link = f"""<a class="lesson-price" href="../../cursuri-academie/#{course['id']}">Programa cursului de bază ↗
+        if post.get("service"):
+            name, duration, href = treatments[post["service"]]
+            price_link = f'<a class="lesson-price" href="{esc(href)}">{esc(name)} ↗<small>{esc(duration)}</small></a>'
+        else:
+            course = next(c for c in COURSES if c["id"] == "curs-baza")
+            price_link = f"""<a class="lesson-price" href="../../cursuri-academie/#{course['id']}">Programa cursului de bază ↗
           <small>{course_price(course)} pentru ambele zile · {esc(course['hours'])}</small></a>"""
         buttons = []
         for second, label in post["chapters"]:
@@ -1950,10 +1958,15 @@ def render_choice_study(post, slug, film):
     months = "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split()
     byline = f"{published.day} {months[published.month - 1]} {published.year}"
     choices = []
-    for destination, text in zip(links, signs[1], strict=True):
+    sources = post.get("references", [None] * len(links))
+    for destination, text, source in zip(links, signs[1], sources, strict=True):
         observation, advice = text.split(". ", 1)
         if destination is None:
-            choices.append(f"<li><h3>{esc(observation)}</h3><p>{esc(advice)}</p></li>")
+            citation = ""
+            if source:
+                source_title, url = source
+                citation = f'<p><small>American Academy of Dermatology · <a href="{esc(url)}" rel="noreferrer">{esc(source_title)} ↗</a></small></p>'
+            choices.append(f"<li><h3>{esc(observation)}</h3><p>{esc(advice)}</p>{citation}</li>")
             continue
         name, duration, link = destination
         timing = f"<small>{esc(duration)}</small>" if duration else ""
