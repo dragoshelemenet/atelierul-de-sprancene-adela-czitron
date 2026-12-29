@@ -232,6 +232,70 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "cum-ceri-sprancene-naturale-la-salon",
+        "tag": "Prima programare",
+        "title": "Cum ceri sprâncene naturale la salon?",
+        "meta_title": "Cum ceri sprâncene naturale la salon? | Adela Czitron",
+        "meta_desc": "Vrei să păstrezi grosimea, să se vadă firele de la început sau să completezi doar coada? Alege ce îți place și pregătește mesajul pentru prima programare.",
+        "hero_img": "tonare-vopsire-sprancene-dupa",
+        "hero_alt": "Sprâncene după tonare și vopsire, cu firele vizibile la început și coada conturată",
+        "hero_caption": "După tonare și vopsire. Uită-te la firele de lângă nas și apoi la conturul cozii.",
+        "service": "stilizare",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Poate vrei să păstrezi fiecare fir de la început, dar să se vadă mai bine coada. Cum îmi explici asta înainte să iau penseta?",
+        "quick_answer": "Spune-mi ce îți place la sprâncenele tale, ce ai schimba și cum le porți într-o zi obișnuită. De exemplu, „Îmi place cât sunt de groase. Dimineața îmi completez doar coada. Aș vrea să se vadă și fără creion.”",
+        "film": ("assets/video/sprancene-naturale", "PT25S", "2026-12-21", "Adela Czitron explică ce întreabă înainte de stilizare când o clientă își dorește sprâncene naturale."),
+        "chapters": [
+            (0, "Ce înseamnă «natural» pentru tine"),
+            (6, "Doar stilizare sau și culoare?"),
+            (10, "Cele trei întrebări de la început"),
+            (20, "Cum exersăm consultația la curs"),
+        ],
+        "sections": [
+            ("Unde pui prima dată creionul?", [
+                "Imaginează-ți că e dimineață și mai ai două minute până pleci. Te uiți în oglindă, iei creionul și faci două liniuțe. Unde le-ai făcut?",
+                "Dacă mi-ai arătat capătul sprâncenei, ne uităm la el din față și din profil. Pieptăn ultimele fire ca să vedem dacă ajung până unde duci tu creionul. Uneori sunt acolo, doar că se așază în jos.",
+                "Acum uită-te la începutul sprâncenei. Dacă acolo îți place să vezi pielea printre fire, spune-mi. Putem lăsa începutul așa și să lucrăm doar la coadă.",
+            ]),
+            ("Trei feluri de a spune „le vreau naturale”", [
+                "Îmi place cum arată imediat după ce le pieptăn. Atunci arată-mi cum le așezi tu. Dacă îți plac și forma, și culoarea, îți arăt ce fire aș curăța de sub arc. Putem să ne oprim la pensat.",
+                "Vreau să se vadă coada și când mă demachiez. Arată-mi cu degetul unde se termină acum și până unde o desenezi. Dacă acolo ai fire foarte deschise, putem discuta despre vopsirea lor. Dacă lipsește o porțiune, îți arăt ce putem completa pe piele și ce se va estompa mai repede.",
+                "Îmi place culoarea, dar șterg mereu din contur. Unde treci cu periuța la final? Dacă ștergi linia de lângă nas, știu că vrei să rămână vizibile firele de la început. Dacă ștergi sub arc, verificăm împreună cât de pronunțată vrei linia de jos.",
+            ]),
+            ("Cum îmi descrii ce îți dorești?", [
+                "Poți începe cu o singură preferință. De exemplu, „Vreau să păstrez grosimea, mai ales spre coadă.” Restul îl discutăm în oglindă, la atelier.",
+            ]),
+        ],
+        "preferences": [
+            ("Ce vrei să păstrăm?", [
+                ("Grosimea", "Vreau să păstrăm grosimea de acum."),
+                ("Culoarea mea", "Îmi place culoarea mea și vreau să o păstrez."),
+                ("Firele de la început", "Vreau să se vadă firele de la începutul sprâncenelor."),
+                ("Forma arcului", "Îmi place forma arcului și aș păstra-o."),
+            ]),
+            ("Ce ai schimba?", [
+                ("Doar puful de sub arc", "Aș vrea să curățăm doar puful de sub arc."),
+                ("O coadă mai vizibilă", "Aș vrea să se vadă mai bine coada."),
+                ("Un contur mai discret", "Mi-ar plăcea un contur mai discret."),
+                ("Un gol între fire", "Aș vrea să vedem cum putem completa un gol între fire."),
+            ]),
+            ("Cum le porți de obicei?", [
+                ("Fără machiaj", "De obicei nu îmi machiez sprâncenele."),
+                ("Le pieptăn cu gel", "Dimineața le pieptăn cu gel."),
+                ("Creion doar la coadă", "Folosesc creion doar la coadă."),
+                ("Le conturez zilnic", "Îmi conturez sprâncenele în fiecare zi."),
+            ]),
+        ],
+        "faqs": [
+            ("Vin la programare cu sprâncenele machiate?", "Dacă le desenezi zilnic, mi-ar plăcea să văd cum le porți. Poți veni cu ele machiate sau poți face o fotografie înainte să te demachiezi. Le privim apoi și fără produs."),
+            ("Pot să cer să văd forma înainte de pensat?", "Da. Îți arăt în oglindă până unde aș curăța conturul. Dacă vrei să păstrăm mai mult din grosime sau din lungimea cozii, atunci e momentul să îmi spui."),
+            ("Ce aleg la programare dacă încă nu știu dacă vreau vopsire?", "Spune-mi că încă te gândești. Pentru stilizare și pensat rezerv 45 de minute, iar pentru stilizare cu vopsire, o oră. Stabilim cât timp să păstrăm pentru tine înainte să confirmăm programarea."),
+        ],
+        "request": "Bună, Adela! Îmi doresc sprâncene cu aspect natural. Ce îmi recomanzi și când ai un loc liber în Pitești?",
+        "related": ["fotografia-de-inspiratie-forma-sprancenelor", "sprancene-prea-subtiri-dupa-pensat", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+    },
+    {
         "slug": "cum-tii-penseta-la-pensat",
         "tag": "Tehnica pensatului",
         "title": "Cum ții penseta ca să nu-ți scape firul?",
@@ -696,7 +760,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Am o fotografie cu forma care îmi place. Pot să ți-o trimit înainte să alegem o programare?",
-        "related": ["sprancene-prea-subtiri-dupa-pensat", "cum-alegi-creionul-pentru-sprancene", "se-tund-sprancenele-dese"],
+        "related": ["cum-ceri-sprancene-naturale-la-salon", "sprancene-prea-subtiri-dupa-pensat", "cum-alegi-creionul-pentru-sprancene"],
     },
     {
         "slug": "cum-alegi-creionul-pentru-sprancene",
@@ -933,7 +997,7 @@ BLOG_POSTS = [
         ],
         "offer": "vopsire",
         "request": "Bună, Adela! Mă interesează stilizarea cu vopsire. Cât costă și când ai un loc liber?",
-        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "cum-alegi-creionul-pentru-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "cum-ceri-sprancene-naturale-la-salon", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "ingrijire-dupa-laminare-sprancene-cat-tine-efectul",

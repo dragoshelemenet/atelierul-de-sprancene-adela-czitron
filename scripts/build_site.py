@@ -191,6 +191,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+NATURAL_SLUG = "cum-ceri-sprancene-naturale-la-salon"
 TWEEZERS_SLUG = "cum-tii-penseta-la-pensat"
 TECHNIQUE_SLUG = "greseli-vopsire-sprancene"
 WAX_SLUG = "pensat-cu-ceara-sau-cu-ata"
@@ -439,6 +440,8 @@ def render_shell(
 
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
+    if post.get("preferences"):
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
     if post.get("slug") == MASCARA_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/rimel.css?v=1">'
     if post.get("slug") == PENSAT_SLUG:
@@ -1163,7 +1166,7 @@ def build_servicii():
       <details class="clean-acc" open>
         <summary>1. Analiza fizionomiei cu ochii deschiși înainte de orice pensat</summary>
         <div class="acc-body">
-          <p>Nu începem niciodată direct pe patul cosmetic fără să vedem cum se mișcă sprâncenele tale când vorbești și privești înainte. Așa identificăm asimetriile de mimică și stabilim împreună cât de naturală sau definită vrei să fie nuanța finală.</p>
+          <p>Nu începem niciodată direct pe patul cosmetic fără să vedem cum se mișcă sprâncenele tale când vorbești și privești înainte. Așa identificăm asimetriile de mimică. Dacă îți dorești un aspect natural, <a href="../blog/{NATURAL_SLUG}/">uite ce mă ajută să știu înainte de pensat</a>.</p>
           <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Când aleg ceara și când folosesc ața la pensat? →</a></p>
         </div>
       </details>
@@ -1893,7 +1896,23 @@ def render_choice_study(post, slug, film):
     treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
     lesson = post["slug"] in LESSON_SLUGS
     video_width, video_height = post.get("video_size", (720, 1280))
-    chapters = price_link = exercise = jump = ""
+    chapters = price_link = exercise = jump = preferences = draft = ""
+    if post.get("preferences"):
+        jump = '<a class="preference-jump" href="#mesaj-programare" hidden>Pregătește mesajul pentru programare ↓</a>'
+        fields = []
+        for label, answers in post["preferences"]:
+            options = "".join(f'<option value="{esc(value)}">{esc(text)}</option>' for text, value in answers)
+            fields.append(f'<label>{esc(label)}<select><option value="">Discutăm la atelier</option>{options}</select></label>')
+        preferences = f"""<fieldset id="mesaj-programare" hidden>
+          <legend>Alege ce ți se potrivește</legend>
+          {"".join(fields)}
+          <button type="button">Șterge alegerile</button>
+        </fieldset>"""
+        opening, question = post["request"].rsplit(". ", 1)
+        draft = f"""<div class="preference-preview" hidden>
+          <output aria-live="polite" data-intro="{esc(opening)}." data-question="{esc(question)}">{esc(post['request'])}</output>
+          <small>Poți modifica mesajul în WhatsApp înainte să îl trimiți.</small>
+        </div><script src="../../assets/natural.js?v=1" defer></script>"""
     if post.get("practice"):
         prompt, options = post["practice"]
         answers = "".join(
@@ -2050,10 +2069,10 @@ def render_choice_study(post, slug, film):
     <div class="container">
       <div>
         <h2>{esc(message[0])}</h2>
-        <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, Pitești ↗</a>{price_link}
+        <a href="../../cum-ajung/">Str. Ana Ipătescu nr. 2, Pitești ↗</a>{price_link}{preferences}
       </div>
       <div>
-        {paragraphs(message)}
+        {paragraphs(message)}{draft}
         <a class="btn btn-primary" data-booking href="{esc(whatsapp(post['request']))}" target="_blank" rel="noopener noreferrer">Scrie-mi pe WhatsApp ↗</a>
       </div>
     </div>
