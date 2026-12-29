@@ -396,7 +396,7 @@ def render_shell(
         "laminare-gene-korean-pitesti/": "Bună, Adela! Ce locuri ai disponibile pentru Korean Lash Lift?",
     }.get(slug_path, "Bună, Adela! Aș dori o programare sau detalii despre cursuri în Pitești.")
     wa_programare = whatsapp(message)
-    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=2">' if slug_path == f"blog/{BROW_SLUG}/" else ""
+    guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if slug_path == f"blog/{BROW_SLUG}/" else ""
 
     return f"""<!doctype html>
 <html lang="ro">
@@ -1759,6 +1759,10 @@ def build_recenzii():
 # ==============================================================================
 # 9. BLOG HUB (/blog/) & BLOG ARTICLES (/blog/<slug>/)
 # ==============================================================================
+BROW_FILM = "assets/video/tuns-sprancene-adela"
+BROW_FILM_TITLE = "De ce nu tund de obicei sprâncenele dese"
+
+
 def build_brow_guide(post, slug):
     image = MANIFEST[post["hero_img"]]["1200w"]
     article = {
@@ -1768,6 +1772,15 @@ def build_brow_guide(post, slug):
         "datePublished": post["date"], "dateModified": modified(slug),
         "author": {"@id": f"{SITE_URL}#adela-czitron"},
         "publisher": {"@id": f"{SITE_URL}#salon"},
+        "video": {
+            "@type": "VideoObject", "@id": f"{SITE_URL}{slug}#forfecuta",
+            "name": BROW_FILM_TITLE, "inLanguage": "ro",
+            "description": "Îți explic de ce păstrez lungimea firelor și când aleg să scurtez doar câteva dintre ele.",
+            "thumbnailUrl": f"{SITE_URL}{BROW_FILM}.jpg",
+            "contentUrl": f"{SITE_URL}{BROW_FILM}.mp4",
+            "duration": "PT46S", "uploadDate": "2025-06-18",
+            "creator": {"@id": f"{SITE_URL}#adela-czitron"},
+        },
         "mainEntityOfPage": f"{SITE_URL}{slug}",
     }
     graph = build_json_ld(slug, post["meta_title"], post["meta_desc"],
@@ -1846,7 +1859,10 @@ def render_brow_study(post, slug):
 
   <div class="container">
     <section class="study-brush">
-      {render_img('procedura-laminare-pieptanare-fire', 'Firele sprâncenei așezate cu periuța în atelier', slug, sizes='(max-width: 700px) 92vw, 380px')}
+      <video id="forfecuta" width="720" height="1280" controls playsinline preload="none"
+             poster="../../{BROW_FILM}.jpg" src="../../{BROW_FILM}.mp4" aria-label="{esc(BROW_FILM_TITLE)}">
+        <a href="../../{BROW_FILM}.mp4">{esc(BROW_FILM_TITLE)}</a>
+      </video>
       <div>
         <h2>{esc(intro[0])}</h2>
         {intro_paragraphs}
