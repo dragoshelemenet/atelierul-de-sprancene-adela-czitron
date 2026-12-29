@@ -232,6 +232,41 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "rimel-dupa-laminarea-genelor",
+        "tag": "Îngrijirea genelor",
+        "title": "Când pot folosi rimel după laminarea genelor?",
+        "meta_title": "Rimel după laminarea genelor. Când îl aplici? | Adela Czitron",
+        "meta_desc": "Îți recomand să lași 24 de ore între laminarea genelor și rimel. Calculează când te poți machia sau când să programezi ședința înainte de un eveniment.",
+        "hero_img": "korean-lash-lift-dupa-ochi-caprui",
+        "date": "2026-12-29",
+        "read_min": "2 min",
+        "excerpt": "Termini laminarea vineri la ora 17 și ai machiaj sâmbătă dimineață. Au trecut doar 17 ore dacă te machiezi la zece. Cum îți alegi programarea?",
+        "quick_answer": "Da, poți folosi rimel a doua zi. Eu îți recomand să lași să treacă 24 de ore de la finalul ședinței. Dacă terminăm vineri la ora 17, poți aplica rimel sâmbătă de la ora 17.",
+        "film": ("assets/video/rimel-dupa-laminare", "PT18S", "2026-12-14", "Adela Czitron răspunde la întrebarea despre rimel după laminarea genelor și explică ce recomandă pentru îngrijirea de acasă."),
+        "sections": [
+            ("La ce oră te machiezi?", [
+                "Când îmi scrii că ai nuntă sâmbătă, asta te întreb prima dată. Poate petrecerea începe la șapte seara, dar la zece dimineața ești deja pe scaun la machiaj.",
+                "Ca să folosești rimel sâmbătă la zece, ar trebui să terminăm laminarea cel târziu vineri la zece. Ședința durează o oră și jumătate, așa că ți-aș propune să ne vedem joi.",
+            ]),
+            ("Ce faci după prima zi", [
+                "Folosesc rimel doar ca să îmi ridic genele. Uită-te întâi în oglindă, cu ochii deschiși, așa cum te uiți când te machiezi. Dacă îți place deja curbura, poți lăsa genele așa. Dacă vrei mai multă culoare, poți adăuga rimel.",
+                "Rimelul meu rezistă la apă. Spune-mi cum îl îndepărtezi de obicei. Dacă trebuie să freci mult sau să tragi de gene, arată-mi produsul la programare și discutăm ce poți folosi pentru demachiere.",
+                "Vreau să știu cum îmi îngrijesc genele acasă. După laminare, eu recomand să hidratezi genele de două ori pe săptămână. La finalul ședinței îți arăt cum să folosești produsul de îngrijire pe care ți-l recomand.",
+            ]),
+            ("Ai deja ora pentru machiaj?", [
+                "Scrie-mi ziua și ora la care începi machiajul. Dacă ai și o probă înainte de eveniment, spune-mi când e prima întâlnire la care vrei să folosești rimel.",
+                "Îți trimit variantele de programare pe care le am în atelierul din Pitești.",
+            ]),
+        ],
+        "faqs": [
+            ("Cele 24 de ore se calculează de când ajung la salon?", "Încep să le număr de când terminăm. De exemplu, dacă vii la ora 14 și terminăm la 15 și jumătate, ia ca reper ora 15 și jumătate."),
+            ("Dacă genele sunt deja vopsite, mai am nevoie de rimel?", "Depinde ce îți place să vezi în oglindă. Vopsirea dă culoare firelor. Dacă îți place cum se văd așa, poți sări peste rimel."),
+            ("Dacă am făcut laminarea în alt salon?", "Întreabă persoana care ți-a făcut laminarea ce îți recomandă pentru produsele folosite. Intervalul de aici este cel pe care îl recomand eu clientelor mele."),
+        ],
+        "request": "Bună, Adela! Mă interesează o laminare de gene înainte de un eveniment. Aș vrea să am timp și pentru rimel. Îți pot trimite ziua și ora machiajului ca să alegem programarea?",
+        "related": ["laminare-gene-coreeana-korean-lash-lift-ghid", "ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "cat-tine-vopseaua-pe-sprancene"],
+    },
+    {
         "slug": "sprancene-prea-subtiri-dupa-pensat",
         "tag": "Stilizare și pensat",
         "title": "Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri?",
@@ -624,7 +659,7 @@ BLOG_POSTS = [
         ],
         "offer": "gene",
         "request": "Bună, Adela! Mă interesează Korean Lash Lift. Cât costă și când ai un loc liber în Pitești?",
-        "related": ["ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1", "fotografia-de-inspiratie-forma-sprancenelor"],
+        "related": ["rimel-dupa-laminarea-genelor", "ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
     },
     {
         "slug": "corectarea-asimetriei-sprancenelor-tonare-vopsire",

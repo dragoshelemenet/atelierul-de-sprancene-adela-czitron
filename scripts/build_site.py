@@ -187,6 +187,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+MASCARA_SLUG = "rimel-dupa-laminarea-genelor"
 PENSAT_SLUG = "sprancene-prea-subtiri-dupa-pensat"
 TINT_SLUG = "cat-tine-vopseaua-pe-sprancene"
 CHOICE_SLUG = "laminare-sau-stilizare-sprancene"
@@ -431,6 +432,8 @@ def render_shell(
 
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
+    if post.get("slug") == MASCARA_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/rimel.css?v=1">'
     if post.get("slug") == PENSAT_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/pensat.css?v=1">'
     if post.get("slug") == TINT_SLUG:
@@ -628,6 +631,8 @@ def render_treatment(treatment):
     if key in ("tonare", "vopsire"):
         page += "#tonare-vopsit"
     detail = esc(description)
+    if key == "gene":
+        detail += f' <a href="../blog/{MASCARA_SLUG}/">Când poți folosi rimel după laminare?</a>'
     if key == "stilizare":
         detail += f' <a href="../blog/{PENSAT_SLUG}/">Cum păstrăm grosimea la pensat?</a>'
     if key == "vopsire":
@@ -1490,7 +1495,7 @@ def build_korean_lash():
 
     <div class="article-shell article-prose" id="rimel-dupa-laminare">
       <h2>Pot folosi rimel după laminarea genelor?</h2>
-      <p>În primele 24 de ore după ședință îți recomand să lași genele fără rimel. Dacă ai un eveniment sâmbătă seara și știi că vrei să te machiezi, spune-mi când îmi scrii pentru programare. E mai simplu să alegem de la început o zi care îți lasă timp până la eveniment.</p>
+      <p>În primele 24 de ore după ședință îți recomand să lași genele fără rimel. Ai deja o programare la machiaj? <a href="../blog/{MASCARA_SLUG}/#ora-machiajului">Calculează când ar trebui să terminăm laminarea</a>.</p>
       <p>După prima zi, urmează indicațiile primite la ședință. Dacă folosești un rimel rezistent la apă care se demachiază greu, întreabă-mă cum îl poți îndepărta fără să tragi de fire.</p>
     </div>
     <div class="gallery-grid" style="margin-top:32px">
@@ -1851,6 +1856,24 @@ def render_pensat_map(post, slug):
         </figure>"""
 
 
+def render_lash_clock():
+    return """<div class="lash-clock" id="ora-machiajului" hidden>
+      <fieldset>
+        <legend>Calculează cele 24 de ore</legend>
+        <div class="lash-modes">
+          <label><input type="radio" name="reper" value="makeup" checked><span>Am un eveniment</span></label>
+          <label><input type="radio" name="reper" value="done"><span>Am făcut laminarea</span></label>
+        </div>
+        <div class="lash-fields">
+          <label>Data <input type="date" id="lash-day" required></label>
+          <label><span id="lash-label">Ora machiajului</span><input type="time" id="lash-time" required></label>
+        </div>
+        <output for="lash-day lash-time" aria-live="polite"></output>
+        <small>Ora României · Calcul orientativ, fără rezervare.</small>
+      </fieldset>
+    </div><script src="../../assets/rimel.js?v=1" defer></script>"""
+
+
 def render_choice_study(post, slug, film):
     case, signs, message = post["sections"]
     def paragraphs(section):
@@ -1858,7 +1881,7 @@ def render_choice_study(post, slug, film):
 
     treatments = {key: (name, duration, f"../../servicii/#{key}") for key, name, duration, *_ in TREATMENTS}
     lesson = post["slug"] in LESSON_SLUGS
-    chapters = price_link = exercise = ""
+    chapters = price_link = exercise = jump = ""
     if post.get("exercise"):
         prompt, label, solution = post["exercise"]
         exercise = f"""<aside class="lesson-exercise">
@@ -1887,6 +1910,16 @@ def render_choice_study(post, slug, film):
           {"".join(buttons)}
         </div><script src="../../assets/prima-zi.js?v=1" defer></script>"""
         links = [None] * len(signs[1])
+    elif post["slug"] == MASCARA_SLUG:
+        intro = f"""<figure class="choice-photo lash-photo">
+          {render_img(post["hero_img"], "Gene naturale după laminare coreeană în atelierul din Pitești", slug, priority=True, sizes="(max-width: 480px) 90vw, 440px")}
+          <figcaption>Gene naturale după Korean Lash Lift · Pitești</figcaption>
+        </figure>"""
+        jump = '<a class="lash-jump" href="#ora-machiajului" hidden>Calculează ora potrivită ↓</a>'
+        chapters = render_lash_clock()
+        links = [("Vezi curbura din profil", "", "../laminare-gene-coreeana-korean-lash-lift-ghid/"),
+                 ("Îngrijirea după laminare", "", "../../laminare-gene-korean-pitesti/#rimel-dupa-laminare"),
+                 treatments["gene"]]
     elif post["slug"] == PENSAT_SLUG:
         intro = render_pensat_map(post, slug)
         links = [("Cum completezi coada", "", "../cum-alegi-creionul-pentru-sprancene/"),
@@ -1947,7 +1980,7 @@ def render_choice_study(post, slug, film):
             <div><a href="../../despre-adela/">Adela Czitron</a>
               <small><time datetime="{post['date']}">{byline}</time> · {post['read_min']}</small>
             </div>
-          </div>
+          </div>{jump}
         </div>
         {intro}
       </div>
