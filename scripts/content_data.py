@@ -232,6 +232,56 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "prima-clienta-dupa-cursul-de-sprancene",
+        "tag": "După curs",
+        "title": "Cum mă descurc singură cu prima clientă după cursul de sprâncene?",
+        "meta_title": "Prima clientă după cursul de sprâncene | Adela Czitron",
+        "meta_desc": "La prima mea clientă îmi tremura penseta. Îți las patru repere pentru prima programare, de la discuția în oglindă până la verificarea formei.",
+        "hero_img": "adela-czitron-zambet-atelier",
+        "hero_alt": "Adela Czitron, trainer de stilizare a sprâncenelor în Pitești",
+        "hero_caption": "Adela Czitron · Cursuri individuale în Pitești",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Ai măsurat, ai trasat forma și tocmai ai văzut un fir pe care nu știi dacă să-l iei. Ce faci când eu nu mai sunt lângă tine?",
+        "quick_answer": "La prima mea clientă îmi tremura penseta și repetam în gând tot ce învățasem. Știi ce îmi amintesc cel mai bine de la programarea aceea? Cum a zâmbit când s-a văzut în oglindă. De acolo aș începe și cu tine. Dă-i oglinda înainte să iei penseta și întreab-o ce îi place la sprâncenele ei.",
+        "film": ("assets/video/prima-clienta", "PT29S", "2026-10-17", "De ce lucrăm pe modele diferite la cursul de stilizare din Pitești și cum treci de la măsurători la alegerea formei și a culorii pentru fiecare clientă."),
+        "chapters": [
+            (0, "Când rămâi singură cu clienta"),
+            (6, "De ce lucrăm pe modele diferite"),
+            (10, "Asimetriile, desenul și culoarea"),
+            (19, "Ce schimbi de la o clientă la alta"),
+        ],
+        "sections": [
+            ("„Pe ăsta îl iau?”", [
+                "Hai să zicem că ai trasat forma și vezi un fir care iese puțin sub linia de jos. La curs te-ai întoarce spre mine și mi-ai arăta firul cu vârful pensetei.",
+                "Uite ce te-aș întreba eu. Unde începe firul și unde se termină? Piaptănă-l în direcția în care crește. Acoperă-l o clipă cu un creion deschis la culoare și uită-te din nou la sprânceană, de la puțină distanță.",
+                "Dacă acum vezi un gol sub arc, ai aflat ce făcea acolo firul pe care voiai să-l iei. Eu l-aș păstra. Tocmai de asta lucrăm pe mai multe modele. Vreau să-mi poți arăta singură, pe următorul model, ce se schimbă dacă lipsește un fir.",
+            ]),
+            ("Ce întrebi când clienta îți spune „fă-le cum crezi tu”", [
+                "Ce îți place la ele acum? Las-o să-ți arate în oglindă. Poate îți spune că îi place tocmai grosimea de la începutul sprâncenei. Acum știi ce vrea să păstrezi.",
+                "Unde folosești creionul dimineața? Dacă îți arată doar coada din dreapta, uită-te la ambele cozi înainte să scurtezi ceva. Poate că tocmai acolo încearcă de câteva luni să câștige puțină lungime.",
+                "Cum ți se pare forma pe care am desenat-o? Dă-i oglinda cât încă poți șterge și muta linia. Dacă îți spune că arcul pare prea ridicat, arată-i ce ai schimba și priviți din nou ambele sprâncene.",
+            ]),
+            ("Ce poți să-mi scrii după curs", [
+                "Dacă te-ai blocat la o sprânceană, spune-mi unde. De exemplu, „Adela, la coada din dreapta am două fire sub desen. Când le acopăr, coada pare mai scurtă. De unde să reiau măsurătoarea?”",
+                "La cursul individual de bază din Pitești lucrăm pe două modele în prima zi și pe alte două în ziua a doua. Îți poți nota în suportul de curs ce ai decis să păstrezi la fiecare și de ce.",
+            ]),
+        ],
+        "checklist": [
+            "Am întrebat ce vrea să păstreze.",
+            "Mi-a arătat ce completează acasă.",
+            "Am verificat ce fire acoperă golurile.",
+            "Am privit împreună forma în oglindă înainte de pensat.",
+        ],
+        "faqs": [
+            ("Ce fac dacă o sprânceană pare mai sus după ce am trasat forma?", "Lasă penseta pe masă. Roagă clienta să privească drept înainte, cu fruntea relaxată. Uită-te din nou la punctele pe care le-ai marcat și la diferența pe care ai observat-o înainte de desen. Dacă e nevoie, refă linia."),
+            ("Dacă nu sunt sigură de un fir, îl pot lăsa?", "Da. Piaptănă sprânceana, uită-te la ea din față și arată-i și clientei zona. Un fir pe care l-ai păstrat îl mai poți verifica la final."),
+            ("Cum exersez acasă până la prima programare?", "Ia două dintre desenele pe care ai lucrat la curs. Acoperă explicațiile și încearcă să spui cu voce tare ce ai păstra la fiecare sprânceană. Dacă la una dintre ele te oprești, notează exact unde și scrie-mi."),
+        ],
+        "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să învăț cum verific forma înainte de pensat și cum lucrez singură cu prima clientă. Ce date ai disponibile?",
+        "related": ["prima-zi-curs-sprancene", "brow-mapping-inainte-de-pensat", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+    },
+    {
         "slug": "vopsea-lichida-sau-crema-pentru-sprancene",
         "tag": "Vopsirea sprâncenelor",
         "title": "Vopsea lichidă sau cremă pentru sprâncene?",
@@ -843,7 +893,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "brow-mapping-inainte-de-pensat", "cum-tii-penseta-la-pensat"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "brow-mapping-inainte-de-pensat", "prima-clienta-dupa-cursul-de-sprancene"],
     },
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",
@@ -1192,7 +1242,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "directia-firelor-la-laminarea-sprancenelor"],
+        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "prima-clienta-dupa-cursul-de-sprancene"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",

@@ -18,7 +18,7 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
-for frame in ("vopsea-lichida-crema", "aplicare-vopsea"):
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare"):
     MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
 
 MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
@@ -195,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+CLIENT_SLUG = "prima-clienta-dupa-cursul-de-sprancene"
 TEXTURE_SLUG = "vopsea-lichida-sau-crema-pentru-sprancene"
 ARC_SLUG = "sprancene-cu-arc-prea-ascutit"
 MARKER_SLUG = "cum-desenezi-fire-cu-markerul-de-sprancene"
@@ -228,6 +229,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    CLIENT_SLUG: ("prima-clienta-trasare", 43, 125),
     TEXTURE_SLUG: ("vopsea-lichida-crema", 29.8, 114),
     MARKER_SLUG: (None, 24.5, 100),
     DIRECTION_SLUG: (None, 44, 107),
@@ -275,7 +277,9 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
-    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", "blog/ziua-a-doua-curs-vopsire-sprancene/"}:
+    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/",
+                "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
+                "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/"}:
         return "2026-12-30"
     return "2026-12-29" if slug in UPDATED else POST_DATES.get(slug, BRAND["date_published"])
 
@@ -505,6 +509,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/natural.css?v=1">'
+    if post.get("checklist"):
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-clienta.css?v=1">'
     if post.get("slug") == ARC_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/arc.css?v=1">'
     if post.get("slug") == MARKER_SLUG:
@@ -1715,6 +1721,7 @@ def build_cursuri():
         <summary>Ce exersezi înainte să vină prima ta clientă</summary>
         <p>Încearcă să explici de ce ai păstrat un anumit fir. Dacă răspunsul e doar „așa era pe fișă”, întoarce-te la fotografia de la început și verifică ce se întâmplă cu linia de jos când îl acoperi cu creionul.</p>
         <p>Înainte să alegi culoarea, întreabă clienta cum își poartă sprâncenele într-o zi obișnuită. Una e să completeze puțin coada cu un creion și alta e să traseze tot conturul. La final, arată-i în oglindă ce ai schimbat și ce ai lăsat să crească.</p>
+        <p><a class="section-side-link" href="../blog/{CLIENT_SLUG}/#fisa">Fișa pentru prima clientă →</a></p>
         <p><a href="#curs-baza">Vezi prețul și programa cursului de bază</a></p>
       </details>
     </div>
@@ -2052,6 +2059,19 @@ def render_choice_study(post, slug, film):
     elif post["slug"] == MAPPING_SLUG:
         jump = '<a class="mapping-jump" href="#exercitiu">Încearcă pe desen ↓</a>'
         exercise = Path(__file__).with_name("mapping.html.inc").read_text(encoding="utf-8")
+    elif post.get("checklist"):
+        jump = '<a class="client-jump" href="#fisa">Deschide fișa pentru prima clientă ↓</a>'
+        checks = "".join(
+            f'<label><input type="checkbox"><span>{esc(item)}</span></label>'
+            for item in post["checklist"]
+        )
+        exercise = f"""<form id="fisa" class="client-sheet" autocomplete="off">
+          <fieldset>
+            <legend>Fișa mea înainte de pensat</legend>
+            {checks}
+          </fieldset>
+          <button type="reset">Șterge bifele</button>
+        </form>"""
     elif post.get("practice"):
         prompt, options = post["practice"]
         answers = "".join(
