@@ -18,6 +18,11 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea"):
+    MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
+
+MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
+
 STUDIO_CARD = "assets/brand/adela-atelier-v2.jpg"
 JOURNAL_CARD = "assets/brand/adela-jurnal-v2.jpg"
 
@@ -86,7 +91,8 @@ def render_img(
     if "760w" not in item:
         frame = item["1200w"]
         load = 'fetchpriority="high"' if priority else 'loading="lazy"'
-        return f'<img src="{p}{frame["file"]}" width="{frame["w"]}" height="{frame["h"]}" {alt_attr} {load} decoding="async">'
+        position = f' style="object-position:50% {frame["focus_y"]}%"' if "focus_y" in frame else ""
+        return f'<img src="{p}{frame["file"]}" width="{frame["w"]}" height="{frame["h"]}" {alt_attr} {load} decoding="async"{position}>'
     s760 = item["760w"]
     s1200 = item["1200w"]
     v = "?v=6"
@@ -189,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+TEXTURE_SLUG = "vopsea-lichida-sau-crema-pentru-sprancene"
 ARC_SLUG = "sprancene-cu-arc-prea-ascutit"
 MARKER_SLUG = "cum-desenezi-fire-cu-markerul-de-sprancene"
 DIRECTION_SLUG = "directia-firelor-la-laminarea-sprancenelor"
@@ -221,6 +228,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    TEXTURE_SLUG: ("vopsea-lichida-crema", 29.8, 114),
     MARKER_SLUG: (None, 24.5, 100),
     DIRECTION_SLUG: (None, 44, 107),
     MAPPING_SLUG: (None, 42, 100),
@@ -267,6 +275,8 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
+    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", "blog/ziua-a-doua-curs-vopsire-sprancene/"}:
+        return "2026-12-30"
     return "2026-12-29" if slug in UPDATED else POST_DATES.get(slug, BRAND["date_published"])
 
 
@@ -1700,6 +1710,7 @@ def build_cursuri():
       <p><a class="section-side-link" href="../blog/prima-zi-curs-sprancene/">Ziua 1 · Ce fire păstrăm →</a></p>
       <p><a class="section-side-link" href="../blog/{TWEEZERS_SLUG}/">Practică · Cum ții penseta →</a></p>
       <p><a class="section-side-link" href="../blog/ziua-a-doua-curs-vopsire-sprancene/">Ziua 2 · Cum alegem vopseaua →</a></p>
+      <p><a class="section-side-link" href="../blog/{TEXTURE_SLUG}/#exercitiu">Exercițiu · Ce alegi pentru ten mixt? →</a></p>
       <details class="offer">
         <summary>Ce exersezi înainte să vină prima ta clientă</summary>
         <p>Încearcă să explici de ce ai păstrat un anumit fir. Dacă răspunsul e doar „așa era pe fișă”, întoarce-te la fotografia de la început și verifică ce se întâmplă cu linia de jos când îl acoperi cu creionul.</p>

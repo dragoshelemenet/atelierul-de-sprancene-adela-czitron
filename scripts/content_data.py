@@ -232,6 +232,57 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "vopsea-lichida-sau-crema-pentru-sprancene",
+        "tag": "Vopsirea sprâncenelor",
+        "title": "Vopsea lichidă sau cremă pentru sprâncene?",
+        "meta_title": "Vopsea lichidă sau cremă pentru sprâncene? | Adela Czitron",
+        "meta_desc": "Pe ten mixt pot folosi ambele texturi. Îți arăt cum aleg vopseaua după pielea de sub fire și tipul firului, cu un exercițiu pentru cursante.",
+        "hero_img": "aplicare-vopsea",
+        "hero_alt": "Aplicarea vopselei cu o pensulă fină la coada sprâncenei, în atelierul din Pitești",
+        "hero_caption": "Uită-te câtă piele se vede printre fire, de la începutul sprâncenei până la coadă.",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Două cliente îți spun că au tenul mixt. Cum se face că pentru una alegi vopseaua lichidă, iar pentru cealaltă, crema?",
+        "quick_answer": "Pe piele grasă, cu fire groase, aleg de obicei vopseaua lichidă. Pe piele uscată, cu fire poroase, mă îndrept spre cea cremă. Iar dacă îmi spui că ai tenul mixt, vreau să văd cum e pielea chiar sub sprâncene și cum sunt firele tale.",
+        "film": ("assets/video/vopsea-lichida-crema", "PT25S", "2026-11-29", "Cum aleg între două vopsele de sprâncene în funcție de piele și de tipul firului. Compar textura lichidă cu cea cremă și îți arăt aplicarea pe sprânceană."),
+        "chapters": [
+            (0, "De unde încep alegerea"),
+            (6, "Când aleg vopseaua lichidă"),
+            (13, "Când aleg vopseaua cremă"),
+        ],
+        "sections": [
+            ("Ce verific dacă îmi spui că ai ten mixt?", [
+                "Pe ten mixt pot lucra cu oricare dintre cele două. Hai să facem un exercițiu. Lasă puțin vopselele pe masă și pieptănă sprânceana modelului.",
+                "Desparte firele acolo unde sprânceana e mai deasă. Cum arată pielea dedesubt? Acum uită-te la un singur fir. Când le vezi pe toate suprapuse, e ușor să spui că ai în față o sprânceană cu fir gros. S-ar putea să ai doar multe fire fine.",
+                "Dintre cele două vopsele pe care ți le arăt aici, cea lichidă are mai puțini emolienți, iar cea cremă are mai mulți. De asta, când am în față un fir poros și pielea e uscată, aleg a doua variantă.",
+            ]),
+            ("Cum aș alege în două situații diferite", [
+                "Prima clientă are fire groase. Să presupunem că are ten mixt, iar între fire pielea e grasă. Aș alege formula lichidă. Înainte să încep, o întreb dacă își dorește să se vadă culoare și pe piele sau dacă îi place să se distingă fiecare fir.",
+                "A doua clientă are fire poroase. Are tot ten mixt. Îmi spune că îi lucește fruntea, dar sub sprâncene pielea e uscată. Aici aș lua vopseaua cremă.",
+                "Nuanța o aleg separat. Să zicem că amândouă îmi cer un șaten deschis. Acum mă uit de la ce culoare pornesc la fiecare. Pot să aleg textura potrivită și totuși să obțin un șaten prea închis dacă trec peste culoarea pe care o are deja firul.",
+            ]),
+            ("Vrei să compari texturile la curs?", [
+                "În ziua a doua a cursului de bază din Pitești lucrăm pe două modele. Înainte să-ți spun ce aș alege eu, te întreb ce ai observat la fiecare și ce vopsea ai lua de pe masă.",
+                "Dacă ai deja o vopsea cu care lucrezi și te încurcă felul în care se întinde, scrie-mi unde îți fuge culoarea când ridici pensula.",
+            ]),
+        ],
+        "practice": (
+            "Clienta are ten mixt și sprâncene dese. Ce faci înainte să deschizi vopseaua?",
+            [
+                ("Aleg lichidă, pentru că are sprâncene dese.", "Multe fire fine, suprapuse, pot da aceeași impresie. Desparte-le cu periuța și uită-te cât de gros e unul singur. Ce observi pe pielea dintre ele?"),
+                ("Despart firele și mă uit la pielea de dedesubt.", "Exact. Dacă aici pielea e uscată și firul poros, aș alege crema. Pentru piele grasă și fir gros, aș lua vopseaua lichidă."),
+                ("Aleg cremă, pentru că vrea un rezultat discret.", "Întreab-o ce înseamnă discret pentru ea. Poate îi place culoarea de acum și vrea doar să umple un gol. Mai ai de verificat pielea și firul înainte să alegi textura."),
+            ],
+        ),
+        "faqs": [
+            ("Vopseaua lichidă iese mai închisă decât cea cremă?", "Doar din textură nu îți pot spune cât de închise vor ieși sprâncenele. Mă uit la culoarea pe care o ai acum și la nuanța pe care ai vrea să o porți."),
+            ("Dacă am ten mixt, cum știu ce vopsea să cer la salon?", "Spune-mi mai bine ce ți-a plăcut la ultima vopsire și ce ai fi șters când ai ajuns acasă. Aleg eu textura după ce mă uit la sprâncenele tale."),
+            ("Cum compar la curs două vopsele care se întind diferit?", "Pe piele artificială, trasează câte o coadă de sprânceană cu fiecare. Folosește același tip de pensulă și încearcă să păstrezi aceeași presiune. Compară vârfurile celor două linii acolo unde ai ridicat pensula."),
+        ],
+        "request": "Bună, Adela! Mă interesează cursul de bază din Pitești. Aș vrea să exersez alegerea între vopsea lichidă și cremă pe modele diferite. Când ai două zile disponibile?",
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "greseli-vopsire-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+    },
+    {
         "slug": "sprancene-cu-arc-prea-ascutit",
         "tag": "Corecția formei",
         "title": "Cum corectez sprâncenele cu arcul prea ascuțit?",
@@ -580,7 +631,7 @@ BLOG_POSTS = [
             ("Pot veni la perfecționare doar pentru aplicarea cu pensula?", "Da. Dacă lucrezi deja, putem alege o singură etapă pentru masterclassul individual din Pitești. Scrie-mi ce vrei să exersezi și discutăm durata, prețul și datele disponibile."),
         ],
         "request": "Bună, Adela! Mă interesează o perfecționare individuală în Pitești pe tehnica de vopsire a sprâncenelor. Putem discuta ce aș vrea să îmbunătățesc, cât durează și cât costă?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "vopsea-lichida-sau-crema-pentru-sprancene", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "pensat-cu-ceara-sau-cu-ata",
@@ -749,7 +800,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Am citit despre ziua de vopsire de la cursul de bază. Vreau să învăț cum aleg nuanța și cum aplic vopseaua pe model. Când ai două zile disponibile în Pitești?",
-        "related": ["prima-zi-curs-sprancene", "greseli-vopsire-sprancene", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+        "related": ["prima-zi-curs-sprancene", "greseli-vopsire-sprancene", "vopsea-lichida-sau-crema-pentru-sprancene"],
     },
     {
         "slug": "prima-zi-curs-sprancene",
