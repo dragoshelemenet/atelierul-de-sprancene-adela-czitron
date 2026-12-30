@@ -1,0 +1,38 @@
+.points-jump {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 10px;
+  font-weight: 700;
+  color: var(--terracotta-hover);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.brow-points { scroll-margin-top: 105px; }
+.points-sheet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  max-width: 720px;
+  margin-top: 20px;
+  padding: clamp(12px, 3vw, 28px);
+  background: var(--bg-limestone);
+  border-radius: 8px;
+}
+.points-sheet svg {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%;
+  color: var(--ink);
+  height: auto;
+}
+.points-sheet input {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--terracotta-hover);
+  cursor: pointer;
+}
+.points-sheet label { font-weight: 700; padding-block: 12px; cursor: pointer; }
+.points-sheet p { grid-column: 1 / -1; margin: 10px 0 0; }
+.points-sheet .points-guides { color: var(--terracotta-hover); }
+.points-sheet input:not(:checked) ~ svg .points-guides,
+.points-sheet input:not(:checked) ~ p { display: none; }

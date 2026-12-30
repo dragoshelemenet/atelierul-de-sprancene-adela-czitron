@@ -18,7 +18,7 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
-for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta"):
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta", "masuratori-curs"):
     MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
 
 MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
@@ -195,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+DRAWING_SLUG = "curs-sprancene-fara-talent-la-desen"
 OXIDANT_SLUG = "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"
 HOME_CARE_SLUG = "pensat-acasa-intre-programari"
 CLIENT_SLUG = "prima-clienta-dupa-cursul-de-sprancene"
@@ -231,6 +232,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    DRAWING_SLUG: ("masuratori-curs", 43, 158),
     OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
     HOME_CARE_SLUG: ("penseta-in-atelier", 46, 148),
     CLIENT_SLUG: ("prima-clienta-trasare", 43, 125),
@@ -282,7 +284,7 @@ def render_post_cover(post, page, priority=False):
 
 def modified(slug):
     if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
-                "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/",
+                "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/", f"blog/{TWEEZERS_SLUG}/",
                 "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
                 "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/"}:
         return "2026-12-30"
@@ -522,6 +524,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
+    if post.get("slug") == DRAWING_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/repere.css?v=1">'
     if post.get("slug") == MAPPING_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/mapping.css?v=1">'
     if post.get("slug") == MASCARA_SLUG:
@@ -1719,7 +1723,7 @@ def build_cursuri():
   <div class="container">
     <div class="section-header">
       <h2>Cum lucrăm la curs</h2>
-      <p>La cursul de bază ai două zile de practică. În prima zi <a href="../blog/{MAPPING_SLUG}/#exercitiu"><u>exersăm măsurătorile pe desen</u></a>, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
+      <p>La cursul de bază ai două zile de practică. Dacă ai emoții la desen, <a href="../blog/{DRAWING_SLUG}/#repere"><u>încearcă exercițiul cu două sprâncene</u></a>. În prima zi <a href="../blog/{MAPPING_SLUG}/#exercitiu"><u>exersăm măsurătorile pe desen</u></a>, apoi lucrezi pe două modele. A doua zi alegi culoarea și exersezi aplicarea pe alte două modele.</p>
       <p><a class="section-side-link" href="../blog/prima-zi-curs-sprancene/">Ziua 1 · Ce fire păstrăm →</a></p>
       <p><a class="section-side-link" href="../blog/{TWEEZERS_SLUG}/">Practică · Cum ții penseta →</a></p>
       <p><a class="section-side-link" href="../blog/ziua-a-doua-curs-vopsire-sprancene/">Ziua 2 · Cum alegem vopseaua →</a></p>
@@ -2063,6 +2067,9 @@ def render_choice_study(post, slug, film):
     elif post["slug"] == DIRECTION_SLUG:
         jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
         zone_demo = render_direction_exercise(post, slug)
+    elif post["slug"] == DRAWING_SLUG:
+        jump = '<a class="points-jump" href="#repere">Compară cele două sprâncene ↓</a>'
+        exercise = Path(__file__).with_name("repere.html.inc").read_text(encoding="utf-8")
     elif post["slug"] == MAPPING_SLUG:
         jump = '<a class="mapping-jump" href="#exercitiu">Încearcă pe desen ↓</a>'
         exercise = Path(__file__).with_name("mapping.html.inc").read_text(encoding="utf-8")

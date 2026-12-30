@@ -232,6 +232,50 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "curs-sprancene-fara-talent-la-desen",
+        "tag": "Primul curs",
+        "title": "Pot face un curs de sprâncene dacă nu am talent la desen?",
+        "meta_title": "Curs de sprâncene fără talent la desen? | Adela Czitron",
+        "meta_desc": "Poți începe de la zero, chiar dacă nu ai mai ținut o pensetă în mână. Încearcă exercițiul cu două sprâncene și vezi ce înveți la cursul din Pitești.",
+        "hero_img": "adela-czitron-trainer-costum-alb",
+        "hero_alt": "Adela Czitron cu penseta în mână, trainer la cursul de sprâncene din Pitești",
+        "hero_caption": "Adela Czitron · Curs individual de bază în Pitești",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Îți iese o sprânceană, iar pe a doua o tot ștergi? Înainte să iei din nou creionul, încearcă să găsești diferența pe desen.",
+        "quick_answer": "Da, poți veni la curs chiar dacă nu știi să desenezi. Mâna ți-o formezi pe măsură ce exersezi. Îți arăt cum măsor, unde pun primele semne pe hârtie și cum verific dacă am ridicat un arc mai sus decât celălalt.",
+        "film": ("assets/video/curs-fara-talent", "PT20S", "2026-10-23", "Cum începi să lucrezi la cursul de sprâncene. Înveți să măsori, să observi asimetriile și să stilizezi sprâncene de forme diferite."),
+        "chapters": [
+            (0, "Cât contează talentul"),
+            (4, "Cum îți formezi mâna"),
+            (6, "Măsurătorile și asimetriile"),
+            (12, "Ce înveți prin exercițiu"),
+        ],
+        "sections": [
+            ("„Pe prima o fac. La a doua mă încurc.”", [
+                "Hai să zicem că pe foaia ta ai desenat două sprâncene. Te uiți la ele și îmi spui că cea din dreapta parcă e mai ridicată. Deja ai observat ceva. Acum vreau să-mi arăți cu vârful creionului unde vezi diferența.",
+                "Pune câte un punct acolo unde începe fiecare sprânceană. Sunt la aceeași înălțime? Bun. Acum mută creionul pe punctul cel mai înalt al fiecărui arc. Tot la aceeași înălțime ai ajuns?",
+                "Dacă aici ți-a fugit mâna, de ce să ștergi toată sprânceana? Lasă începutul și coada acolo unde le-ai desenat. Mută puțin punctul de sus și refă doar porțiunea aceea.",
+            ]),
+            ("Ce exersezi când vii prima dată la mine", [
+                "Pe hârtie, înveți să verifici ce ai desenat. După ce îți arăt cum fac măsurătorile, încerci și tu pe fișa de desen. Dacă te oprești la o linie, pot să văd exact de unde ai pornit cu creionul.",
+                "Pe model, te uiți întâi la expresia feței. Îi cerem să privească drept înainte și să relaxeze fruntea. Dacă o sprânceană stă puțin mai sus, vreau să observi asta înainte să trasezi forma. Altfel, când te uiți la desen, poți crede că tu ai ridicat-o.",
+                "Cu penseta în mână, începi cu un singur fir. Îți arăt unde să sprijini degetele. Dacă îți scapă firul, mai încearcă o dată, încet, ca să văd în ce moment se mișcă vârful pensetei.",
+            ]),
+            ("Cu ce întrebare ai veni la curs?", [
+                "Poate ți-e mai ușor să desenezi pe hârtie decât să apropii penseta de sprânceana altcuiva. Sau poate te pensezi singură de ani de zile și tot cu creionul în mână ai emoții. Spune-mi unde te blochezi.",
+                "La cursul individual de bază din Pitești lucrăm doar noi două cu fiecare model. În prima zi exersezi forma și pensatul pe două modele. A doua zi lucrezi pe alte două și înveți să alegi și să aplici culoarea.",
+            ]),
+        ],
+        "faqs": [
+            ("Trebuie să exersez desenul înainte să mă înscriu?", "Nu. Poți veni de la zero. Dacă ai încercat deja să desenezi și vrei să mă întrebi ceva, păstrează foaia așa cum ți-a ieșit. Mi-e mai ușor să îți arăt pe ea unde aș muta un reper."),
+            ("Cum pot exersa acasă dacă nu am pe cine să pensez?", "Pentru început îți ajung o foaie și un creion. Desenează două sprâncene și marchează începutul, punctul cel mai înalt și coada fiecăreia. Compară punctele două câte două. La atelier facem împreună trecerea de la hârtie la model."),
+            ("Ce fac dacă după curs încă mă încurc la desen?", "Îmi poți scrie în grupul de WhatsApp al cursantelor. Spune-mi la ce pas te-ai oprit. De exemplu, „Am marcat începutul și coada, dar când le unesc cu arcul îmi iese un colț. De unde reiau linia?”"),
+        ],
+        "request": "Bună, Adela! Aș vrea să încep de la zero la cursul individual de sprâncene din Pitești. Am emoții la desen și la măsurători. Ce date ai disponibile pentru cursul de bază?",
+        "related": ["prima-zi-curs-sprancene", "brow-mapping-inainte-de-pensat", "cum-tii-penseta-la-pensat"],
+    },
+    {
         "slug": "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene",
         "tag": "Colorimetrie",
         "title": "De ce aceeași vopsea de sprâncene dă rezultate diferite?",
@@ -730,7 +774,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez poziția mâinii și prinderea unui singur fir cu penseta. Când ai două zile disponibile?",
-        "related": ["brow-mapping-inainte-de-pensat", "prima-zi-curs-sprancene", "pensat-cu-ceara-sau-cu-ata"],
+        "related": ["brow-mapping-inainte-de-pensat", "prima-zi-curs-sprancene", "curs-sprancene-fara-talent-la-desen"],
     },
     {
         "slug": "greseli-vopsire-sprancene",
@@ -994,7 +1038,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază pentru sprâncene în Pitești. Ce date ai disponibile pentru cele două zile și cum mă pot înscrie?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "brow-mapping-inainte-de-pensat", "prima-clienta-dupa-cursul-de-sprancene"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "brow-mapping-inainte-de-pensat", "curs-sprancene-fara-talent-la-desen"],
     },
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",
