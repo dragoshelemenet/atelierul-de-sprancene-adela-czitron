@@ -537,7 +537,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=3">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=4">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):

@@ -67,3 +67,38 @@
 @media (max-width: 740px) {
   .journal-preview .post-card { grid-template-columns: 35% minmax(0, 1fr); gap: 14px; }
 }
+
+/* Flow backdrop on the wall only. A missing mask leaves the original photo visible. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .post-card-img .cover-focus::before {
+    content: var(--wall-layer, none);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: url("atelier/fundal-flow.webp") center / cover no-repeat;
+    -webkit-mask: var(--wall-mask) center / 100% 100% no-repeat;
+    mask: var(--wall-mask) center / 100% 100% no-repeat;
+  }
+  .cover-focus:has(.cover-right)::after { z-index: 2; }
+}
+.post-card-img .cover-focus:has(> img[src*="/periere-adela"]) { --wall-mask: url("atelier/periere-adela.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/contrast-sprancene"]) { --wall-mask: url("atelier/contrast-sprancene.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/penseta-in-atelier"]) { --wall-mask: url("atelier/penseta-in-atelier.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/prima-clienta-trasare"]) { --wall-mask: url("atelier/prima-clienta-trasare.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/vopsea-lichida-crema"]) { --wall-mask: url("atelier/vopsea-lichida-crema.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/adela-czitron-pensule-trainer"]) { --wall-mask: url("atelier/adela-czitron-pensule-trainer.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/procedura-laminare-pieptanare-fire"]) { --wall-mask: url("atelier/procedura-laminare-pieptanare-fire.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/procedura-masurare-ata-simetrie"]) { --wall-mask: url("atelier/procedura-masurare-ata-simetrie.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/tonare-vopsire-sprancene-dupa"]) { --wall-mask: url("atelier/tonare-vopsire-sprancene-dupa.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/adela-czitron-penseta-brow-artist"]) { --wall-mask: url("atelier/adela-czitron-penseta-brow-artist.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/curs-individual-practica-cursanta-model"]) { --wall-mask: url("atelier/curs-individual-practica-cursanta-model.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/tonare-chimica-rezultat-natural"]) { --wall-mask: url("atelier/tonare-chimica-rezultat-natural.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/consultatie-atelier-sprancene-pitesti"]) { --wall-mask: url("atelier/consultatie-atelier-sprancene-pitesti.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/simetrie-sprancene-stilizare-pitesti"]) { --wall-mask: url("atelier/simetrie-sprancene-stilizare-pitesti.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/definire-sprancene-bruneta-pitesti.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/tonare-mecanica-si-chimica-sprancene"]) { --wall-mask: url("atelier/tonare-mecanica-si-chimica-sprancene.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/curs-individual-demonstratie-adela"]) { --wall-mask: url("atelier/curs-individual-demonstratie-adela.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(> img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }
