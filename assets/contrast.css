@@ -1,0 +1,54 @@
+.lesson-photo img[src*="arhitectura-sprancene-naturale-2"] {
+  aspect-ratio: auto;
+  border-radius: 8px;
+}
+.gap-jump {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 10px;
+  color: var(--terracotta-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#contrast { scroll-margin-top: 105px; }
+.gap-demo {
+  min-width: 0;
+  max-width: 720px;
+  margin: 22px 0 0;
+  border: 1px solid var(--sand-line);
+  border-radius: 8px;
+  padding: clamp(12px, 3vw, 26px);
+  background: var(--bg-limestone);
+}
+.gap-demo legend { font-weight: 700; padding-inline: 5px; }
+.gap-demo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gap-demo label {
+  display: inline-block;
+  padding: 12px clamp(8px, 2vw, 20px);
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 2px solid var(--sand-line);
+}
+.gap-demo input:checked + label { color: var(--terracotta-hover); border-color: currentColor; }
+.gap-demo input:focus-visible + label { outline: 2px solid var(--terracotta); }
+.gap-demo svg { display: block; width: 100%; margin: 8px auto; }
+.gap-demo p { margin: 0; }
+.lesson-page .study-brush video#lectie {
+  aspect-ratio: 360 / 248;
+  width: min(100%, 360px);
+  max-width: 100%;
+}
+.gap-demo label { font-size: clamp(.81rem, 2vw, 1rem); padding-inline: clamp(4px, 1.4vw, 16px); }
+.gap-hairs, .gap-fill { color: #966347; }
+.gap-fill { opacity: 0; }
+#inchis:checked ~ svg .gap-hairs { color: #321b16; }
+#local:checked ~ svg .gap-fill { opacity: 1; }
+.gap-demo div p { display: none; }
+#initial:checked ~ div .gap-start,
+#inchis:checked ~ div .gap-more,
+#local:checked ~ div .gap-local { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .gap-hairs { transition: color .3s ease; }
+  .gap-fill { transition: opacity .3s ease; }
+}

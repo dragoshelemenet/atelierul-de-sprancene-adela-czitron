@@ -232,6 +232,52 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "goluri-in-sprancene-dupa-vopsire",
+        "tag": "Culoare și densitate",
+        "cover_img": "contrast-sprancene",
+        "title": "De ce se văd mai tare golurile din sprâncene după vopsire?",
+        "meta_title": "Goluri în sprâncene după vopsire | Adela Czitron",
+        "meta_desc": "O nuanță mai închisă poate scoate în evidență un gol. Încearcă pe desen și vezi când aleg să trasez fire fine sau să lucrez în zona deasă de lângă el.",
+        "hero_img": "arhitectura-sprancene-naturale-2",
+        "hero_alt": "Aceleași sprâncene după stilizare, sus, și înainte, jos. Se vede diferența de densitate dintre arc și coadă.",
+        "hero_caption": "Privește întâi sprânceana din fotografia de jos. Urmărește linia de sub arc până la coadă.",
+        "service": "vopsire",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Ai ales o nuanță mai închisă ca să acoperi un gol. Acum exact acolo îți fuge privirea. Uite de ce mă uit și la firele de lângă el.",
+        "quick_answer": "Dacă firele dese din jur se închid mult la culoare, iar în gol încă se vede pielea, diferența poate fi și mai mare după vopsire. Golul a rămas la fel. Ce s-a schimbat e contrastul. De asta, înainte să aleg o nuanță mai închisă, mă uit și în stânga, și în dreapta locului pe care mi-l arăți.",
+        "film": ("assets/video/contrast-sprancene", "PT17S", "2025-07-08", "Rarefiere pe o singură sprânceană. Verific poziția firelor cu periuța și păstrez grosimea sprâncenei în timp ce lucrez în zona deasă."),
+        "video_size": (360, 248),
+        "chapters": [
+            (0, "Unde se suprapun firele"),
+            (5, "Cum verific forma cu periuța"),
+            (12, "Compară cele două sprâncene"),
+        ],
+        "sections": [
+            ("„Am un gol. De ce lucrezi lângă el?”", [
+                "Hai să zicem că îmi arăți cu degetul un loc mai rar, chiar sub arc. Dinspre nas vine un rând de fire care se suprapun și fac o umbră închisă. Apoi, dintr-odată, se vede pielea.",
+                "Acoperă o clipă cu degetul doar porțiunea aceea închisă. Lasă golul la vedere. Îți mai sare la fel de tare în ochi?",
+                "Dacă umbra vine de la câteva fire suprapuse, le despart cu periuța. Uneori aleg să rarefiez puțin chiar acolo. Lucrez în interiorul sprâncenei și păstrez linia de jos. La modelul de aici am lucrat doar pe o sprânceană. La final le poți compara.",
+            ]),
+            ("Ce verific înainte să aleg vopseaua", [
+                "Se vede piele între două grupuri de fire. Mă uit în ce direcție cresc firele de lângă gol. Cu vârful pensulei trasez din vopsea câteva linii fine în aceeași direcție. Las puțină piele la vedere între ele, ca în restul sprâncenei.",
+                "Un fir lung acoperă golul când îl pieptăn. Îți arăt de unde pornește și până unde ajunge. Poate chiar pe el îl tai acasă pentru că, atunci când îl ridici, iese din contur. Eu i-aș păstra lungimea.",
+                "Golul reapare după câteva zile. Aici te întreb cum arăta când ai plecat de la atelier. Dacă atunci îți plăcea, iar firele au încă aceeași nuanță, e posibil să se fi estompat culoarea de pe piele.",
+            ]),
+            ("Arată-mi unde pui prima dată creionul", [
+                "Poți veni la atelier cu sprâncenele machiate așa cum le porți de obicei. Înainte să ștergem creionul, arată-mi cât din sprânceană completezi tu dimineața.",
+                "Dacă îți place culoarea firelor și te deranjează doar un spațiu mic sub arc, spune-mi exact așa. Pornim de la locul acela și vedem împreună cât merită să schimbăm.",
+            ]),
+        ],
+        "faqs": [
+            ("Dacă aleg o vopsea mai închisă, se acoperă mai bine golul?", "Depinde unde se așază culoarea. Dacă se închid mai ales firele care încadrează golul, porțiunea rară poate să se vadă mai bine. Aș verifica întâi ce culoare a rămas pe piele chiar acolo."),
+            ("Se poate completa doar o porțiune din sprânceană?", "Da. Dacă îți place restul sprâncenei, pot lucra local. De exemplu, pot continua cu linii fine o coadă care se întrerupe la mijloc."),
+            ("Trebuie să îmi răresc sprâncenele dacă am goluri?", "Nu. Dacă ai puține fire și în jurul golului, vreau să le păstrez. Iau în calcul rarefierea doar unde firele se suprapun și formează o zonă mult mai închisă."),
+        ],
+        "request": "Bună, Adela! Mi se vede un gol în sprânceană după vopsire. Aș vrea să îl estompăm și să păstrăm culoarea firelor din jur. Când ai un loc liber în Pitești?",
+        "related": ["cat-tine-vopseaua-pe-sprancene", "se-tund-sprancenele-dese", "cum-alegi-creionul-pentru-sprancene"],
+    },
+    {
         "slug": "inceput-prea-patrat-sprancene",
         "tag": "Vopsire în degradeu",
         "title": "Cum evit începutul prea pătrat al sprâncenelor?",
@@ -1175,7 +1221,7 @@ BLOG_POSTS = [
             ("Pot să păstrez începutul sprâncenei deschis și să accentuez doar coada?", "Da. Îmi arăți până unde o completezi tu cu creionul și mă uit cum cresc firele acolo. Pot aplica vopseaua în linii fine în zona rară și lăsa începutul mai deschis."),
         ],
         "request": "Bună, Adela! Aș vrea să îți arăt cum s-a schimbat culoarea sprâncenelor mele după vopsire. Când ar fi bine să revin și cât costă stilizarea cu vopsire?",
-        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "laminare-sau-stilizare-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
+        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "goluri-in-sprancene-dupa-vopsire", "corectarea-asimetriei-sprancenelor-tonare-vopsire"],
     },
     {
         "slug": "laminare-sau-stilizare-sprancene",
@@ -1528,7 +1574,7 @@ BLOG_POSTS = [
         ],
         "offer": "vopsire",
         "request": "Bună, Adela! Mă interesează stilizarea cu vopsire. Cât costă și când ai un loc liber?",
-        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "cum-ceri-sprancene-naturale-la-salon", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["deschidere-chimica-tonare-sprancene-vs-decolorare", "goluri-in-sprancene-dupa-vopsire", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "ingrijire-dupa-laminare-sprancene-cat-tine-efectul",

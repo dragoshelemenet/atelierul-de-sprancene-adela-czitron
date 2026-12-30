@@ -16,6 +16,7 @@ MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encodi
 MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg", "w": 360, "h": 640}}
 
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
+MANIFEST["contrast-sprancene"] = {"1200w": {"file": "assets/video/contrast-sprancene.jpg", "w": 360, "h": 248}}
 MANIFEST["degrade-sprancene"] = {"1200w": {"file": "assets/video/degrade-sprancene.jpg", "w": 360, "h": 640}}
 MANIFEST["inceput-sprancene-adela"] = {"1200w": {"file": "assets/images/inceput-sprancene-adela.jpg", "w": 1088, "h": 1344}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
@@ -197,6 +198,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+GAP_SLUG = "goluri-in-sprancene-dupa-vopsire"
 GRADIENT_SLUG = "inceput-prea-patrat-sprancene"
 KIT_SLUG = "prima-trusa-brow-artist"
 DRAWING_SLUG = "curs-sprancene-fara-talent-la-desen"
@@ -275,7 +277,7 @@ def render_post_cover(post, page, priority=False):
         after = render_img("arc-sprancene-dupa", "", page)
         return f'<span class="cover-arc"><span>{before}</span><span>{after}</span></span>'
     if post["slug"] not in POST_COVERS:
-        return render_img(post["hero_img"], post["title"], page, priority=priority, sizes=sizes)
+        return render_img(post.get("cover_img", post["hero_img"]), post["title"], page, priority=priority, sizes=sizes)
     override, focus, width = POST_COVERS[post["slug"]]
     key = override or post["hero_img"]
     img = render_img(key, post["title"], page, priority=priority, sizes=sizes, raw=True)
@@ -290,6 +292,7 @@ def render_post_cover(post, page, priority=False):
 
 def modified(slug):
     if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
+                f"blog/{TINT_SLUG}/", "blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/",
                 "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/", f"blog/{TWEEZERS_SLUG}/",
                 "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
                 "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/"}:
@@ -530,6 +533,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
+    if post.get("slug") == GAP_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/contrast.css?v=1">'
     if post.get("slug") == GRADIENT_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/degrade.css?v=1">'
     if post.get("slug") == DRAWING_SLUG:
@@ -742,6 +747,7 @@ def render_treatment(treatment):
         detail += f'<br><a class="section-side-link" href="../blog/{ARC_SLUG}/#comparatie">Arc prea ascuțit · Înainte și după →</a>'
     if key == "vopsire":
         detail += f' <a href="../blog/{TINT_SLUG}/">Cât ține culoarea pe piele și pe fir?</a>'
+        detail += f' <a href="../blog/{GAP_SLUG}/#contrast">De ce se văd uneori mai tare golurile?</a>'
         detail += f'<br><a class="section-side-link" href="../blog/{GRADIENT_SLUG}/#degradeu">Cum arată un început în degradeu? →</a>'
     return f"""<details class="offer treatment" name="proceduri" id="{key}">
       <summary>
@@ -2045,7 +2051,9 @@ def render_direction_exercise(post, slug):
 
 def render_choice_study(post, slug, film):
     booking = ""
-    if post["slug"] == GRADIENT_SLUG:
+    if post["slug"] == GAP_SLUG:
+        booking = '<span class="eyebrow">Rarefiere · 17 sec · Fără sunet</span>'
+    elif post["slug"] == GRADIENT_SLUG:
         booking = '<span class="eyebrow">Demonstrație · 14 sec · Fără sunet</span>'
     elif post["slug"] == KIT_SLUG:
         booking = '<span class="eyebrow">Turul trusei · 25 sec · Fără sunet</span>'
@@ -2082,6 +2090,9 @@ def render_choice_study(post, slug, film):
     elif post["slug"] == DIRECTION_SLUG:
         jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
         zone_demo = render_direction_exercise(post, slug)
+    elif post["slug"] == GAP_SLUG:
+        jump = '<a class="gap-jump" href="#contrast">Încearcă pe desen ↓</a>'
+        exercise = Path(__file__).with_name("contrast.html.inc").read_text(encoding="utf-8")
     elif post["slug"] == GRADIENT_SLUG:
         jump = '<a class="degrade-jump" href="#degradeu">Compară cele două variante ↓</a>'
         exercise = Path(__file__).with_name("degrade.html.inc").read_text(encoding="utf-8")
