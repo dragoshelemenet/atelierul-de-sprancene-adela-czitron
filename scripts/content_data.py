@@ -232,6 +232,51 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "gel-de-sprancene-fara-urme-albe",
+        "tag": "Machiaj acasă",
+        "title": "Cum aplic gelul de sprâncene fără să rămână urme albe?",
+        "meta_title": "Gel de sprâncene fără urme albe | Adela Czitron",
+        "meta_desc": "Îți arăt cum șterg surplusul de gel pe marginea tubului și când revin cu o periuță curată. Poți urmări mișcarea și la jumătate de viteză.",
+        "hero_img": "periere-adela",
+        "hero_alt": "Adela Czitron își pieptănă sprânceana cu o periuță curată, înainte să aplice gelul.",
+        "hero_caption": "Încă n-am deschis tubul de gel. Întâi vreau să văd cum se așază firele.",
+        "service": "stilizare",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Ai un singur fir care se ridică și mai treci o dată cu gel peste toată sprânceana? Îți arăt când schimb periuța.",
+        "quick_answer": "Dacă îți rămân urme albe după ce se usucă gelul, încearcă întâi să pui mai puțin. Eu așez firele cu o periuță curată, șterg surplusul de gel pe marginea tubului și aplic ce a rămas pe perie, cu presiune medie. Dacă un fir se ridică iar, îl așez cu periuța curată.",
+        "film": ("assets/video/gel-sprancene", "PT20S", "2025-06-20", "Îmi pieptăn sprâncenele, șterg excesul de gel de pe aplicator și fixez firele în direcția în care le-am așezat."),
+        "video_size": (360, 368),
+        "chapters": [
+            (0, "Așez firele cu periuța curată"),
+            (8, "Șterg surplusul pe marginea tubului"),
+            (11, "Aplic gelul de la începutul sprâncenei spre coadă"),
+        ],
+        "slow_replay": (8, "Vezi mai încet cum șterg periuța"),
+        "sections": [
+            ("Uită-te cum țin periuța pe marginea tubului", [
+                "Vezi cum o țin aproape culcată pe marginea tubului? Șterg și partea cu care o să ating sprânceana. Dacă șterg doar vârful, pe lungimea periuței îmi rămâne destul gel cât să încarc primele fire de lângă nas.",
+                "Pe sprânceană apăs cât să mișc firele în direcția în care le-am pieptănat deja. Când ajung la arc, întorc ușor mâna și le așez spre tâmplă.",
+            ]),
+            ("Unde îți rămâne gel pe sprâncene?", [
+                "Chiar la început, lângă nas. Uită-te la locul în care ai atins prima dată sprânceana cu peria. Dacă aici vezi o picătură de gel, ia surplusul cu periuța curată cât produsul e încă umed.",
+                "Pe două sau trei fire lipite între ele. Treci cu vârful periuței curate doar printre firele acelea. Oprește-te când le vezi din nou separat.",
+                "Doar la coadă. Îți place cum stau firele, dar ultimul se lasă. De câte ori ai mai trecut cu gel peste el? Data viitoare încearcă să îi schimbi direcția cu periuța curată înainte să mai iei produs.",
+            ]),
+            ("Fă proba pe o singură sprânceană", [
+                "Mâine dimineață folosește același gel. La o sprânceană aplică-l așa cum faci de obicei. La cealaltă, șterge mai bine aplicatorul și revino doar cu periuța curată.",
+                "Lasă gelul să se usuce și privește ambele sprâncene lângă o fereastră. Unde mai vezi pelicula albă? Dacă apare în ambele părți, fă o fotografie de aproape. La programare, arată-mi poza și cum aplici gelul tău.",
+            ]),
+        ],
+        "faqs": [
+            ("Cât gel ar trebui să rămână pe periuță?", "Eu mă uit la perii aplicatorului. Dacă văd o picătură strânsă la vârf sau pe o parte, mai trec o dată cu porțiunea aceea pe marginea tubului."),
+            ("Pot să folosesc aceeași periuță și pentru retuș?", "Dacă mai are gel pe ea, la fiecare retuș mai pui puțin produs. Eu țin lângă tub o periuță spiralată curată. Cu ea așez firele la început și tot cu ea le separ la final, dacă e nevoie."),
+            ("Mai pun gel dacă tocmai mi-am laminat sprâncenele?", "Imediat după laminare lasă firele așa cum le-am așezat. Când îți spun că poți relua rutina de machiaj, încearcă întâi să le piepteni. Dacă își păstrează forma, poți sări peste gel."),
+        ],
+        "request": "Bună, Adela! Îmi rămân urme albe după ce aplic gelul de sprâncene. Aș vrea o programare la stilizare în Pitești și să îți arăt cum îmi așez firele acasă. Când ai un loc liber?",
+        "related": ["ingrijire-dupa-laminare-sprancene-cat-tine-efectul", "cum-alegi-creionul-pentru-sprancene", "se-tund-sprancenele-dese"],
+    },
+    {
         "slug": "goluri-in-sprancene-dupa-vopsire",
         "tag": "Culoare și densitate",
         "cover_img": "contrast-sprancene",
@@ -1373,7 +1418,7 @@ BLOG_POSTS = [
         ],
         "offer": "stilizare",
         "request": "Bună, Adela! Completez cu creionul o zonă rară. Aș vrea să vedem ce pot păstra din forma sprâncenelor la stilizare.",
-        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "gel-de-sprancene-fara-urme-albe"],
     },
     {
         "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
@@ -1615,7 +1660,7 @@ BLOG_POSTS = [
         ],
         "offer": "laminare",
         "request": "Bună, Adela! Am o întrebare despre îngrijirea sprâncenelor după laminare. Când ar fi potrivit să revin pentru întreținere?",
-        "related": ["laminare-sau-stilizare-sprancene", "se-tund-sprancenele-dese", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+        "related": ["laminare-sau-stilizare-sprancene", "se-tund-sprancenele-dese", "gel-de-sprancene-fara-urme-albe"],
     },
 ]
 

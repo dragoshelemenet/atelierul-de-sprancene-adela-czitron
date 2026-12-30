@@ -16,6 +16,7 @@ MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encodi
 MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg", "w": 360, "h": 640}}
 
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
+MANIFEST["periere-adela"] = {"1200w": {"file": "assets/images/periere-adela.jpg", "w": 360, "h": 368}}
 MANIFEST["contrast-sprancene"] = {"1200w": {"file": "assets/video/contrast-sprancene.jpg", "w": 360, "h": 248}}
 MANIFEST["degrade-sprancene"] = {"1200w": {"file": "assets/video/degrade-sprancene.jpg", "w": 360, "h": 640}}
 MANIFEST["inceput-sprancene-adela"] = {"1200w": {"file": "assets/images/inceput-sprancene-adela.jpg", "w": 1088, "h": 1344}}
@@ -198,6 +199,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+GEL_SLUG = "gel-de-sprancene-fara-urme-albe"
 GAP_SLUG = "goluri-in-sprancene-dupa-vopsire"
 GRADIENT_SLUG = "inceput-prea-patrat-sprancene"
 KIT_SLUG = "prima-trusa-brow-artist"
@@ -238,6 +240,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    GEL_SLUG: ("periere-adela", 43, 102),
     GRADIENT_SLUG: ("degrade-sprancene", 36, 102),
     KIT_SLUG: ("trusa-brow-artist", 64, 101),
     DRAWING_SLUG: ("masuratori-curs", 43, 158),
@@ -292,6 +295,7 @@ def render_post_cover(post, page, priority=False):
 
 def modified(slug):
     if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
+                "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/", "blog/cum-alegi-creionul-pentru-sprancene/",
                 f"blog/{TINT_SLUG}/", "blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/",
                 "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/", f"blog/{TWEEZERS_SLUG}/",
                 "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
@@ -533,6 +537,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
+    if post.get("slug") == GEL_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/gel.css?v=1">'
     if post.get("slug") == GAP_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/contrast.css?v=1">'
     if post.get("slug") == GRADIENT_SLUG:
@@ -743,6 +749,7 @@ def render_treatment(treatment):
     if key == "gene":
         detail += f' <a href="../blog/{MASCARA_SLUG}/">Când poți folosi rimel după laminare?</a>'
     if key == "stilizare":
+        detail += f' <a href="../blog/{GEL_SLUG}/#in-atelier">Cum fixez firele cu gel acasă?</a>'
         detail += f'<br><a class="section-side-link" href="../blog/{PENSAT_SLUG}/">Cum păstrăm grosimea la pensat?</a>'
         detail += f'<br><a class="section-side-link" href="../blog/{ARC_SLUG}/#comparatie">Arc prea ascuțit · Înainte și după →</a>'
     if key == "vopsire":
@@ -2051,7 +2058,9 @@ def render_direction_exercise(post, slug):
 
 def render_choice_study(post, slug, film):
     booking = ""
-    if post["slug"] == GAP_SLUG:
+    if post["slug"] == GEL_SLUG:
+        booking = '<span class="eyebrow">Aplicarea gelului · 20 sec · Fără sunet</span>'
+    elif post["slug"] == GAP_SLUG:
         booking = '<span class="eyebrow">Rarefiere · 17 sec · Fără sunet</span>'
     elif post["slug"] == GRADIENT_SLUG:
         booking = '<span class="eyebrow">Demonstrație · 14 sec · Fără sunet</span>'
@@ -2090,6 +2099,8 @@ def render_choice_study(post, slug, film):
     elif post["slug"] == DIRECTION_SLUG:
         jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
         zone_demo = render_direction_exercise(post, slug)
+    elif post["slug"] == GEL_SLUG:
+        jump = '<a class="gel-jump" href="#in-atelier">Vezi cum aplic gelul ↓</a>'
     elif post["slug"] == GAP_SLUG:
         jump = '<a class="gap-jump" href="#contrast">Încearcă pe desen ↓</a>'
         exercise = Path(__file__).with_name("contrast.html.inc").read_text(encoding="utf-8")

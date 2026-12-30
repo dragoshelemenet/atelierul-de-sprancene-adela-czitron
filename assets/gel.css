@@ -1,0 +1,19 @@
+.lesson-page .study-brush #lectie {
+  aspect-ratio: 360 / 368;
+  width: min(100%, 360px);
+  max-width: 100%;
+}
+#in-atelier { scroll-margin-top: 0; }
+.gel-jump {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 10px;
+  color: var(--terracotta-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+@media (max-width: 700px) {
+  #in-atelier { padding-top: 16px; }
+  #in-atelier h2, #in-atelier p { order: 3; }
+}
