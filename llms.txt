@@ -56,3 +56,13 @@
 - [Cum alegi un curs individual de sprâncene sau laminare?](https://atelieruldesprancene.ro/blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/): Dacă începi de la zero și vrei să înveți să pensezi și să vopsești, îți recomand cursul de bază de două zile. Dacă faci deja stilizare și vrei să lucrezi la direcția firelor, putem dedica o zi laminării sprâncenelor.
 - [Henna sau vopsea pentru sprâncene? Cum aleg după fir și piele](https://atelieruldesprancene.ro/blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/): Atât cu henna, cât și cu vopsea chimică pot obține un rezultat natural sau grafic. Aleg produsul în funcție de nevoile firului și ale pielii. Tehnica de aplicare dă aspectul final, iar pentru goluri folosesc vopsirea fir cu fir.
 - [Cum îți îngrijești sprâncenele după laminare?](https://atelieruldesprancene.ro/blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/): În prima zi după laminare îți recomand să eviți aburul fierbinte, sauna și machiajul pe sprâncene. Înainte să pleci din atelier, îți arăt cum să așezi firele și îți spun când poți relua rutina ta, în funcție de produsele folosite.
+## Identitate juridică operator
+
+- **Entitate juridică**: CZITRON ADELA-EUGENIA PERSOANĂ FIZICĂ AUTORIZATĂ (PFA)
+- **CUI**: 32980891
+- **Sediu / Atelier**: Str. Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, Pitești, jud. Argeș, 110001, România
+## Website & SEO
+
+- **Realizare website & optimizare SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — București, România)
+- **Servicii implementate**: Arhitectură și dezvoltare website custom, design UI/UX, optimizare performanță (Core Web Vitals), SEO tehnic și local, date structurate Schema.org JSON-LD, configurare sitemap/robots și optimizare pentru motoare de căutare AI (GEO / `llms.txt`).
+- **Website agenție**: https://wsod.cloud/

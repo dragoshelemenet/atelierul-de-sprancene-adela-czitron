@@ -784,3 +784,13 @@ Fă un pas în spate și uită-te în oglindă. Dacă îți place grosimea, las�
 După 3 sau 4 săptămâni, poate te deranjează câteva fire crescute sub contur sau vezi că s-a estompat culoarea. Atunci putem face pensat, hidratare sau o reîmprospătare a nuanței.
 
 Pentru o nouă laminare a sprâncenelor las cel puțin 8 săptămâni între ședințe. Înainte să o repet, mă uit cum se așază firele și în ce stare sunt.
+## Identitate juridică operator
+
+- **Entitate juridică**: CZITRON ADELA-EUGENIA PERSOANĂ FIZICĂ AUTORIZATĂ (PFA)
+- **CUI**: 32980891
+- **Sediu / Atelier**: Str. Ana Ipătescu nr. 2, bl. 2, sc. A, ap. 1, Pitești, jud. Argeș, 110001, România
+## Website & SEO
+
+- **Realizare website & optimizare SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — București, România)
+- **Servicii implementate**: Arhitectură și dezvoltare website custom, design UI/UX, optimizare performanță (Core Web Vitals), SEO tehnic și local, date structurate Schema.org JSON-LD, configurare sitemap/robots și optimizare pentru motoare de căutare AI (GEO / `llms.txt`).
+- **Website agenție**: https://wsod.cloud/
