@@ -18,7 +18,7 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
-for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier"):
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta"):
     MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
 
 MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
@@ -195,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+OXIDANT_SLUG = "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"
 HOME_CARE_SLUG = "pensat-acasa-intre-programari"
 CLIENT_SLUG = "prima-clienta-dupa-cursul-de-sprancene"
 TEXTURE_SLUG = "vopsea-lichida-sau-crema-pentru-sprancene"
@@ -230,6 +231,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
     HOME_CARE_SLUG: ("penseta-in-atelier", 46, 148),
     CLIENT_SLUG: ("prima-clienta-trasare", 43, 125),
     TEXTURE_SLUG: ("vopsea-lichida-crema", 29.8, 114),
@@ -279,7 +281,7 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
-    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/",
+    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
                 "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/",
                 "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
                 "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/"}:
@@ -1707,6 +1709,7 @@ def build_cursuri():
     <div><h2>Masterclass de perfecționare</h2>
       <p>Dacă lucrezi deja în salon, putem aprofunda corectarea asimetriilor, colorimetria, tonarea chimică sau vopsirea cu henna. Alegem tema împreună.</p>
       <p><a class="section-side-link" href="../blog/{TECHNIQUE_SLUG}/#exercitiu">Încearcă exercițiul de vopsire a cozii sprâncenei →</a></p>
+      <p><a class="section-side-link" href="../blog/{OXIDANT_SLUG}/">Cum aleg oxidantul pentru sprâncene →</a></p>
     </div>
     <a class="btn btn-primary" href="{whatsapp('Bună, Adela! Vreau detalii despre masterclassul de perfecționare.')}" target="_blank" rel="noopener noreferrer">Discută tema pe WhatsApp</a>
   </div>

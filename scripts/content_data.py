@@ -232,6 +232,58 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene",
+        "tag": "Colorimetrie",
+        "title": "De ce aceeași vopsea de sprâncene dă rezultate diferite?",
+        "meta_title": "Cum aleg oxidantul pentru vopseaua de sprâncene | Adela Czitron",
+        "meta_desc": "Ce verific după laminare și când am de acoperit fire albe? Îți explic cum aleg oxidantul și cum deosebesc culoarea firului de amprenta de pe piele.",
+        "hero_img": "curs-individual-explicatii-tehnica",
+        "hero_alt": "Adela Czitron explică unei cursante cum lucrează pe model la atelierul din Pitești",
+        "hero_caption": "Curs individual de stilizare a sprâncenelor · Pitești",
+        "offer": "masterclass-perfectionare",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "Ai notat nuanța de pe tub. Dar ce ai mai pus în paletă? Uite ce mă interesează când aleg oxidantul după laminare sau pentru fire albe.",
+        "quick_answer": "Când îmi spui că ai folosit aceeași nuanță, eu te întreb și cu ce oxidant ai amestecat-o. Puterea lui poate schimba cât de intens se vede culoarea pe piele. Iar pe un fir proaspăt laminat urmăresc altceva decât pe un fir alb.",
+        "film": ("assets/video/oxidant-sprancene", "PT36S", "2026-07-15", "Cum aleg oxidantul după laminare și pentru firele albe. Ce rol au porozitatea firului și intensitatea culorii pe piele."),
+        "chapters": [
+            (0, "Ce mai pun în paletă"),
+            (12, "Puterea oxidantului"),
+            (17, "După laminare și pe fire albe"),
+            (22, "Porozitatea firului și culoarea pe piele"),
+        ],
+        "sections": [
+            ("„Adela, mi-au ieșit prea închise. Schimb vopseaua?”", [
+                "Stai puțin. Ce ți se pare prea închis când te uiți în oglindă? Ia periuța și desparte firele acolo unde sprânceana pare mai încărcată. Cum arată un singur fir? Dar pielea de sub el?",
+                "Să zicem că firul are exact nuanța pe care ți-ai dorit-o. Între fire, în schimb, a rămas atâta culoare încât începutul sprâncenei pare desenat dintr-o bucată. Culoarea pe care o vezi pe piele e ceea ce eu numesc amprentă.",
+                "Dacă îmi spui doar numărul nuanței de pe tub, încă nu știu cu ce ai lucrat. Spune-mi și ce oxidant ai folosit. Puterea lui poate schimba inclusiv intensitatea amprentei.",
+            ]),
+            ("Ce verific înainte să aleg oxidantul", [
+                "Tocmai am laminat sprâncenele. Mă uit cât de închise sunt deja firele și cât de poroase sunt. Dacă îmi place culoarea lor, vreau să o păstrez cât mai aproape de ce văd acum. Verific ce opțiuni am pentru vopsirea după laminare în gama cu care lucrez.",
+                "Am câteva fire albe printre cele șatene. Întreb clienta ce a observat după ultima vopsire. Dacă îmi spune că firele albe au rămas vizibile, iar restul sprâncenei i-a plăcut, mă uit la acele fire separat. Aș verifica alegerea oxidantului înainte să trec la un șaten mai închis pentru toată sprânceana.",
+                "Clienta își completează doar coada. O rog să-mi arate unde pune creionul. Poate își dorește puțină culoare pe piele acolo unde are un gol, iar în față vrea să se vadă fiecare fir. Acum știu și unde să urmăresc amprenta când aplic vopseaua.",
+            ]),
+            ("Ce ai notat la ultima vopsire?", [
+                "Încearcă să completezi propoziția asta după ce îi dai clientei oglinda. „Pe fir am obținut …, pe piele a rămas …, iar data viitoare aș păstra …”",
+                "Dacă lucrezi deja în salon, vino la masterclassul din Pitești cu un exemplu care ți-a dat de gândit. Notează gama, nuanța, oxidantul și dacă ai făcut laminare înainte. Spune-mi ce ai fi vrut să iasă diferit și pornim de acolo.",
+            ]),
+        ],
+        "practice": (
+            "Clientei îi place culoarea după câteva zile, dar în prima zi sprâncenele i se par prea închise. Ce o întrebi?",
+            [
+                ("„Vrei să încercăm un șaten mai deschis?”", "Înainte să schimbi șatenul, află ce i-a plăcut după câteva zile. S-ar putea ca firele să fi avut de la început culoarea pe care și-o dorea."),
+                ("„Ce s-a schimbat între timp la începutul sprâncenei?”", "Aici aș începe și eu. Dacă îți spune că acum vede pielea printre fire și că asta îi place, ai un indiciu despre cât de discretă își dorește amprenta la următoarea vopsire."),
+            ],
+        ),
+        "faqs": [
+            ("Ce este oxidantul pentru sprâncene?", "Este produsul cu care amestec vopseaua oxidativă înainte de aplicare. Verific ce oxidant recomandă producătorul pentru vopseaua cu care lucrez."),
+            ("Ce înseamnă 1,8% și 3% pe flacon?", "Procentele indică concentrația de peroxid de hidrogen din oxidant. Cantitatea pe care o pun în paletă e o altă discuție. Pentru proporțiile amestecului urmez instrucțiunile vopselei pe care o folosesc."),
+            ("Folosesc același oxidant după laminare și pentru fire albe?", "Eu le evaluez separat. După laminare mă interesează cât de mult se poate închide firul. La firele albe urmăresc câtă culoare au prins în comparație cu firele din jur. Aleg dintre variantele prevăzute pentru produsul și procedura respectivă."),
+        ],
+        "request": "Bună, Adela! Mă interesează masterclassul de perfecționare din Pitești. Aș vrea să lucrăm la alegerea oxidantului și la intensitatea culorii pe piele. Când ai un loc liber?",
+        "related": ["vopsea-lichida-sau-crema-pentru-sprancene", "greseli-vopsire-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+    },
+    {
         "slug": "pensat-acasa-intre-programari",
         "tag": "Îngrijire acasă",
         "title": "Pot să mă pensez singură între două programări?",
@@ -379,7 +431,7 @@ BLOG_POSTS = [
             ("Cum compar la curs două vopsele care se întind diferit?", "Pe piele artificială, trasează câte o coadă de sprânceană cu fiecare. Folosește același tip de pensulă și încearcă să păstrezi aceeași presiune. Compară vârfurile celor două linii acolo unde ai ridicat pensula."),
         ],
         "request": "Bună, Adela! Mă interesează cursul de bază din Pitești. Aș vrea să exersez alegerea între vopsea lichidă și cremă pe modele diferite. Când ai două zile disponibile?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "greseli-vopsire-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "greseli-vopsire-sprancene", "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"],
     },
     {
         "slug": "sprancene-cu-arc-prea-ascutit",
@@ -730,7 +782,7 @@ BLOG_POSTS = [
             ("Pot veni la perfecționare doar pentru aplicarea cu pensula?", "Da. Dacă lucrezi deja, putem alege o singură etapă pentru masterclassul individual din Pitești. Scrie-mi ce vrei să exersezi și discutăm durata, prețul și datele disponibile."),
         ],
         "request": "Bună, Adela! Mă interesează o perfecționare individuală în Pitești pe tehnica de vopsire a sprâncenelor. Putem discuta ce aș vrea să îmbunătățesc, cât durează și cât costă?",
-        "related": ["ziua-a-doua-curs-vopsire-sprancene", "vopsea-lichida-sau-crema-pentru-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["ziua-a-doua-curs-vopsire-sprancene", "vopsea-lichida-sau-crema-pentru-sprancene", "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"],
     },
     {
         "slug": "pensat-cu-ceara-sau-cu-ata",
