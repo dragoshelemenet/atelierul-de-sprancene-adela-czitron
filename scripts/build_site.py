@@ -18,7 +18,7 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
-for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta", "masuratori-curs"):
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta", "masuratori-curs", "trusa-brow-artist"):
     MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
 
 MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
@@ -195,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+KIT_SLUG = "prima-trusa-brow-artist"
 DRAWING_SLUG = "curs-sprancene-fara-talent-la-desen"
 OXIDANT_SLUG = "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"
 HOME_CARE_SLUG = "pensat-acasa-intre-programari"
@@ -232,6 +233,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    KIT_SLUG: ("trusa-brow-artist", 64, 101),
     DRAWING_SLUG: ("masuratori-curs", 43, 158),
     OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
     HOME_CARE_SLUG: ("penseta-in-atelier", 46, 148),
@@ -1627,6 +1629,8 @@ def render_course(course):
     )
     if course["id"] == POST_BY_SLUG[DIRECTION_SLUG]["course_id"]:
         topics += f'<p><a href="../blog/{DIRECTION_SLUG}/#directii"><u>Exercițiu pe fotografie · Cum așezi firele la laminare?</u></a></p>'
+    if course["id"] == "curs-baza":
+        topics += f'<p><a href="../blog/{KIT_SLUG}/#fisa"><u>Ce pun în prima trusă de Brow Artist?</u></a></p>'
     wa = f"{BRAND['whatsapp_url']}?text={quote(course_message(course))}"
     return f"""
       <details class="offer course" id="{course['id']}" name="cursuri">
@@ -2034,6 +2038,8 @@ def render_direction_exercise(post, slug):
 
 def render_choice_study(post, slug, film):
     booking = ""
+    if post["slug"] == KIT_SLUG:
+        booking = '<span class="eyebrow">Turul trusei · 25 sec · Fără sunet</span>'
     if post["slug"] == CHOICE_SLUG:
         booking = '<p class="study-booking"><a href="../../servicii/#stilizare">Vezi programarea pentru stilizare</a> · <a href="../../servicii/#laminare">Vezi programarea pentru laminare</a></p>\n        '
     case, signs, message = post["sections"]
@@ -2074,14 +2080,16 @@ def render_choice_study(post, slug, film):
         jump = '<a class="mapping-jump" href="#exercitiu">Încearcă pe desen ↓</a>'
         exercise = Path(__file__).with_name("mapping.html.inc").read_text(encoding="utf-8")
     elif post.get("checklist"):
-        jump = '<a class="client-jump" href="#fisa">Deschide fișa pentru prima clientă ↓</a>'
+        label = post.get("checklist_jump", "Deschide fișa pentru prima clientă")
+        legend = post.get("checklist_title", "Fișa mea înainte de pensat")
+        jump = f'<a class="client-jump" href="#fisa">{esc(label)} ↓</a>'
         checks = "".join(
             f'<label><input type="checkbox"><span>{esc(item)}</span></label>'
             for item in post["checklist"]
         )
         exercise = f"""<form id="fisa" class="client-sheet" autocomplete="off">
           <fieldset>
-            <legend>Fișa mea înainte de pensat</legend>
+            <legend>{esc(legend)}</legend>
             {checks}
           </fieldset>
           <button type="reset">Șterge bifele</button>

@@ -232,6 +232,63 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "prima-trusa-brow-artist",
+        "tag": "Trusa de început",
+        "title": "Ce pun în prima trusă de Brow Artist?",
+        "meta_title": "Prima trusă de Brow Artist. Ce cumpăr? | Adela Czitron",
+        "meta_desc": "Ce pensetă aleg, la ce îmi trebuie două pensule și ce pot cumpăra mai târziu? Bifează ce ai deja pentru stilizare și vopsirea sprâncenelor.",
+        "hero_img": "adela-czitron-pensule-trainer",
+        "hero_alt": "Adela Czitron ține în mână pensule de diferite forme",
+        "hero_caption": "Adela Czitron · Cursuri individuale în Pitești",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "În trusa mea am mai multe pensete. Dacă tu abia începi, uite cum aș alege-o pe prima și ce aș lăsa deocamdată pe raft.",
+        "quick_answer": "Pentru stilizare aș începe cu o pensetă cu vârf fin, periuțe, un produs de curățare și un creion pentru trasarea formei. Dacă vrei să vii la cursul meu de bază din Pitești, poți să mai aștepți cu cumpărăturile. Îți pun eu la dispoziție toate materialele de lucru.",
+        "film": ("assets/video/trusa-brow-artist", "PT25S", "2026-01-19", "Tur vizual al trusei din atelier. Îți arăt vopseaua, periuțele, pensetele pentru stilizare și rarefiere, gelul de fixare și produsele de îngrijire."),
+        "chapters": [
+            (0, "Soluțiile de laminare"),
+            (4, "Vopseaua și periuțele"),
+            (10, "Serurile de îngrijire"),
+            (13, "Pensetele și rarefierea"),
+            (17, "Gelul de fixare și cel de curățare"),
+        ],
+        "sections": [
+            ("De ce am mai multe pensete în trusă?", [
+                "Cu una aleg firul pe care vreau să-l scot de sub sprânceană. Pe cea cu vârf ascuțit o folosesc la rarefiere, când vreau să lucrez printre firele dese. Dacă acum înveți să pensezi, hai să vedem întâi cum te descurci cu prima.",
+                "Pune două fire de ață unul lângă altul pe o foaie albă. Alege-l pe cel din dreapta și încearcă să-l ridici. Mai vezi firul în momentul în care apropii penseta sau ți-l acoperă vârful?",
+                "Dacă vârful e prea gros, îți poate fi greu să vezi ce prinzi. Dacă vezi bine firul, dar penseta se mișcă într-o parte când o strângi, vreau să văd cum îți sprijini degetele. Poate ai deja o pensetă bună.",
+            ]),
+            ("Ce mai pun pe masă când trec la vopsire", [
+                "O pensulă dreaptă pentru contur. Când trasez forma cu pastă albă, iau puțin produs pe muchia pensulei. Încerc pe o fișă să trag o linie subțire și mă uit dacă rămâne la fel de fină până la capăt.",
+                "O pensulă teșită pentru aplicare. Când lucrez cu henna, folosesc muchia oblică să urmăresc linia de jos a sprâncenei. Spre coadă lucrez cu vârful îngust. Aici îți dai seama cel mai ușor dacă te înțelegi cu pensula.",
+                "Vopseaua și oxidantul potrivit pentru ea. Înainte să alegi mai multe nuanțe, verifică ce produse se folosesc împreună în gama respectivă. Dacă ai acasă două tuburi de la mărci diferite, păstrează ambalajele ca să putem citi instrucțiunile fiecăruia.",
+            ]),
+            ("Ce poate să mai aștepte?", [
+                "În cutia mea sunt și soluții de laminare, seruri și gel de fixare. Dacă acum exersezi măsurătorile și pensatul, eu aș lăsa soluțiile de laminare pentru momentul în care înveți și procedura asta.",
+                "La curs, după ce lucrezi pe model, notează cu ce pensetă ai prins cel mai ușor un singur fir și cu ce pensulă ți-a ieșit coada așa cum ai desenat-o. Când ajungi acasă, uită-te ce ai deja în trusă. Acum știi ce îți lipsește.",
+            ]),
+        ],
+        "checklist_jump": "Bifează ce ai deja în trusă",
+        "checklist_title": "Lista mea pentru stilizare și vopsire",
+        "checklist": [
+            "Produs de curățare pentru sprâncene",
+            "Periuțe pentru pieptănarea firelor",
+            "Pensetă cu care pot prinde un singur fir",
+            "Creion sau pastă albă pentru trasarea formei",
+            "Pensulă dreaptă, dacă trasez cu pastă",
+            "Pensulă teșită pentru aplicarea culorii",
+            "Paletă sau recipient pentru amestec",
+            "Vopsea de sprâncene și oxidantul recomandat pentru ea, dacă lucrez cu vopsea oxidativă",
+        ],
+        "faqs": [
+            ("Trebuie să cumpăr o trusă înainte de curs?", "Nu. La cursul de bază ai la dispoziție materialele pentru ambele zile. În prima zi lucrezi la formă și pensat, iar în a doua încerci pensulele și vopselele pe alte două modele."),
+            ("Pot începe cu o singură pensulă?", "Dacă trasezi forma cu creionul, poți începe cu o pensulă teșită pentru culoare. Eu folosesc și una dreaptă când desenez conturul cu pastă albă."),
+            ("Îmi trebuie și o pensetă pentru rarefiere?", "Pentru primele exerciții de pensat poți folosi o singură pensetă cu vârf fin. La curs îți arăt pe model unde aș păstra conturul și aș rări doar zona în care se suprapun multe fire."),
+        ],
+        "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să încerc pensetele și pensulele înainte să-mi cumpăr prima trusă. Ce date ai disponibile?",
+        "related": ["cum-tii-penseta-la-pensat", "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene", "prima-clienta-dupa-cursul-de-sprancene"],
+    },
+    {
         "slug": "curs-sprancene-fara-talent-la-desen",
         "tag": "Primul curs",
         "title": "Pot face un curs de sprâncene dacă nu am talent la desen?",
@@ -424,7 +481,7 @@ BLOG_POSTS = [
             ("Cum exersez acasă până la prima programare?", "Ia două dintre desenele pe care ai lucrat la curs. Acoperă explicațiile și încearcă să spui cu voce tare ce ai păstra la fiecare sprânceană. Dacă la una dintre ele te oprești, notează exact unde și scrie-mi."),
         ],
         "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să învăț cum verific forma înainte de pensat și cum lucrez singură cu prima clientă. Ce date ai disponibile?",
-        "related": ["prima-zi-curs-sprancene", "brow-mapping-inainte-de-pensat", "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1"],
+        "related": ["prima-zi-curs-sprancene", "brow-mapping-inainte-de-pensat", "prima-trusa-brow-artist"],
     },
     {
         "slug": "vopsea-lichida-sau-crema-pentru-sprancene",
@@ -774,7 +831,7 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursul individual de bază din Pitești. Aș vrea să exersez poziția mâinii și prinderea unui singur fir cu penseta. Când ai două zile disponibile?",
-        "related": ["brow-mapping-inainte-de-pensat", "prima-zi-curs-sprancene", "curs-sprancene-fara-talent-la-desen"],
+        "related": ["brow-mapping-inainte-de-pensat", "prima-zi-curs-sprancene", "prima-trusa-brow-artist"],
     },
     {
         "slug": "greseli-vopsire-sprancene",
