@@ -93,3 +93,49 @@
 .post-card-img .cover-focus:has(> img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(> img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(> img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }
+
+/* Flow restores the surrounding detail only. Each transparent ellipse keeps both
+   eyes and brows from the original JPG, including the two separate arch frames.
+   Coordinates follow the source image so the protected area scales with the crop. */
+@supports (mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent)) {
+  .post-card-img .cover-focus:has(> img[src$="/periere-adela.jpg"]) {
+    --detail: url("atelier/periere-adela-flow.webp");
+    --frame: 360 / 368;
+    --eyes: 26% 12% at 41.5% 41.5%;
+  }
+  .post-card-img .cover-focus:has(> img[src$="/contrast-sprancene.jpg"]) {
+    --detail: url("atelier/contrast-sprancene-flow.webp");
+    --frame: 360 / 248;
+    --eyes: 32% 22% at 41% 59%;
+    /* The landscape export adds space below the original frame. */
+    --registration: 100% 109.22%;
+  }
+  .post-card-img .cover-focus:has(> img[src$="/degrade-sprancene.jpg"]) {
+    --detail: url("atelier/degrade-sprancene-flow.webp");
+    --frame: 360 / 640;
+    --eyes: 38% 12% at 42% 35%;
+  }
+  .cover-arc > span:first-child {
+    --detail: url("atelier/arc-sprancene-flow.webp");
+    --eyes: 32% 9% at 50% 43.5%;
+  }
+  .cover-arc > span:last-child {
+    --detail: url("atelier/arc-sprancene-dupa-flow.webp");
+    --eyes: 26% 8% at 50% 42%;
+  }
+  .post-card-img .cover-arc > span::after,
+  .post-card-img .cover-focus:has(> img:is([src$="/periere-adela.jpg"], [src$="/contrast-sprancene.jpg"], [src$="/degrade-sprancene.jpg"]))::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    top: var(--anchor, 46%);
+    width: var(--width, 100%);
+    aspect-ratio: var(--frame, 360 / 640);
+    transform: translate(-50%, calc(-1 * var(--focus)));
+    background: var(--detail) 0 0 / var(--registration, 100% 100%) no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse var(--eyes), transparent 100%, black 144%);
+    mask-image: radial-gradient(ellipse var(--eyes), transparent 100%, black 144%);
+  }
+  .cover-arc { --anchor: 47%; }
+}
