@@ -16,7 +16,7 @@
   width: var(--width, 100%);
   max-width: none;
   height: auto;
-  left: 50%;
+  left: var(--center, 50%);
   top: 46%;
   transform: translate(-50%, calc(var(--dy, 0%) - var(--focus)));
 }
@@ -34,11 +34,11 @@
   gap: 1px;
   background: var(--bg-cream);
 }
-/* Match eye spacing and height between the two native 360 x 640 frames. */
+/* Match eye spacing and height between the two arch comparison frames. */
 .post-card-img .cover-arc img { top: 47%; }
 .cover-arc > span:first-child { --focus: 44.84%; --width: 159%; }
 .cover-arc > span:last-child { --focus: 42.97%; --width: 188%; }
-/* Same proportions on the homepage and in the journal. Keep the actual brow colours. */
+/* Same proportions on the homepage and in the journal. */
 .journal .post-card-img, .journal-preview .post-card-img {
   position: relative;
   display: block;
@@ -68,10 +68,18 @@
   .journal-preview .post-card { grid-template-columns: 35% minmax(0, 1fr); gap: 14px; }
 }
 
-/* Keep the reference line and pencil in frame, with less of the cabinet on the right. */
-.post-card-img .cover-focus img[src*="/prima-clienta-trasare"] { left: 59%; }
+/* Match the proportions of the approved previews. */
+.post-card-img .cover-focus img[src$="/jurnal-periere-adela.webp"] {
+  aspect-ratio: 360 / 368;
+  object-fit: fill;
+}
+.post-card-img .cover-focus img[src$="/jurnal-degrade-sprancene.webp"],
+.post-card-img .cover-arc img {
+  aspect-ratio: 9 / 16;
+  object-fit: fill;
+}
 
-/* Flow only on portraits with clear edges. Keep the real room around tools and people. */
+/* Shared background for the remaining portrait covers. */
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
   .post-card-img .cover-focus::before {
     content: var(--wall-layer, none);
@@ -93,49 +101,3 @@
 .post-card-img .cover-focus:has(> img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(> img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(> img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }
-
-/* Flow restores the surrounding detail only. Each transparent ellipse keeps both
-   eyes and brows from the original JPG, including the two separate arch frames.
-   Coordinates follow the source image so the protected area scales with the crop. */
-@supports (mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent)) {
-  .post-card-img .cover-focus:has(> img[src$="/periere-adela.jpg"]) {
-    --detail: url("atelier/periere-adela-flow.webp");
-    --frame: 360 / 368;
-    --eyes: 26% 12% at 41.5% 41.5%;
-  }
-  .post-card-img .cover-focus:has(> img[src$="/contrast-sprancene.jpg"]) {
-    --detail: url("atelier/contrast-sprancene-flow.webp");
-    --frame: 360 / 248;
-    --eyes: 32% 22% at 41% 59%;
-    /* The landscape export adds space below the original frame. */
-    --registration: 100% 109.22%;
-  }
-  .post-card-img .cover-focus:has(> img[src$="/degrade-sprancene.jpg"]) {
-    --detail: url("atelier/degrade-sprancene-flow.webp");
-    --frame: 360 / 640;
-    --eyes: 38% 12% at 42% 35%;
-  }
-  .cover-arc > span:first-child {
-    --detail: url("atelier/arc-sprancene-flow.webp");
-    --eyes: 32% 9% at 50% 43.5%;
-  }
-  .cover-arc > span:last-child {
-    --detail: url("atelier/arc-sprancene-dupa-flow.webp");
-    --eyes: 26% 8% at 50% 42%;
-  }
-  .post-card-img .cover-arc > span::after,
-  .post-card-img .cover-focus:has(> img:is([src$="/periere-adela.jpg"], [src$="/contrast-sprancene.jpg"], [src$="/degrade-sprancene.jpg"]))::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    left: 50%;
-    top: var(--anchor, 46%);
-    width: var(--width, 100%);
-    aspect-ratio: var(--frame, 360 / 640);
-    transform: translate(-50%, calc(-1 * var(--focus)));
-    background: var(--detail) 0 0 / var(--registration, 100% 100%) no-repeat;
-    -webkit-mask-image: radial-gradient(ellipse var(--eyes), transparent 100%, black 144%);
-    mask-image: radial-gradient(ellipse var(--eyes), transparent 100%, black 144%);
-  }
-  .cover-arc { --anchor: 47%; }
-}

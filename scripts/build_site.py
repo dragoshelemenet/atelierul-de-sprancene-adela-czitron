@@ -244,53 +244,66 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
            "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/"}
 
 
+# These Flow images are for journal cards only. Article photos stay unchanged.
+for cover, w, h in (
+    ("periere-adela", 1024, 1024),
+    ("contrast-sprancene", 1200, 896),
+    ("degrade-sprancene", 768, 1376),
+    ("arc-inainte", 768, 1376),
+    ("arc-dupa", 768, 1376),
+    ("vopsea-lichida-crema", 768, 1376),
+    ("curs-individual", 896, 1200),
+    ("consultatie", 896, 1200),
+):
+    MANIFEST[f"jurnal-{cover}"] = {"1200w": {"file": f"assets/atelier/jurnal-{cover}.webp", "w": w, "h": h}}
+
 # Shared by the homepage and the journal. Percentages mark the subject in
 # the source photo, independent of the order or title of the articles.
-# (optional cover instead of the hero, vertical focus, width in percent)
+# (optional cover instead of the hero, vertical focus, width, horizontal centre in percent)
 POST_COVERS = {
-    GEL_SLUG: ("periere-adela", 44, 100),
-    GAP_SLUG: ("contrast-sprancene", 52, 118),
-    GRADIENT_SLUG: ("degrade-sprancene", 39, 104),
-    KIT_SLUG: ("trusa-brow-artist", 64, 101),
-    DRAWING_SLUG: ("masuratori-curs", 49, 177),
-    OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
-    HOME_CARE_SLUG: ("penseta-in-atelier", 49, 123),
-    CLIENT_SLUG: ("prima-clienta-trasare", 48, 132),
-    TEXTURE_SLUG: ("vopsea-lichida-crema", 30.5, 119),
-    MARKER_SLUG: (None, 20.8, 131),
-    DIRECTION_SLUG: (None, 48, 121),
-    MAPPING_SLUG: (None, 42, 100),
-    NATURAL_SLUG: (None, 50, 100),
-    TWEEZERS_SLUG: (None, 22.5, 139),
-    TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 46, 100),
-    WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 53, 100),
-    MASCARA_SLUG: (None, 46, 100),
-    PENSAT_SLUG: (None, 46, 100),
-    "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 100),
-    "prima-zi-curs-sprancene": (None, 34, 108),
-    TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100),
-    CHOICE_SLUG: (None, 47, 101),
-    BROW_SLUG: (None, 36, 100),
-    "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100),
-    "cum-alegi-creionul-pentru-sprancene": (None, 38, 125),
-    "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100),
-    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 53, 103),
-    "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100),
-    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 34, 109),
-    "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100),
-    "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100),
+    GEL_SLUG: ("jurnal-periere-adela", 44, 111, 55),
+    GAP_SLUG: ("jurnal-contrast-sprancene", 55.44, 138, 59),
+    GRADIENT_SLUG: ("jurnal-degrade-sprancene", 38.3, 111, 55),
+    KIT_SLUG: ("trusa-brow-artist", 61, 103, 50),
+    DRAWING_SLUG: ("masuratori-curs", 49, 171, 52),
+    OXIDANT_SLUG: ("oxidant-paleta", 46, 139, 50),
+    HOME_CARE_SLUG: ("penseta-in-atelier", 47, 130, 56),
+    CLIENT_SLUG: ("prima-clienta-trasare", 50, 161, 75),
+    TEXTURE_SLUG: ("jurnal-vopsea-lichida-crema", 30, 120, 56),
+    MARKER_SLUG: (None, 19, 136, 44),
+    DIRECTION_SLUG: (None, 49, 133, 35),
+    MAPPING_SLUG: (None, 42, 106, 52),
+    NATURAL_SLUG: (None, 50, 100, 50),
+    TWEEZERS_SLUG: (None, 21.7, 138, 49),
+    TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 52, 101, 50),
+    WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 52, 106, 50),
+    MASCARA_SLUG: (None, 46, 105, 50),
+    PENSAT_SLUG: (None, 51.5, 101, 50),
+    "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 110, 50),
+    "prima-zi-curs-sprancene": (None, 35, 112, 50),
+    TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100, 50),
+    CHOICE_SLUG: ("jurnal-consultatie", 46.8, 104, 50),
+    BROW_SLUG: (None, 37.4, 104, 50),
+    "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100, 50),
+    "cum-alegi-creionul-pentru-sprancene": (None, 38, 125, 50),
+    "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100, 50),
+    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 56, 106, 50),
+    "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100, 50),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 33, 108, 50),
+    "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100, 50),
+    "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100, 50),
 }
 
 
 def render_post_cover(post, page, priority=False):
     sizes = "(max-width: 740px) 30vw, 360px" if not page else "(max-width: 640px) 35vw, (max-width: 999px) 45vw, 270px"
     if post["slug"] == ARC_SLUG:
-        before = render_img(post["hero_img"], post["title"], page, priority=priority)
-        after = render_img("arc-sprancene-dupa", "", page)
+        before = render_img("jurnal-arc-inainte", post["title"], page, priority=priority)
+        after = render_img("jurnal-arc-dupa", "", page)
         return f'<span class="cover-arc"><span>{before}</span><span>{after}</span></span>'
     if post["slug"] not in POST_COVERS:
         return render_img(post.get("cover_img", post["hero_img"]), post["title"], page, priority=priority, sizes=sizes)
-    override, focus, width = POST_COVERS[post["slug"]]
+    override, focus, width, center = POST_COVERS[post["slug"]]
     key = override or post["hero_img"]
     img = render_img(key, post["title"], page, priority=priority, sizes=sizes, raw=True)
     # Reuse the measured right-hand offsets of the original comparison photos.
@@ -299,7 +312,7 @@ def render_post_cover(post, page, priority=False):
         right = render_img(key, "", page, sizes=sizes, raw=True)
         img += f'<span class="cover-right" style="--dy:{offset}%">{right}</span>'
     studio = " cover-studio" if key in {"adela-czitron-pensule-trainer", "adela-czitron-penseta-brow-artist"} else ""
-    return f'<span class="cover-focus{studio}" style="--focus:{focus}%;--width:{width}%">{img}</span>'
+    return f'<span class="cover-focus{studio}" style="--focus:{focus}%;--width:{width}%;--center:{center}%">{img}</span>'
 
 
 def modified(slug):
@@ -537,7 +550,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=6">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=7">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
