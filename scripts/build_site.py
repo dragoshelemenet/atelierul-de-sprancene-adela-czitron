@@ -248,20 +248,20 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
-    GEL_SLUG: ("periere-adela", 44, 104),
-    GAP_SLUG: ("contrast-sprancene", 60, 147),
+    GEL_SLUG: ("periere-adela", 44, 100),
+    GAP_SLUG: ("contrast-sprancene", 52, 118),
     GRADIENT_SLUG: ("degrade-sprancene", 39, 104),
     KIT_SLUG: ("trusa-brow-artist", 64, 101),
     DRAWING_SLUG: ("masuratori-curs", 49, 177),
     OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
-    HOME_CARE_SLUG: ("penseta-in-atelier", 49, 140),
-    CLIENT_SLUG: ("prima-clienta-trasare", 48, 119),
-    TEXTURE_SLUG: ("vopsea-lichida-crema", 30.6, 149),
-    MARKER_SLUG: (None, 19, 160),
+    HOME_CARE_SLUG: ("penseta-in-atelier", 49, 123),
+    CLIENT_SLUG: ("prima-clienta-trasare", 48, 132),
+    TEXTURE_SLUG: ("vopsea-lichida-crema", 30.5, 119),
+    MARKER_SLUG: (None, 20.8, 131),
     DIRECTION_SLUG: (None, 48, 121),
     MAPPING_SLUG: (None, 42, 100),
     NATURAL_SLUG: (None, 50, 100),
-    TWEEZERS_SLUG: (None, 21, 156),
+    TWEEZERS_SLUG: (None, 22.5, 139),
     TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 46, 100),
     WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 53, 100),
     MASCARA_SLUG: (None, 46, 100),
@@ -269,14 +269,14 @@ POST_COVERS = {
     "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 100),
     "prima-zi-curs-sprancene": (None, 34, 108),
     TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100),
-    CHOICE_SLUG: (None, 46, 111),
+    CHOICE_SLUG: (None, 47, 101),
     BROW_SLUG: (None, 36, 100),
     "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100),
     "cum-alegi-creionul-pentru-sprancene": (None, 38, 125),
     "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100),
     "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 53, 103),
     "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100),
-    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 33, 117),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 34, 109),
     "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100),
     "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100),
 }
@@ -537,7 +537,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=4">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=5">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
