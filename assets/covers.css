@@ -17,7 +17,7 @@
   max-width: none;
   height: auto;
   left: 50%;
-  top: 44%;
+  top: 46%;
   transform: translate(-50%, calc(var(--dy, 0%) - var(--focus)));
 }
 /* Soften the white studio backdrop at the edges of the card. */
@@ -38,10 +38,32 @@
 .post-card-img .cover-arc img { top: 47%; }
 .cover-arc > span:first-child { --focus: 44.84%; --width: 159%; }
 .cover-arc > span:last-child { --focus: 42.97%; --width: 188%; }
+/* Same proportions on the homepage and in the journal. Keep the actual brow colours. */
+.journal .post-card-img, .journal-preview .post-card-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  border-radius: 6px;
+  isolation: isolate;
+  background: #e7d9ca;
+}
+.journal .post-card-img::after, .journal-preview .post-card-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid rgb(78 50 32 / 10%);
+  background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgb(91 55 35 / 10%) 100%);
+}
+.cover-focus:has(.cover-right)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid rgb(255 249 239 / 85%);
+}
+.cover-studio { background: #ecddcd; }
+.post-card-img .cover-studio img { mix-blend-mode: multiply; }
 @media (max-width: 740px) {
-  .journal-preview .post-card { grid-template-columns: 31% minmax(0, 1fr); gap: 14px; }
-  .journal-preview .post-card .post-card-img { aspect-ratio: 5 / 4; }
-  .journal-preview .post-card-img .cover-focus img { top: 38%; }
-  .journal-preview .cover-arc > span:first-child { --width: 187%; }
-  .journal-preview .cover-arc > span:last-child { --width: 221%; }
+  .journal-preview .post-card { grid-template-columns: 35% minmax(0, 1fr); gap: 14px; }
 }

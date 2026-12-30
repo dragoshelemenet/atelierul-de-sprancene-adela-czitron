@@ -224,6 +224,14 @@ BROW_SLUG = "se-tund-sprancenele-dese"
 GUIDE_SLUGS = {TINT_SLUG, CHOICE_SLUG, *(post["slug"] for post in BLOG_POSTS if post.get("film"))}
 BROW_REQUEST = "Bună, Adela! Am citit ghidul despre sprâncene dese. Cât costă o ședință de stilizare și pensat în Pitești și când ai un loc liber?"
 
+TOPICS = {
+    "stilizare": "Stilizare", "vopsire": "Vopsire", "laminare": "Laminare",
+    "gene": "Gene", "acasa": "Îngrijire acasă", "cursuri": "Cursuri",
+}
+PAGE_SIZE = 8
+JOURNAL_PATHS = ["blog/" if i == 0 else f"blog/pagina-{i+1}/"
+                 for i in range((len(BLOG_POSTS) + PAGE_SIZE - 1) // PAGE_SIZE)]
+
 POST_BY_SLUG = {item["slug"]: item for item in BLOG_POSTS}
 POST_BY_PATH = {f"blog/{item['slug']}/": item for item in BLOG_POSTS}
 POST_DATES = {path: item["date"] for path, item in POST_BY_PATH.items()}
@@ -240,41 +248,42 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
-    GEL_SLUG: ("periere-adela", 43, 102),
-    GRADIENT_SLUG: ("degrade-sprancene", 36, 102),
+    GEL_SLUG: ("periere-adela", 44, 104),
+    GAP_SLUG: ("contrast-sprancene", 60, 147),
+    GRADIENT_SLUG: ("degrade-sprancene", 39, 104),
     KIT_SLUG: ("trusa-brow-artist", 64, 101),
-    DRAWING_SLUG: ("masuratori-curs", 43, 158),
+    DRAWING_SLUG: ("masuratori-curs", 49, 177),
     OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
-    HOME_CARE_SLUG: ("penseta-in-atelier", 46, 148),
-    CLIENT_SLUG: ("prima-clienta-trasare", 43, 125),
-    TEXTURE_SLUG: ("vopsea-lichida-crema", 29.8, 114),
-    MARKER_SLUG: (None, 24.5, 100),
-    DIRECTION_SLUG: (None, 44, 107),
+    HOME_CARE_SLUG: ("penseta-in-atelier", 49, 140),
+    CLIENT_SLUG: ("prima-clienta-trasare", 48, 119),
+    TEXTURE_SLUG: ("vopsea-lichida-crema", 30.6, 149),
+    MARKER_SLUG: (None, 19, 160),
+    DIRECTION_SLUG: (None, 48, 121),
     MAPPING_SLUG: (None, 42, 100),
     NATURAL_SLUG: (None, 50, 100),
-    TWEEZERS_SLUG: (None, 25.5, 112),
+    TWEEZERS_SLUG: (None, 21, 156),
     TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 46, 100),
     WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 53, 100),
     MASCARA_SLUG: (None, 46, 100),
     PENSAT_SLUG: (None, 46, 100),
     "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 100),
-    "prima-zi-curs-sprancene": (None, 29, 100),
+    "prima-zi-curs-sprancene": (None, 34, 108),
     TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100),
-    CHOICE_SLUG: (None, 42, 100),
+    CHOICE_SLUG: (None, 46, 111),
     BROW_SLUG: (None, 36, 100),
     "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100),
-    "cum-alegi-creionul-pentru-sprancene": (None, 36, 100),
+    "cum-alegi-creionul-pentru-sprancene": (None, 38, 125),
     "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100),
-    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 48, 100),
+    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 53, 103),
     "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100),
-    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 31, 100),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": (None, 33, 117),
     "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100),
-    "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 35, 100),
+    "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100),
 }
 
 
 def render_post_cover(post, page, priority=False):
-    sizes = "(max-width: 740px) 30vw, 360px" if not page else "(max-width: 759px) 92vw, 550px"
+    sizes = "(max-width: 740px) 30vw, 360px" if not page else "(max-width: 640px) 35vw, (max-width: 999px) 45vw, 270px"
     if post["slug"] == ARC_SLUG:
         before = render_img(post["hero_img"], post["title"], page, priority=priority)
         after = render_img("arc-sprancene-dupa", "", page)
@@ -294,7 +303,9 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
-    if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
+    if slug in JOURNAL_PATHS or slug in {f"blog/{ARC_SLUG}/", "blog/cum-alegi-creionul-pentru-sprancene/"}:
+        return "2026-12-30"
+    if slug in {"", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
                 "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/", "blog/cum-alegi-creionul-pentru-sprancene/",
                 f"blog/{TINT_SLUG}/", "blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/",
                 "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/", f"blog/{TWEEZERS_SLUG}/",
@@ -352,7 +363,7 @@ def build_json_ld(
             "inLanguage": "ro",
             "isPartOf": {"@id": f"{SITE_URL}#website"},
             "about": {"@id": f"{SITE_URL}#salon"},
-            "datePublished": POST_DATES.get(slug_path, BRAND["date_published"]),
+            "datePublished": POST_DATES.get(slug_path, "2026-12-30" if slug_path in JOURNAL_PATHS[1:] else BRAND["date_published"]),
             "dateModified": modified(slug_path),
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -520,11 +531,13 @@ def render_shell(
     wa_programare = whatsapp(post.get("request", message))
     guide_css = f'\n  <link rel="stylesheet" href="{p}assets/brow-study.css?v=3">' if post.get("slug") in GUIDE_SLUGS | {BROW_SLUG} else ""
 
-    if slug_path.startswith("blog/") and not guide_css:
+    if post and not guide_css:
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
-    if slug_path in ("", "blog/") and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=2">'
+    if slug_path in JOURNAL_PATHS:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
+    if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=3">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
@@ -553,7 +566,7 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/pensat.css?v=1">'
     if post.get("slug") == TINT_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/durata-vopsire.css?v=1">'
-    if slug_path == "blog/" or post.get("slug") in GUIDE_SLUGS:
+    if post.get("slug") in GUIDE_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/laminare-sau-stilizare.css?v=1">'
 
     return f"""<!doctype html>
@@ -567,7 +580,7 @@ def render_shell(
   <meta name="description" content="{esc(desc)}">
   <meta name="robots" content="{robots_val}">
   {hreflang_tags}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{'article' if post else 'website'}">
   <meta property="og:locale" content="ro_RO">
   <meta property="og:site_name" content="{esc(BRAND['name'])}">
   <meta property="og:title" content="{esc(title)}">
@@ -2335,7 +2348,7 @@ def build_brow_guide(post, slug):
     image = MANIFEST[post["hero_img"]]["1200w"]
     article = {
         "@type": "BlogPosting", "@id": f"{SITE_URL}{slug}#article",
-        "headline": post["title"], "description": post["meta_desc"],
+        "articleSection": TOPICS[post["topics"][0]], "headline": post["title"], "description": post["meta_desc"],
         "image": f"{SITE_URL}{image['file']}", "inLanguage": "ro",
         "datePublished": post["date"], "dateModified": modified(slug),
         "author": {"@id": f"{SITE_URL}#adela-czitron"},
@@ -2462,60 +2475,94 @@ def render_brow_study(post, slug):
 </article>"""
 
 
-def build_blog():
-    slug = "blog/"
+def journal_nav(page, slug):
+    def link(n, text, label):
+        current = ' aria-current="page"' if page == n else ""
+        if not 1 <= n <= len(JOURNAL_PATHS):
+            return f'<span aria-hidden="true">{text}</span>'
+        return f'<a href="{href_to(JOURNAL_PATHS[n-1], slug)}" aria-label="{label}"{current}>{text}</a>'
+    pages = [link(page-1, "←", "Pagina anterioară")]
+    pages.extend(link(n, n, f"Pagina {n}") for n in range(1, len(JOURNAL_PATHS)+1))
+    pages.append(link(page+1, "→", "Pagina următoare"))
+    return "".join(pages)
+
+
+def build_journal_page(page, slug):
+    start = (page-1) * PAGE_SIZE
+    posts = BLOG_POSTS[start:start+PAGE_SIZE]
     title = "Jurnalul atelierului | Sprâncene și gene cu Adela Czitron"
     desc = "Îți arăt cum aleg forma și culoarea sprâncenelor, ce poți face acasă după laminare și cum lucrăm împreună la cursurile individuale din Pitești."
+    crumbs = [("Acasă", ""), ("Blog", "blog/")]
+    if page > 1:
+        title = f"Jurnalul atelierului · Pagina {page} | Adela Czitron"
+        desc = f"Pagina {page} din jurnalul meu. " + " ".join(p["title"] for p in posts[:2])
+        if len(desc) > 160:
+            desc = f"Pagina {page} din jurnalul meu. {posts[0]['title']}"
+        crumbs.append((f"Pagina {page}", slug))
 
-    cards = []
-    for idx, post in enumerate(BLOG_POSTS):
-        p_slug = f"{post['slug']}/"
-        cards.append(
-            f'<article class="post-card">'
-            f'<a href="{esc(p_slug)}" class="post-card-img">'
-            f'{render_post_cover(post, slug, priority=(idx == 0))}'
-            f"</a>"
-            f'<div class="post-card-body">'
-            f'<span class="post-tag">{esc(post["tag"])} · {esc(post["read_min"])}</span>'
-            f'<h2><a href="{esc(p_slug)}">{esc(post["title"])}</a></h2>'
-            f'<p>{esc(post["excerpt"])}</p>'
-            f'<a class="post-link" href="{esc(p_slug)}" aria-label="Citește articolul · {esc(post["title"])}">Citește articolul →</a>'
-            f"</div></article>"
+    def card(index, post):
+        path = href_to(f"blog/{post['slug']}/", slug)
+        topics = post["topics"]
+        category = TOPICS[topics[0]]
+        keywords = " ".join((post["tag"], post["slug"], post["excerpt"], *(TOPICS[t] for t in topics)))
+        return (
+            f'<article class="post-card" data-order="{index}" data-topics="{" ".join(topics)}" data-terms="{esc(keywords)}">'
+            f'<a class="journal-story" href="{path}" aria-labelledby="titlu-{index}">'
+            f'<span class="post-card-img">{render_post_cover(post, slug, priority=index == start)}</span>'
+            f'<div class="journal-copy"><span class="post-tag">{category} <span>· {esc(post["read_min"])}</span></span>'
+            f'<h2 class="journal-title" id="titlu-{index}">{esc(post["title"])}</h2></div></a></article>'
         )
 
+    cards, reserve = [], []
+    for index, post in enumerate(BLOG_POSTS):
+        (cards if start <= index < start+len(posts) else reserve).append(card(index, post))
+    filters = "".join(f'<button type="button" data-topic="{key}" aria-pressed="false">{label}</button>'
+                      for key, label in TOPICS.items())
     body = f"""
-<section class="page-hero">
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Blog</span></nav>
+<section class="journal container" data-size="{PAGE_SIZE}" data-page="{page}">
+  <nav class="breadcrumbs" aria-label="Navigare"><a href="{prefix_for(slug)}">Acasă</a> <span>/</span> <a href="{href_to('blog/',slug)}">Blog</a></nav>
+  <div class="journal-heading">
     <h1>Jurnalul atelierului</h1>
-    <div class="quick-answer-box" style="max-width:780px">
-      Ce pot păstra dintr-o poză care îți place? Când tund sprâncenele? Îți răspund aici, cu exemple din atelier.
-    </div>
+    <label class="journal-search" hidden>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="Caută în toate articolele" placeholder="Caută în jurnal" maxlength="80" autocomplete="off">
+    </label>
   </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="cards-2-grid journal-grid">
-      {"".join(cards)}
+  <div class="journal-tools">
+    <div class="journal-topics" role="group" aria-label="Filtrează după subiect" hidden>
+      <button type="button" data-topic="" aria-pressed="true">Toate</button>{filters}
     </div>
+    <span class="journal-count" role="status" aria-atomic="true">{start+1}-{start+len(posts)} din {len(BLOG_POSTS)}</span>
   </div>
+  <div class="journal-list" tabindex="-1">{"".join(cards)}</div>
+  <div class="journal-empty" hidden>
+    <p>N-am găsit articole pentru această căutare.</p>
+    <button type="button">Vezi toate articolele</button>
+  </div>
+  <nav class="journal-pages" aria-label="Paginile jurnalului">{journal_nav(page, slug)}</nav>
+  <template id="journal-archive">{"".join(reserve)}</template>
 </section>
+<script src="{prefix_for(slug)}assets/journal.js?v=1" defer></script>
 """
     listing = {
-        "@type": "ItemList", "@id": f"{SITE_URL}blog/#articole",
-        "name": "Jurnalul atelierului",
+        "@type": "ItemList", "@id": f"{SITE_URL}{slug}#articole",
+        "name": title, "numberOfItems": len(posts),
         "itemListElement": [
             {"@type": "ListItem", "position": i, "name": p["title"], "url": f"{SITE_URL}blog/{p['slug']}/"}
-            for i, p in enumerate(BLOG_POSTS, 1)
+            for i, p in enumerate(posts, 1)
         ],
     }
-    jld = build_json_ld(slug, title, desc, [("Acasă", ""), ("Blog", slug)], extra_nodes=[listing])
+    jld = build_json_ld(slug, title, desc, crumbs, extra_nodes=[listing])
     write_page(slug, render_shell(
-        slug, title, desc, body, jld, active_nav=slug,
+        slug, title, desc, body, jld, active_nav="blog/",
         og_image_rel=JOURNAL_CARD,
         og_image_alt="Adela Czitron, Jurnalul atelierului. Sprâncene, gene și cursuri.",
     ))
+
+
+def build_blog():
+    for page, slug in enumerate(JOURNAL_PATHS, 1):
+        build_journal_page(page, slug)
 
     # Individual Blog Posts
     for post in BLOG_POSTS:
@@ -2549,6 +2596,16 @@ def build_blog():
         if offer == "programa":
             target, label = "cursuri-academie/#programa", "Programă și prețuri"
             question = "Ce ai vrea să înveți la curs?"
+            rows = "".join(
+                f'<a href="../../cursuri-academie/#{course["id"]}">'
+                f'<span>{esc(course["name"])}<br><small>{esc(course["duration"])}</small></span>'
+                f'<span>{course_price(course).replace(" ", "&nbsp;")}&nbsp;↗</span></a>'
+                for course in COURSES
+            )
+            sections_html.append(
+                '<h2>Cât costă cursurile individuale în Pitești?</h2>'
+                f'<div class="reading-list">{rows}</div>'
+            )
         else:
             target = f"servicii/#{offer}"
             label = next(t[1] for t in TREATMENTS if t[0] == offer)
@@ -2563,7 +2620,7 @@ def build_blog():
             {
                 "@type": "BlogPosting",
                 "@id": f"{SITE_URL}{a_slug}#article",
-                "headline": post["title"],
+                "articleSection": TOPICS[post["topics"][0]], "headline": post["title"],
                 "description": post["meta_desc"],
                 "image": f"{SITE_URL}{MANIFEST[post['hero_img']]['1200w']['file']}",
                 "datePublished": post["date"],
@@ -2872,7 +2929,7 @@ def build_discovery_files():
         "galerie/",
         "despre-adela/",
         "recenzii/",
-        "blog/",
+        *JOURNAL_PATHS,
         *[f"blog/{p['slug']}/" for p in BLOG_POSTS],
         "cum-ajung/",
         "contact/",

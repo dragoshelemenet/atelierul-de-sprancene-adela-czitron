@@ -234,6 +234,7 @@ BLOG_POSTS = [
     {
         "slug": "gel-de-sprancene-fara-urme-albe",
         "tag": "Machiaj acasă",
+        "topics": ["acasa"],
         "title": "Cum aplic gelul de sprâncene fără să rămână urme albe?",
         "meta_title": "Gel de sprâncene fără urme albe | Adela Czitron",
         "meta_desc": "Îți arăt cum șterg surplusul de gel pe marginea tubului și când revin cu o periuță curată. Poți urmări mișcarea și la jumătate de viteză.",
@@ -279,6 +280,7 @@ BLOG_POSTS = [
     {
         "slug": "goluri-in-sprancene-dupa-vopsire",
         "tag": "Culoare și densitate",
+        "topics": ["vopsire", "stilizare"],
         "cover_img": "contrast-sprancene",
         "title": "De ce se văd mai tare golurile din sprâncene după vopsire?",
         "meta_title": "Goluri în sprâncene după vopsire | Adela Czitron",
@@ -325,6 +327,7 @@ BLOG_POSTS = [
     {
         "slug": "inceput-prea-patrat-sprancene",
         "tag": "Vopsire în degradeu",
+        "topics": ["vopsire"],
         "title": "Cum evit începutul prea pătrat al sprâncenelor?",
         "meta_title": "Sprâncene cu început prea pătrat? | Adela Czitron",
         "meta_desc": "Îți place grosimea sprâncenelor, dar în față par desenate cu rigla? Compară cele două variante și vezi cum las culoarea mai discretă lângă nas.",
@@ -370,6 +373,7 @@ BLOG_POSTS = [
     {
         "slug": "prima-trusa-brow-artist",
         "tag": "Trusa de început",
+        "topics": ["cursuri"],
         "title": "Ce pun în prima trusă de Brow Artist?",
         "meta_title": "Prima trusă de Brow Artist. Ce cumpăr? | Adela Czitron",
         "meta_desc": "Ce pensetă aleg, la ce îmi trebuie două pensule și ce pot cumpăra mai târziu? Bifează ce ai deja pentru stilizare și vopsirea sprâncenelor.",
@@ -427,6 +431,7 @@ BLOG_POSTS = [
     {
         "slug": "curs-sprancene-fara-talent-la-desen",
         "tag": "Primul curs",
+        "topics": ["cursuri"],
         "title": "Pot face un curs de sprâncene dacă nu am talent la desen?",
         "meta_title": "Curs de sprâncene fără talent la desen? | Adela Czitron",
         "meta_desc": "Poți începe de la zero, chiar dacă nu ai mai ținut o pensetă în mână. Încearcă exercițiul cu două sprâncene și vezi ce înveți la cursul din Pitești.",
@@ -471,6 +476,7 @@ BLOG_POSTS = [
     {
         "slug": "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene",
         "tag": "Colorimetrie",
+        "topics": ["vopsire", "cursuri"],
         "title": "De ce aceeași vopsea de sprâncene dă rezultate diferite?",
         "meta_title": "Cum aleg oxidantul pentru vopseaua de sprâncene | Adela Czitron",
         "meta_desc": "Ce verific după laminare și când am de acoperit fire albe? Îți explic cum aleg oxidantul și cum deosebesc culoarea firului de amprenta de pe piele.",
@@ -523,6 +529,7 @@ BLOG_POSTS = [
     {
         "slug": "pensat-acasa-intre-programari",
         "tag": "Îngrijire acasă",
+        "topics": ["acasa", "stilizare"],
         "title": "Pot să mă pensez singură între două programări?",
         "meta_title": "Pensatul acasă între programări. Ce fire las? | Adela Czitron",
         "meta_desc": "Ce faci cu un fir care iese de sub arc? Îți arăt cum verifici forma în oglindă și cum îți aranjezi sprâncenele acasă înainte de o petrecere.",
@@ -572,6 +579,7 @@ BLOG_POSTS = [
     {
         "slug": "prima-clienta-dupa-cursul-de-sprancene",
         "tag": "După curs",
+        "topics": ["cursuri"],
         "title": "Cum mă descurc singură cu prima clientă după cursul de sprâncene?",
         "meta_title": "Prima clientă după cursul de sprâncene | Adela Czitron",
         "meta_desc": "La prima mea clientă îmi tremura penseta. Îți las patru repere pentru prima programare, de la discuția în oglindă până la verificarea formei.",
@@ -622,6 +630,7 @@ BLOG_POSTS = [
     {
         "slug": "vopsea-lichida-sau-crema-pentru-sprancene",
         "tag": "Vopsirea sprâncenelor",
+        "topics": ["vopsire", "cursuri"],
         "title": "Vopsea lichidă sau cremă pentru sprâncene?",
         "meta_title": "Vopsea lichidă sau cremă pentru sprâncene? | Adela Czitron",
         "meta_desc": "Pe ten mixt pot folosi ambele texturi. Îți arăt cum aleg vopseaua după pielea de sub fire și tipul firului, cu un exercițiu pentru cursante.",
@@ -673,6 +682,7 @@ BLOG_POSTS = [
     {
         "slug": "sprancene-cu-arc-prea-ascutit",
         "tag": "Corecția formei",
+        "topics": ["stilizare"],
         "title": "Cum corectez sprâncenele cu arcul prea ascuțit?",
         "meta_title": "Sprâncene cu arc prea ascuțit. Ce schimb? | Adela Czitron",
         "meta_desc": "La clienta mea, mijlocul sprâncenei era mai gros decât începutul. Compară forma înainte și după stilizare și vezi ce am schimbat la arc și la coadă.",
@@ -713,11 +723,12 @@ BLOG_POSTS = [
         ],
         "service": "stilizare",
         "request": "Bună, Adela! Mi se pare că am arcul sprâncenelor prea ascuțit. Aș vrea să păstrez grosimea și să îndulcim forma. Când ai un loc la stilizare în Pitești?",
-        "related": ["brow-mapping-inainte-de-pensat", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "cum-ceri-sprancene-naturale-la-salon"],
+        "related": ["brow-mapping-inainte-de-pensat", "corectarea-asimetriei-sprancenelor-tonare-vopsire", "fotografia-de-inspiratie-forma-sprancenelor"],
     },
     {
         "slug": "cum-desenezi-fire-cu-markerul-de-sprancene",
         "tag": "Machiaj acasă",
+        "topics": ["acasa"],
         "title": "Cum desenezi fire subțiri cu markerul de sprâncene?",
         "meta_title": "Fire subțiri cu markerul de sprâncene | Adela Czitron",
         "meta_desc": "Îți arăt cum încerc markerul pe dosul mâinii, unde ridic vârful și cum completez un gol. Exersează trei linii scurte pe fișa de desen.",
@@ -765,6 +776,7 @@ BLOG_POSTS = [
     {
         "slug": "directia-firelor-la-laminarea-sprancenelor",
         "tag": "Curs de laminare",
+        "topics": ["laminare", "cursuri"],
         "title": "Cum așezi firele la laminarea sprâncenelor?",
         "meta_title": "Cum așezi firele la laminarea sprâncenelor? | Adela Czitron",
         "meta_desc": "Urmărește pe o fotografie din atelier cum schimb direcția periuței de la începutul sprâncenei spre arc și coadă. Îți arăt și ce verific când ridici mâna.",
@@ -811,6 +823,7 @@ BLOG_POSTS = [
     {
         "slug": "brow-mapping-inainte-de-pensat",
         "tag": "Brow mapping",
+        "topics": ["stilizare", "cursuri"],
         "title": "Ce este brow mapping și de ce măsor înainte de pensat?",
         "meta_title": "Brow mapping înainte de pensat | Adela Czitron",
         "meta_desc": "Cum stabilesc începutul, arcul și coada sprâncenei? Ascunde ultimul fir pe desen și vezi cât din lungimea cozii ai pierde dacă l-ai pensa.",
@@ -856,6 +869,7 @@ BLOG_POSTS = [
     {
         "slug": "cum-ceri-sprancene-naturale-la-salon",
         "tag": "Prima programare",
+        "topics": ["stilizare"],
         "title": "Cum ceri sprâncene naturale la salon?",
         "meta_title": "Cum ceri sprâncene naturale la salon? | Adela Czitron",
         "meta_desc": "Vrei să păstrezi grosimea, să se vadă firele de la început sau să completezi doar coada? Alege ce îți place și pregătește mesajul pentru prima programare.",
@@ -920,6 +934,7 @@ BLOG_POSTS = [
     {
         "slug": "cum-tii-penseta-la-pensat",
         "tag": "Tehnica pensatului",
+        "topics": ["stilizare", "cursuri"],
         "title": "Cum ții penseta ca să nu-ți scape firul?",
         "meta_title": "Cum ții penseta la pensat? Poziția mâinii | Adela Czitron",
         "meta_desc": "Îți scapă firul din pensetă? Îți arăt unde sprijin inelarul, cum verific mișcarea vârfului și ce poți exersa pe un fir de ață înainte să lucrezi pe model.",
@@ -972,6 +987,7 @@ BLOG_POSTS = [
     {
         "slug": "greseli-vopsire-sprancene",
         "tag": "Perfecționare · Vopsire",
+        "topics": ["vopsire", "cursuri"],
         "title": "Ai schimbat trei vopsele de sprâncene. Ce verifici acum?",
         "meta_title": "Greșeli la vopsirea sprâncenelor. Ce verific? | Adela Czitron",
         "meta_desc": "Vopseaua prinde neuniform, nuanța e prea închisă sau coada iese prea lată? Îți arăt cum verific pregătirea pielii, alegerea culorii și aplicarea cu pensula.",
@@ -1024,6 +1040,7 @@ BLOG_POSTS = [
     {
         "slug": "pensat-cu-ceara-sau-cu-ata",
         "tag": "Stilizare și pensat",
+        "topics": ["stilizare"],
         "title": "Pensat cu ceară sau cu ață?",
         "meta_title": "Pensat cu ceară sau cu ață? Cum aleg | Adela Czitron",
         "meta_desc": "Folosesc ceara cel mai des. Îți arăt cum lucrez cu ața, de ce te întreb dacă folosești retinol și când e mai bine să amânăm pensatul.",
@@ -1074,6 +1091,7 @@ BLOG_POSTS = [
     {
         "slug": "rimel-dupa-laminarea-genelor",
         "tag": "Îngrijirea genelor",
+        "topics": ["gene", "laminare", "acasa"],
         "title": "Când pot folosi rimel după laminarea genelor?",
         "meta_title": "Rimel după laminarea genelor. Când îl aplici? | Adela Czitron",
         "meta_desc": "Îți recomand să lași 24 de ore între laminarea genelor și rimel. Calculează când te poți machia sau când să programezi ședința înainte de un eveniment.",
@@ -1109,6 +1127,7 @@ BLOG_POSTS = [
     {
         "slug": "sprancene-prea-subtiri-dupa-pensat",
         "tag": "Stilizare și pensat",
+        "topics": ["stilizare"],
         "title": "Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri?",
         "meta_title": "Sprâncene prea subțiri după pensat? | Adela Czitron",
         "meta_desc": "Îți arăt cum stabilim împreună ce fire păstrăm înainte de pensat, ce poți face dacă ai subțiat coada și când să lași penseta deoparte.",
@@ -1140,11 +1159,12 @@ BLOG_POSTS = [
             ("Pot să aleg doar pensatul, fără vopsire sau laminare?", "Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pitești. Stabilim forma și păstrăm culoarea ta naturală."),
         ],
         "request": "Bună, Adela! La ultimul pensat mi-au rămas sprâncenele prea subțiri. Aș vrea să văd forma în oglindă înainte de pensat și să păstrăm cât mai mult din grosime. Când ai un loc liber în Pitești și cât costă stilizarea?",
-        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "pensat-acasa-intre-programari", "se-tund-sprancenele-dese"],
+        "related": ["pensat-cu-ceara-sau-cu-ata", "pensat-acasa-intre-programari", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "ziua-a-doua-curs-vopsire-sprancene",
         "tag": "Curs de bază · Ziua 2",
+        "topics": ["cursuri", "vopsire"],
         "title": "Două cliente șatene. Alegi aceeași vopsea?",
         "meta_title": "Cum alegi vopseaua de sprâncene? Ziua 2 la curs | Adela Czitron",
         "meta_desc": "În ziua a doua la cursul de sprâncene din Pitești, îți arăt cum alegi textura și nuanța, exersezi pe piele artificială și vopsești două modele.",
@@ -1193,6 +1213,7 @@ BLOG_POSTS = [
     {
         "slug": "prima-zi-curs-sprancene",
         "tag": "Curs de bază",
+        "topics": ["cursuri", "stilizare"],
         "title": "Ce faci în prima zi la cursul de sprâncene?",
         "meta_title": "Prima zi la cursul de sprâncene în Pitești | Adela Czitron",
         "meta_desc": "Poți veni la curs fără experiență? Îți arăt cum trecem de la desen la pensat, ce verificăm în oglindă și cum lucrezi pe două modele în prima zi.",
@@ -1236,6 +1257,7 @@ BLOG_POSTS = [
     {
         "slug": "cat-tine-vopseaua-pe-sprancene",
         "tag": "Vopsire",
+        "topics": ["vopsire"],
         "title": "Cât ține vopseaua pe sprâncene?",
         "meta_title": "Cât ține vopseaua pe sprâncene? Piele și fir | Adela Czitron",
         "meta_desc": "Pe piele, culoarea se estompează în câteva zile. Pe fire poate ține săptămâni. Îți arăt cum verifici acasă ce s-a schimbat înainte de o nouă vopsire.",
@@ -1271,6 +1293,7 @@ BLOG_POSTS = [
     {
         "slug": "laminare-sau-stilizare-sprancene",
         "tag": "Laminare și stilizare",
+        "topics": ["laminare", "stilizare"],
         "title": "Am nevoie de laminare sau e suficientă stilizarea?",
         "meta_title": "Laminare sau stilizare a sprâncenelor? | Adela Czitron",
         "meta_desc": "Când aleg laminarea și când e suficientă stilizarea? Vezi cum am schimbat forma și culoarea sprâncenelor unei cliente la atelierul din Pitești.",
@@ -1306,6 +1329,7 @@ BLOG_POSTS = [
     {
         "slug": "se-tund-sprancenele-dese",
         "tag": "Stilizare",
+        "topics": ["stilizare"],
         "title": "Se tund sprâncenele dese?",
         "meta_title": "Se tund sprâncenele dese? Tuns sau rarefiere | Adela Czitron",
         "meta_desc": "Îți arăt cum aleg între tuns și rarefiere când ai sprâncenele dese și cum am corectat forma după ce firele de la început au fost tunse prea scurt.",
@@ -1348,6 +1372,7 @@ BLOG_POSTS = [
     {
         "slug": "fotografia-de-inspiratie-forma-sprancenelor",
         "tag": "Forma sprâncenelor",
+        "topics": ["stilizare"],
         "title": "Ce pot adapta dintr-o poză cu sprâncenele care îți plac?",
         "meta_title": "Forma sprâncenelor după o fotografie | Adela Czitron",
         "meta_desc": "Cum folosești o fotografie la stilizarea sprâncenelor. Ce putem adapta la forma ta și de ce merită să păstrezi firele până la programare.",
@@ -1387,8 +1412,9 @@ BLOG_POSTS = [
     {
         "slug": "cum-alegi-creionul-pentru-sprancene",
         "tag": "Machiaj acasă",
+        "topics": ["acasa"],
         "title": "Cum alegi creionul de sprâncene pentru a completa un gol?",
-        "meta_title": "Cum alegi creionul de sprâncene și nuanța potrivită",
+        "meta_title": "Cum alegi creionul de sprâncene | Adela Czitron",
         "meta_desc": "Încearcă nuanța lângă fire, verifică rezultatul la lumină naturală și vezi unde merită să oprești conturul înainte să încarci sprânceana.",
         "hero_img": "definire-sprancene-bruneta-pitesti",
         "date": "2026-12-29",
@@ -1423,6 +1449,7 @@ BLOG_POSTS = [
     {
         "slug": "deschidere-chimica-tonare-sprancene-vs-decolorare",
         "tag": "Tonare",
+        "topics": ["vopsire"],
         "title": "Sprâncene prea închise. Când aleg tonarea?",
         "meta_title": "Tonarea sprâncenelor prea închise | Adela Czitron",
         "meta_desc": "Îți arăt cum deosebesc o nuanță prea închisă de o zonă prea deasă și când aleg tonarea, rarefierea sau vopsirea sprâncenelor.",
@@ -1463,6 +1490,7 @@ BLOG_POSTS = [
     {
         "slug": "laminare-gene-coreeana-korean-lash-lift-ghid",
         "tag": "Korean Lash Lift",
+        "topics": ["gene", "laminare"],
         "title": "Cum arată un Korean Lash Lift pe gene drepte sau scurte?",
         "meta_title": "Korean Lash Lift pe gene scurte sau drepte | Adela Czitron",
         "meta_desc": "Vezi din profil unde începe curbura după laminarea coreeană a genelor, cum aleg bigudiul și când poți folosi din nou rimel.",
@@ -1504,6 +1532,7 @@ BLOG_POSTS = [
     {
         "slug": "corectarea-asimetriei-sprancenelor-tonare-vopsire",
         "tag": "Asimetrie",
+        "topics": ["stilizare", "vopsire"],
         "title": "O sprânceană pare mai sus decât cealaltă. Ce pot corecta?",
         "meta_title": "Cum corectez asimetria sprâncenelor | Adela Czitron",
         "meta_desc": "Îți arăt ce verific înainte să pensez o sprânceană care pare mai sus decât cealaltă. Vezi cum schimbă forma aparentă densitatea și culoarea firelor.",
@@ -1545,9 +1574,10 @@ BLOG_POSTS = [
     {
         "slug": "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1",
         "tag": "Cursuri individuale",
+        "topics": ["cursuri", "laminare", "gene"],
         "title": "Cum alegi un curs individual de sprâncene sau laminare?",
         "meta_title": "Curs de sprâncene sau laminare? Cum alegi | Adela Czitron",
-        "meta_desc": "Îți explic ce exersezi la cursul de bază, când alegi laminarea și cum lucrăm împreună pe model la cursurile individuale din Pitești.",
+        "meta_desc": "Compară prețurile și durata cursurilor individuale din Pitești. Îți arăt ce exersezi pe model la stilizare, laminarea sprâncenelor și Korean Lash Lift.",
         "hero_img": "curs-individual-demonstratie-adela",
         "date": "2026-12-27",
         "read_min": "2 min",
@@ -1570,7 +1600,7 @@ BLOG_POSTS = [
             ]),
             ("Dacă vrei să înveți laminarea", [
                 "Pentru sprâncene, lucrăm la direcția firelor și la câtă culoare aplici după laminare. Pentru gene, lucrăm la alegerea curburii și la tehnica de laminare coreeană.",
-                "Fiecare curs de laminare durează o zi. Dacă te interesează ambele, le poți face împreună în două zile. În programa de mai jos găsești separat prețul fiecărei variante.",
+                "Fiecare curs de laminare durează o zi. Dacă te interesează ambele, le poți face împreună în două zile. Apasă pe cursul care te interesează ca să vezi ce exersezi pe model.",
             ]),
         ],
         "faqs": [
@@ -1580,11 +1610,12 @@ BLOG_POSTS = [
         ],
         "offer": "programa",
         "request": "Bună, Adela! Mă interesează cursurile individuale din Pitești. Mă poți ajuta să aleg cursul potrivit și să verific datele disponibile?",
-        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "prima-clienta-dupa-cursul-de-sprancene"],
+        "related": ["prima-zi-curs-sprancene", "ziua-a-doua-curs-vopsire-sprancene", "laminare-gene-coreeana-korean-lash-lift-ghid"],
     },
     {
         "slug": "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi",
         "tag": "Vopsirea sprâncenelor",
+        "topics": ["vopsire"],
         "title": "Henna sau vopsea pentru sprâncene? Cum aleg după fir și piele",
         "meta_title": "Henna sau vopsea chimică pentru sprâncene? | Adela Czitron",
         "meta_desc": "Cum aleg între henna și vopsea chimică în funcție de fir și piele, cum acopăr golurile fir cu fir și cum obțin un efect natural sau grafic.",
@@ -1624,6 +1655,7 @@ BLOG_POSTS = [
     {
         "slug": "ingrijire-dupa-laminare-sprancene-cat-tine-efectul",
         "tag": "Îngrijire acasă",
+        "topics": ["laminare", "acasa"],
         "title": "Cum îți îngrijești sprâncenele după laminare?",
         "meta_title": "Îngrijirea sprâncenelor după laminare | Adela Czitron",
         "meta_desc": "Ce îți recomand în prima zi după laminarea sprâncenelor, cum așezi firele dimineața și când revii pentru întreținere sau o nouă laminare.",

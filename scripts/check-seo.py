@@ -6,7 +6,8 @@ from pathlib import Path
 import json
 import re
 import xml.etree.ElementTree as ET
-from content_data import SITE_URL
+from urllib.parse import urljoin
+from content_data import BLOG_POSTS, SITE_URL
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
@@ -30,6 +31,8 @@ class SEOPage(HTMLParser):
         self.alternates = []
         self.scripts = []
         self.body_text = []
+        self.journal_links = []
+        self.in_template = False
         self.in_body = False
         self.in_style = False
         self.curr_script = None
@@ -41,7 +44,11 @@ class SEOPage(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "html":
+        if tag == "template":
+            self.in_template = True
+        elif tag == "a" and "journal-story" in a.get("class", "").split() and not self.in_template:
+            self.journal_links.append(a["href"])
+        elif tag == "html":
             self.lang = a.get("lang", "")
         elif tag == "title":
             self.in_title = True
@@ -63,7 +70,9 @@ class SEOPage(HTMLParser):
             self.curr_script = [] if a.get("type") == "application/ld+json" else False
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "template":
+            self.in_template = False
+        elif tag == "title":
             self.in_title = False
         elif tag == "body":
             self.in_body = False
@@ -99,6 +108,7 @@ pages = {}
 titles_seen = {}
 descs_seen = {}
 faq_schemas = 0
+journal_articles = []
 
 for path in sorted(ROOT.rglob("index.html")):
     if ".git" in path.parts:
@@ -131,6 +141,13 @@ for path in sorted(ROOT.rglob("index.html")):
     if ("ro", expected) not in page.alternates or ("x-default", expected) not in page.alternates:
         errors.append(f"{rel}: missing self/x-default hreflang")
 
+    if page.journal_links:
+        visible = [urljoin(expected, link) for link in page.journal_links]
+        journal_articles.extend(visible)
+        lists = [n for data in page.scripts for n in walk_graph(data) if n.get("@type") == "ItemList"]
+        if len(lists) != 1 or [item.get("url") for item in lists[0]["itemListElement"]] != visible:
+            errors.append(f"{rel}: archive links differ from ItemList")
+
     visible_norm = norm(" ".join(page.body_text))
     if not page.scripts:
         errors.append(f"{rel}: missing JSON-LD script")
@@ -145,6 +162,10 @@ for path in sorted(ROOT.rglob("index.html")):
                         errors.append(f"{rel}: FAQ question not visible in HTML: {q_obj.get('name')}")
                     if not a_txt or a_txt not in visible_norm:
                         errors.append(f"{rel}: FAQ answer not visible in HTML: {q_obj.get('name')}")
+
+# Filter-only cards are inert. Each article must also be reachable once via ordinary pagination.
+if Counter(journal_articles) != Counter(f"{SITE_URL}blog/{p['slug']}/" for p in BLOG_POSTS):
+    errors.append("The static journal pages must list each article exactly once")
 
 xml = ET.parse(ROOT / "sitemap.xml")
 entries = xml.findall("s:url", NS)
