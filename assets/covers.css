@@ -20,6 +20,14 @@
   top: 44%;
   transform: translate(-50%, calc(var(--dy, 0%) - var(--focus)));
 }
+/* Soften the white studio backdrop at the edges of the card. */
+.cover-studio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 28%, rgb(170 120 79 / 16%) 100%);
+  pointer-events: none;
+}
 .post-card-img .cover-arc {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -221,19 +221,19 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
-    MARKER_SLUG: (None, 19, 110),
+    MARKER_SLUG: (None, 24.5, 100),
     DIRECTION_SLUG: (None, 44, 107),
     MAPPING_SLUG: (None, 42, 100),
     NATURAL_SLUG: (None, 50, 100),
-    TWEEZERS_SLUG: (None, 22, 105),
+    TWEEZERS_SLUG: (None, 25.5, 112),
     TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 46, 100),
     WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 53, 100),
     MASCARA_SLUG: (None, 46, 100),
     PENSAT_SLUG: (None, 46, 100),
     "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 100),
-    "prima-zi-curs-sprancene": (None, 41, 100),
+    "prima-zi-curs-sprancene": (None, 29, 100),
     TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100),
-    CHOICE_SLUG: (None, 46, 100),
+    CHOICE_SLUG: (None, 42, 100),
     BROW_SLUG: (None, 36, 100),
     "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100),
     "cum-alegi-creionul-pentru-sprancene": (None, 36, 100),
@@ -262,7 +262,8 @@ def render_post_cover(post, page, priority=False):
         offset = PAIR_CROPS[key][0]
         right = render_img(key, "", page, sizes=sizes, raw=True)
         img += f'<span class="cover-right" style="--dy:{offset}%">{right}</span>'
-    return f'<span class="cover-focus" style="--focus:{focus}%;--width:{width}%">{img}</span>'
+    studio = " cover-studio" if key in {"adela-czitron-pensule-trainer", "adela-czitron-penseta-brow-artist"} else ""
+    return f'<span class="cover-focus{studio}" style="--focus:{focus}%;--width:{width}%">{img}</span>'
 
 
 def modified(slug):
@@ -489,7 +490,7 @@ def render_shell(
         guide_css = f'\n  <link rel="stylesheet" href="{p}assets/journal.css?v=1">'
 
     if slug_path in ("", "blog/") and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=1">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=2">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
@@ -606,7 +607,7 @@ def render_shell(
       </div>
       <div class="footer-bottom">
         <span>© 2026 Atelierul de Sprâncene Adela Czitron • <a href="{esc(href_to('politica-de-confidentialitate/', slug_path))}">Confidențialitate</a> • <a href="{esc(href_to('termeni-si-conditii/', slug_path))}">Termeni</a><span hidden data-cookie-settings> • <button type="button" class="cookie-settings" data-stats-open aria-controls="atelier-stats">Setări cookie-uri</button></span></span>
-        <span>Design &amp; SEO: <a href="https://wsod.cloud/" target="_blank" rel="sponsored nofollow">wsod.cloud</a></span>
+        <span><a href="https://wsod.cloud/website" target="_blank" rel="noopener">Creare site &amp; SEO · WSOD</a></span>
       </div>
     </div>
   </footer>
@@ -2003,6 +2004,9 @@ def render_direction_exercise(post, slug):
 
 
 def render_choice_study(post, slug, film):
+    booking = ""
+    if post["slug"] == CHOICE_SLUG:
+        booking = '<p class="study-booking"><a href="../../servicii/#stilizare">Vezi programarea pentru stilizare</a> · <a href="../../servicii/#laminare">Vezi programarea pentru laminare</a></p>\n        '
     case, signs, message = post["sections"]
     def paragraphs(section):
         return "".join(f"<p>{esc(text)}</p>" for text in section[1])
@@ -2188,8 +2192,7 @@ def render_choice_study(post, slug, film):
         <a href="../../{film}.mp4">{esc(case[0])}</a>
       </video>
       <div>
-        {'<p class="study-booking"><a href="../../servicii/#stilizare">Vezi programarea pentru stilizare</a> · <a href="../../servicii/#laminare">Vezi programarea pentru laminare</a></p>' if slug == CHOICE_SLUG else ''}
-        <h2>{esc(case[0])}</h2>
+        {booking}<h2>{esc(case[0])}</h2>
         {paragraphs(case)}{chapters}
       </div>
     </section>{zone_demo}
