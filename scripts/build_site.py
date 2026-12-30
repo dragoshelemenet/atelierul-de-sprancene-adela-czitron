@@ -18,7 +18,7 @@ MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg",
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
-for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare"):
+for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier"):
     MANIFEST[frame] = {"1200w": {"file": f"assets/video/{frame}.jpg", "w": 720, "h": 1280}}
 
 MANIFEST["aplicare-vopsea"]["1200w"]["focus_y"] = 46
@@ -195,6 +195,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+HOME_CARE_SLUG = "pensat-acasa-intre-programari"
 CLIENT_SLUG = "prima-clienta-dupa-cursul-de-sprancene"
 TEXTURE_SLUG = "vopsea-lichida-sau-crema-pentru-sprancene"
 ARC_SLUG = "sprancene-cu-arc-prea-ascutit"
@@ -229,6 +230,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    HOME_CARE_SLUG: ("penseta-in-atelier", 46, 148),
     CLIENT_SLUG: ("prima-clienta-trasare", 43, 125),
     TEXTURE_SLUG: ("vopsea-lichida-crema", 29.8, 114),
     MARKER_SLUG: (None, 24.5, 100),
@@ -278,6 +280,7 @@ def render_post_cover(post, page, priority=False):
 
 def modified(slug):
     if slug in {"", "blog/", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/",
+                "servicii/", f"blog/{PENSAT_SLUG}/", f"blog/{NATURAL_SLUG}/",
                 "blog/ziua-a-doua-curs-vopsire-sprancene/", "blog/prima-zi-curs-sprancene/",
                 "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/"}:
         return "2026-12-30"
@@ -1246,6 +1249,7 @@ def build_servicii():
         <div class="acc-body">
           <p>Nu începem niciodată direct pe patul cosmetic fără să vedem cum se mișcă sprâncenele tale când vorbești și privești înainte. Așa identificăm asimetriile de mimică. Dacă îți dorești un aspect natural, <a href="../blog/{NATURAL_SLUG}/">uite ce mă ajută să știu înainte de pensat</a>.</p>
           <p><a class="section-side-link" href="../blog/{WAX_SLUG}/">Pensat cu ceară sau cu ață? →</a></p>
+          <p><a class="section-side-link" href="../blog/{HOME_CARE_SLUG}/">Ce fire pot lua acasă între programări? →</a></p>
         </div>
       </details>
       <details class="clean-acc">

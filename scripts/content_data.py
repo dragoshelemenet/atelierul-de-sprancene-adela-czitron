@@ -232,6 +232,55 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "pensat-acasa-intre-programari",
+        "tag": "Îngrijire acasă",
+        "title": "Pot să mă pensez singură între două programări?",
+        "meta_title": "Pensatul acasă între programări. Ce fire las? | Adela Czitron",
+        "meta_desc": "Ce faci cu un fir care iese de sub arc? Îți arăt cum verifici forma în oglindă și cum îți aranjezi sprâncenele acasă înainte de o petrecere.",
+        "hero_img": "adela-czitron-portret-apropiat",
+        "hero_alt": "Adela Czitron, stilistă de sprâncene în Pitești",
+        "hero_caption": "Adela Czitron · Atelierul de Sprâncene, Pitești",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "În oglinda cu lupă vezi un fir care iese de sub arc. Când te dai un pas în spate, mai pare în plus?",
+        "quick_answer": "Dacă firul e clar în afara formei, îl poți îndepărta. Dar dacă te uiți în oglindă și te întrebi „Oare pe ăsta îl scot?”, eu zic să-l lași. Mai ales dacă la ultima programare am stabilit că vrem să îngroșăm puțin sprânceana tocmai acolo.",
+        "film": ("assets/video/pensat-acasa", "PT24S", "2026-12-09", "Cum îți aranjezi sprâncenele între programări și de ce îți recomand să lași penseta deoparte chiar înainte de petrecere."),
+        "service": "stilizare",
+        "chapters": [
+            (0, "Înainte de petrecere"),
+            (6, "Ce pot schimba câteva fire"),
+            (10, "Cum le îngrijești acasă"),
+            (14, "Când îmi scrii pentru programare"),
+        ],
+        "sections": [
+            ("„Adela, am luat doar câteva fire!”", [
+                "Știu cum e. Te apropii de oglindă să te machiezi și vezi un fir sub arc. Îl iei. Acum, cel de lângă el iese puțin mai jos decât celelalte. Îl iei și pe el. Peste câteva zile, parcă sprânceana din dreapta e mai subțire.",
+                "Uite ce vreau să încerci data viitoare. Lasă oglinda cu lupă și piaptănă sprânceana așa cum o porți de obicei. Uită-te unde începe firul care te deranjează. Uneori doar vârful lui coboară sub linie. Când îl așezi la loc, vezi că exact el acoperă un mic gol.",
+                "Și mai e ceva. Dacă am lăsat o zonă să crească, primele fire apar răzleț. Dacă le iei de fiecare dată când apar, la următoarea programare tot cu golul acela lucrăm.",
+            ]),
+            ("Ce poți face acasă până ne revedem", [
+                "Dimineața, începe cu periuța. Așază firele și dă-te un pas în spate. Uită-te la ambele sprâncene, cu fața relaxată. Mai vezi firul care te deranja?",
+                "Dacă firele se lasă la loc, folosește puțin gel. Piaptănă-le în direcția în care vrei să stea. Pentru îngrijire, poți folosi și un produs hidratant pentru sprâncene.",
+                "Dacă ai o petrecere în seara asta, lasă penseta deoparte. Aranjează sprâncenele, termină machiajul și uită-te din nou în oglindă. S-ar putea ca acum să vezi doar un loc mic de completat cu creionul.",
+            ]),
+            ("Ai un eveniment în Pitești?", [
+                "Scrie-mi din timp și spune-mi în ce zi ai evenimentul. Dacă vrei să păstrăm grosimea sau să lăsăm o zonă să crească, spune-mi și asta.",
+                "La atelier îți arăt în oglindă ce fire am lăsat intenționat. Așa, când ajungi acasă și vezi iar firul acela sub arc, știi de ce e acolo.",
+            ]),
+        ],
+        "practice": ("Ai luat un fir de sub coada sprâncenei drepte. Acum pare mai scurtă decât stânga. Ce faci?", [
+            ("Mai iau un fir și din stânga", "Eu m-aș opri aici. Dacă îți plăcea lungimea din stânga, păstreaz-o. La programare îmi poți arăta exact până unde ai vrea să ajungă și coada din dreapta."),
+            ("Pieptăn coada din dreapta și verific din nou", "Așa aș face și eu. Dacă încă se vede diferența, completează discret cu creionul doar unde lipsește firul. Lasă restul firelor să crească."),
+        ]),
+        "faqs": [
+            ("Pot să iau firele dintre sprâncene?", "Da, dacă sunt clar separate de ambele sprâncene. Pe măsură ce te apropii de primele fire din fiecare sprânceană, oprește-te. De acolo poți schimba distanța dintre ele."),
+            ("Ce fac dacă un fir lung iese din sprânceană când îl pieptăn în sus?", "Așază-l așa cum îl porți de obicei. Uită-te până unde ajunge vârful. Dacă acoperă o zonă mai rară, lasă-i lungimea și fixează-l cu puțin gel."),
+            ("Trebuie să mă pensez puțin înainte să vin la salon?", "Poți veni cu toate firele crescute. Mă ajută să văd unde au apărut fire noi și cât putem păstra din grosime. Arată-mi în oglindă ce te-a deranjat între vizite."),
+        ],
+        "request": "Bună, Adela! Aș vrea o programare la stilizare în Pitești. Mi-ar plăcea să-mi arăți ce fire să păstrez între vizite. Când ai un loc liber?",
+        "related": ["sprancene-prea-subtiri-dupa-pensat", "se-tund-sprancenele-dese", "cum-alegi-creionul-pentru-sprancene"],
+    },
+    {
         "slug": "prima-clienta-dupa-cursul-de-sprancene",
         "tag": "După curs",
         "title": "Cum mă descurc singură cu prima clientă după cursul de sprâncene?",
@@ -577,7 +626,7 @@ BLOG_POSTS = [
             ("Ce aleg la programare dacă încă nu știu dacă vreau vopsire?", "Spune-mi că încă te gândești. Pentru stilizare și pensat rezerv 45 de minute, iar pentru stilizare cu vopsire, o oră. Stabilim cât timp să păstrăm pentru tine înainte să confirmăm programarea."),
         ],
         "request": "Bună, Adela! Îmi doresc sprâncene cu aspect natural. Ce îmi recomanzi și când ai un loc liber în Pitești?",
-        "related": ["fotografia-de-inspiratie-forma-sprancenelor", "sprancene-prea-subtiri-dupa-pensat", "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi"],
+        "related": ["fotografia-de-inspiratie-forma-sprancenelor", "sprancene-prea-subtiri-dupa-pensat", "pensat-acasa-intre-programari"],
     },
     {
         "slug": "cum-tii-penseta-la-pensat",
@@ -802,7 +851,7 @@ BLOG_POSTS = [
             ("Pot să aleg doar pensatul, fără vopsire sau laminare?", "Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pitești. Stabilim forma și păstrăm culoarea ta naturală."),
         ],
         "request": "Bună, Adela! La ultimul pensat mi-au rămas sprâncenele prea subțiri. Aș vrea să văd forma în oglindă înainte de pensat și să păstrăm cât mai mult din grosime. Când ai un loc liber în Pitești și cât costă stilizarea?",
-        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "pensat-cu-ceara-sau-cu-ata", "se-tund-sprancenele-dese"],
+        "related": ["cum-desenezi-fire-cu-markerul-de-sprancene", "pensat-acasa-intre-programari", "se-tund-sprancenele-dese"],
     },
     {
         "slug": "ziua-a-doua-curs-vopsire-sprancene",
