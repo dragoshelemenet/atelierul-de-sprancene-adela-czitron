@@ -1,0 +1,41 @@
+.lesson-photo img[src$="inceput-sprancene-adela.jpg"] {
+  aspect-ratio: auto;
+  border-radius: 8px;
+}
+.degrade-jump {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 10px;
+  color: var(--terracotta-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#degradeu { scroll-margin-top: 105px; }
+.tint-sample {
+  min-width: 0;
+  max-width: 720px;
+  margin: 22px 0 0;
+  border: 1px solid var(--sand-line);
+  border-radius: 8px;
+  padding: clamp(12px, 3vw, 26px);
+  background: var(--bg-limestone);
+}
+.tint-sample legend { font-weight: 700; padding-inline: 5px; }
+.tint-sample input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tint-sample label {
+  display: inline-block;
+  padding: 12px clamp(8px, 2vw, 20px);
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 2px solid var(--sand-line);
+}
+.tint-sample input:checked + label { color: var(--terracotta-hover); border-color: currentColor; }
+.tint-sample input:focus-visible + label { outline: 2px solid var(--terracotta); }
+.tint-sample svg { display: block; width: 100%; margin: 8px auto; }
+.tint-sample p { margin: 0; }
+#gradat:checked ~ svg .tint-edge { opacity: 0; }
+#gradat:checked ~ .tint-even, #uniform:checked ~ .tint-fade { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tint-edge { transition: opacity .38s ease; }
+}

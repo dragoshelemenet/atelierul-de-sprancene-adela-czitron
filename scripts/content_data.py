@@ -232,6 +232,51 @@ GALLERY_ITEMS = [
 # Journal entries, newest first.
 BLOG_POSTS = [
     {
+        "slug": "inceput-prea-patrat-sprancene",
+        "tag": "Vopsire în degradeu",
+        "title": "Cum evit începutul prea pătrat al sprâncenelor?",
+        "meta_title": "Sprâncene cu început prea pătrat? | Adela Czitron",
+        "meta_desc": "Îți place grosimea sprâncenelor, dar în față par desenate cu rigla? Compară cele două variante și vezi cum las culoarea mai discretă lângă nas.",
+        "hero_img": "inceput-sprancene-adela",
+        "hero_alt": "În stânga, începutul sprâncenei are un colț drept. În dreapta, primele fire urmează o linie ușor arcuită.",
+        "hero_caption": "Uită-te la primele fire de lângă nas, apoi privește ambele sprâncene.",
+        "service": "vopsire",
+        "date": "2026-12-30",
+        "read_min": "2 min",
+        "excerpt": "În oglindă îți place coada, dar lângă nas ai două colțuri închise. Uite ce pot schimba din culoare, păstrând grosimea sprâncenelor.",
+        "quick_answer": "Dacă îți place grosimea sprâncenelor, dar în față ți se par prea pătrate, lasă puțin penseta deoparte. Eu mă uit întâi dacă se mai vede pielea printre primele fire. La vopsire las mai puțină culoare aici și o îndepărtez în etape. Așa pot să păstrez coada bine definită și începutul mai aerisit.",
+        "film": ("assets/video/degrade-sprancene", "PT14S", "2025-04-03", "Cum îndepărtez vopseaua în etape, începând de lângă nas. Se vede diferența dintre zona pe care am șters-o și cea pe care încă lucrez."),
+        "video_size": (360, 640),
+        "chapters": [
+            (0, "Unde se vede marginea dreaptă"),
+            (3, "Cum șterg la începutul sprâncenei"),
+            (9, "Ce verific înainte să continui"),
+        ],
+        "sections": [
+            ("De unde apare colțul acela?", [
+                "Ai pățit să te machiezi, să te uiți în oglindă și primul lucru pe care îl faci să fie să ștergi cu degetul puțin din creion, chiar lângă nas?",
+                "Uită-te unde ai unit linia de jos cu cea de sus. Dacă ai închis conturul cu o dungă verticală și ai umplut tot spațiul dintre fire, ai desenat un colț. Poți să ai o sprânceană foarte frumos arcuită și tot la colțul acela să îți fugă privirea.",
+                "La vopsire, urmărește sprânceana din dreapta ta. Șterg întâi în față, cât încă se vede vopseaua pe restul sprâncenei. Mă opresc să văd câtă culoare a rămas pe piele. Aici sunt încă în timpul lucrului.",
+            ]),
+            ("Cum fac trecerea de la primele fire spre coadă", [
+                "Îmi arăți unde completezi cu creionul. Dacă ai un gol în mijloc, de acolo încep cu un strat subțire de vopsea. Mă interesează câtă culoare îmi trebuie chiar în golul acela.",
+                "Mă uit la corpul sprâncenei și la coadă. Aici pot să definesc mai bine linia de jos. Când ajung în față, las tot mai puțin produs pe pensulă. La primele fire pot să trec ușor și cu periuța.",
+                "Îndepărtez culoarea în etape. Vreau să văd primele fire unul câte unul, apoi culoarea să devină treptat mai intensă spre mijloc. Asta înseamnă pentru mine un degradeu reușit.",
+            ]),
+            ("Ce să-mi spui când vii la atelier", [
+                "„Adela, îmi place cât sunt de groase și vreau să se vadă coada și după ce mă demachiez. Dar uite, aici în față, în fiecare dimineață șterg puțin din culoare.”",
+                "Poți să vii la programare cu sprâncenele machiate așa cum le porți tu. Arată-mi cu degetul până unde ai lăsa începutul mai deschis. După ce ștergem machiajul, ne uităm împreună cum cresc firele în zona aceea.",
+            ]),
+        ],
+        "faqs": [
+            ("Trebuie să scot primele fire dacă sprânceana pare pătrată?", "Aș începe prin a șterge machiajul și a pieptăna firele. Dacă acum îți place cum începe sprânceana, păstrăm firele. Dacă le iei, se poate schimba și distanța dintre sprâncene."),
+            ("Pot avea coada mai închisă și începutul natural?", "Da. Spune-mi unde îți dorești mai mult contur. Dacă îți place cum arată primele fire fără machiaj, pot să lucrez doar pe zona în care îți lipsește culoarea."),
+            ("Cum îmi aranjez sprâncenele acasă ca să evit colțul drept?", "Încearcă mâine să începi cu locul în care ai un gol. Fă acolo câteva liniuțe fine cu creionul. Apoi piaptănă primele fire și privește-te de la un pas distanță. Mai simți nevoia să le conturezi și pe ele?"),
+        ],
+        "request": "Bună, Adela! Aș vrea o programare la stilizare și vopsire în Pitești. Îmi doresc un început mai aerisit și o coadă bine definită. Când ai un loc liber?",
+        "related": ["cum-ceri-sprancene-naturale-la-salon", "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene", "cum-desenezi-fire-cu-markerul-de-sprancene"],
+    },
+    {
         "slug": "prima-trusa-brow-artist",
         "tag": "Trusa de început",
         "title": "Ce pun în prima trusă de Brow Artist?",
@@ -382,7 +427,7 @@ BLOG_POSTS = [
             ("Folosesc același oxidant după laminare și pentru fire albe?", "Eu le evaluez separat. După laminare mă interesează cât de mult se poate închide firul. La firele albe urmăresc câtă culoare au prins în comparație cu firele din jur. Aleg dintre variantele prevăzute pentru produsul și procedura respectivă."),
         ],
         "request": "Bună, Adela! Mă interesează masterclassul de perfecționare din Pitești. Aș vrea să lucrăm la alegerea oxidantului și la intensitatea culorii pe piele. Când ai un loc liber?",
-        "related": ["vopsea-lichida-sau-crema-pentru-sprancene", "greseli-vopsire-sprancene", "cat-tine-vopseaua-pe-sprancene"],
+        "related": ["vopsea-lichida-sau-crema-pentru-sprancene", "inceput-prea-patrat-sprancene", "cat-tine-vopseaua-pe-sprancene"],
     },
     {
         "slug": "pensat-acasa-intre-programari",
@@ -779,7 +824,7 @@ BLOG_POSTS = [
             ("Ce aleg la programare dacă încă nu știu dacă vreau vopsire?", "Spune-mi că încă te gândești. Pentru stilizare și pensat rezerv 45 de minute, iar pentru stilizare cu vopsire, o oră. Stabilim cât timp să păstrăm pentru tine înainte să confirmăm programarea."),
         ],
         "request": "Bună, Adela! Îmi doresc sprâncene cu aspect natural. Ce îmi recomanzi și când ai un loc liber în Pitești?",
-        "related": ["fotografia-de-inspiratie-forma-sprancenelor", "sprancene-prea-subtiri-dupa-pensat", "pensat-acasa-intre-programari"],
+        "related": ["fotografia-de-inspiratie-forma-sprancenelor", "inceput-prea-patrat-sprancene", "pensat-acasa-intre-programari"],
     },
     {
         "slug": "cum-tii-penseta-la-pensat",

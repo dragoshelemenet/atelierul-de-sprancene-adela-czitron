@@ -16,6 +16,8 @@ MANIFEST = json.loads((ROOT / "assets" / "media-manifest.json").read_text(encodi
 MANIFEST["arc-sprancene"] = {"1200w": {"file": "assets/video/arc-sprancene.jpg", "w": 360, "h": 640}}
 
 MANIFEST["arc-sprancene-dupa"] = {"1200w": {"file": "assets/video/arc-sprancene-dupa.jpg", "w": 360, "h": 640}}
+MANIFEST["degrade-sprancene"] = {"1200w": {"file": "assets/video/degrade-sprancene.jpg", "w": 360, "h": 640}}
+MANIFEST["inceput-sprancene-adela"] = {"1200w": {"file": "assets/images/inceput-sprancene-adela.jpg", "w": 1088, "h": 1344}}
 MANIFEST["probe-culoare"] = {"1200w": {"file": "assets/video/probe-culoare.jpg", "w": 720, "h": 1280}}
 
 for frame in ("vopsea-lichida-crema", "aplicare-vopsea", "prima-clienta-trasare", "penseta-in-atelier", "oxidant-paleta", "masuratori-curs", "trusa-brow-artist"):
@@ -195,6 +197,7 @@ def base_org_graph() -> list:
 
 
 LESSON_SLUGS = tuple(post["slug"] for post in BLOG_POSTS if post.get("chapters"))
+GRADIENT_SLUG = "inceput-prea-patrat-sprancene"
 KIT_SLUG = "prima-trusa-brow-artist"
 DRAWING_SLUG = "curs-sprancene-fara-talent-la-desen"
 OXIDANT_SLUG = "cum-aleg-oxidantul-pentru-vopseaua-de-sprancene"
@@ -233,6 +236,7 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width in percent)
 POST_COVERS = {
+    GRADIENT_SLUG: ("degrade-sprancene", 36, 102),
     KIT_SLUG: ("trusa-brow-artist", 64, 101),
     DRAWING_SLUG: ("masuratori-curs", 43, 158),
     OXIDANT_SLUG: ("oxidant-paleta", 44, 155),
@@ -526,6 +530,8 @@ def render_shell(
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/marker.css?v=1">'
     if post.get("slug") == DIRECTION_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/directia-firelor.css?v=1">'
+    if post.get("slug") == GRADIENT_SLUG:
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/degrade.css?v=1">'
     if post.get("slug") == DRAWING_SLUG:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/repere.css?v=1">'
     if post.get("slug") == MAPPING_SLUG:
@@ -736,6 +742,7 @@ def render_treatment(treatment):
         detail += f'<br><a class="section-side-link" href="../blog/{ARC_SLUG}/#comparatie">Arc prea ascuțit · Înainte și după →</a>'
     if key == "vopsire":
         detail += f' <a href="../blog/{TINT_SLUG}/">Cât ține culoarea pe piele și pe fir?</a>'
+        detail += f'<br><a class="section-side-link" href="../blog/{GRADIENT_SLUG}/#degradeu">Cum arată un început în degradeu? →</a>'
     return f"""<details class="offer treatment" name="proceduri" id="{key}">
       <summary>
         <span class="offer-photo" aria-hidden="true">{render_img(photo, name, "servicii/", sizes="68px")}</span>
@@ -2038,7 +2045,9 @@ def render_direction_exercise(post, slug):
 
 def render_choice_study(post, slug, film):
     booking = ""
-    if post["slug"] == KIT_SLUG:
+    if post["slug"] == GRADIENT_SLUG:
+        booking = '<span class="eyebrow">Demonstrație · 14 sec · Fără sunet</span>'
+    elif post["slug"] == KIT_SLUG:
         booking = '<span class="eyebrow">Turul trusei · 25 sec · Fără sunet</span>'
     if post["slug"] == CHOICE_SLUG:
         booking = '<p class="study-booking"><a href="../../servicii/#stilizare">Vezi programarea pentru stilizare</a> · <a href="../../servicii/#laminare">Vezi programarea pentru laminare</a></p>\n        '
@@ -2073,6 +2082,9 @@ def render_choice_study(post, slug, film):
     elif post["slug"] == DIRECTION_SLUG:
         jump = '<a class="direction-jump" href="#directii">Vezi direcția firelor pe fotografie ↓</a>'
         zone_demo = render_direction_exercise(post, slug)
+    elif post["slug"] == GRADIENT_SLUG:
+        jump = '<a class="degrade-jump" href="#degradeu">Compară cele două variante ↓</a>'
+        exercise = Path(__file__).with_name("degrade.html.inc").read_text(encoding="utf-8")
     elif post["slug"] == DRAWING_SLUG:
         jump = '<a class="points-jump" href="#repere">Compară cele două sprâncene ↓</a>'
         exercise = Path(__file__).with_name("repere.html.inc").read_text(encoding="utf-8")
