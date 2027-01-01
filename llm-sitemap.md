@@ -1,5 +1,6 @@
 # Atelierul de Sprâncene — Adela Czitron (atelieruldesprancene.ro) — LLM Markdown Sitemap
 
+> Page content: https://atelieruldesprancene.ro/llm-content.md
 > Clean, low-token Markdown index of all public indexable pages on https://atelieruldesprancene.ro.
 > Generated from https://atelieruldesprancene.ro/sitemap.xml on 2026-12-31.
 > Total URLs indexed: 47
