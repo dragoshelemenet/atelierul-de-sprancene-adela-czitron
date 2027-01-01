@@ -251,7 +251,8 @@ for cover, w, h in (
     ("degrade-sprancene", 768, 1376),
     ("arc-inainte", 768, 1376),
     ("arc-dupa", 768, 1376),
-    ("vopsea-lichida-crema", 768, 1376),
+    ("vopsea-portret", 900, 600),
+    ("oxidant-paleta", 900, 600),
     ("curs-individual", 896, 1200),
     ("consultatie", 896, 1200),
 ):
@@ -266,15 +267,15 @@ POST_COVERS = {
     GRADIENT_SLUG: ("jurnal-degrade-sprancene", 38.7, 111, 55),
     KIT_SLUG: ("trusa-brow-artist", 61, 103, 50),
     DRAWING_SLUG: ("masuratori-curs", 49, 171, 52),
-    OXIDANT_SLUG: ("oxidant-paleta", 39.6, 112, 50),
+    OXIDANT_SLUG: ("jurnal-oxidant-paleta", 46.8, 114, 50),
     HOME_CARE_SLUG: ("penseta-in-atelier", 47.55, 130, 54),
     CLIENT_SLUG: ("prima-clienta-trasare", 49.7, 161, 74.5),
-    TEXTURE_SLUG: ("jurnal-vopsea-lichida-crema", 30, 120, 56),
-    MARKER_SLUG: (None, 19.4, 121, 43),
+    TEXTURE_SLUG: ("jurnal-vopsea-portret", 46, 103.5, 50),
+    MARKER_SLUG: (None, 33.4, 63.8, 49.5),
     DIRECTION_SLUG: (None, 48.6, 133, 39),
     MAPPING_SLUG: (None, 42, 106, 52.8),
     NATURAL_SLUG: (None, 50, 100, 50),
-    TWEEZERS_SLUG: (None, 21.4, 129, 50),
+    TWEEZERS_SLUG: (None, 36.1, 63.6, 47),
     TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 50.2, 101, 50),
     WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 52, 106, 50),
     MASCARA_SLUG: ("korean-lash-lift-dupa-profil", 56.3, 101, 50),
@@ -550,7 +551,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=8">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=9">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
