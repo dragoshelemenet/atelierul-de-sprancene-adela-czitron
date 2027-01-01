@@ -246,15 +246,24 @@ UPDATED = {"", "blog/", "servicii/", "contact/", "galerie/", "cursuri-academie/"
 
 # These Flow images are for journal cards only. Article photos stay unchanged.
 for cover, w, h in (
-    ("periere-adela", 1024, 1024),
-    ("contrast-sprancene", 1200, 896),
-    ("degrade-sprancene", 768, 1376),
+    ("gel-periuta", 900, 600),
+    ("periere-vopsire", 900, 600),
+    ("indepartare-vopsea", 900, 600),
+    ("trusa-curs", 900, 600),
+    ("masurare-fir", 900, 600),
+    ("pensat-acasa", 900, 600),
+    ("prima-clienta", 900, 600),
+    ("pieptanare", 900, 600),
+    ("trasare-simetrie", 900, 600),
+    ("aplicare-ceara", 900, 600),
+    ("mostre-vopsire", 900, 600),
+    ("curs-practica", 900, 600),
+    ("consultatie-atelier", 900, 600),
     ("arc-inainte", 768, 1376),
     ("arc-dupa", 768, 1376),
     ("vopsea-portret", 900, 600),
     ("oxidant-paleta", 900, 600),
     ("curs-individual", 896, 1200),
-    ("consultatie", 896, 1200),
 ):
     MANIFEST[f"jurnal-{cover}"] = {"1200w": {"file": f"assets/atelier/jurnal-{cover}.webp", "w": w, "h": h}}
 
@@ -262,35 +271,35 @@ for cover, w, h in (
 # the source photo, independent of the order or title of the articles.
 # (optional cover instead of the hero, vertical focus, width, horizontal centre in percent)
 POST_COVERS = {
-    GEL_SLUG: ("jurnal-periere-adela", 44, 111, 55),
-    GAP_SLUG: ("jurnal-contrast-sprancene", 56.5, 138, 59),
-    GRADIENT_SLUG: ("jurnal-degrade-sprancene", 38.7, 111, 55),
-    KIT_SLUG: ("trusa-brow-artist", 61, 103, 50),
-    DRAWING_SLUG: ("masuratori-curs", 49, 171, 52),
+    GEL_SLUG: ("jurnal-gel-periuta", 47.6, 106, 50),
+    GAP_SLUG: ("jurnal-periere-vopsire", 46, 103.5, 50),
+    GRADIENT_SLUG: ("jurnal-indepartare-vopsea", 46, 103.5, 50),
+    KIT_SLUG: ("jurnal-trusa-curs", 47.4, 106, 50),
+    DRAWING_SLUG: ("jurnal-masurare-fir", 46.3, 104, 50),
     OXIDANT_SLUG: ("jurnal-oxidant-paleta", 46.8, 114, 50),
-    HOME_CARE_SLUG: ("penseta-in-atelier", 47.55, 130, 54),
-    CLIENT_SLUG: ("prima-clienta-trasare", 49.7, 161, 74.5),
+    HOME_CARE_SLUG: ("jurnal-pensat-acasa", 46.1, 112, 50),
+    CLIENT_SLUG: ("jurnal-prima-clienta", 46, 103.5, 50),
     TEXTURE_SLUG: ("jurnal-vopsea-portret", 46, 103.5, 50),
     MARKER_SLUG: (None, 33.4, 63.8, 49.5),
-    DIRECTION_SLUG: (None, 48.6, 133, 39),
-    MAPPING_SLUG: (None, 42, 106, 52.8),
+    DIRECTION_SLUG: ("jurnal-pieptanare", 46.4, 109, 53),
+    MAPPING_SLUG: ("jurnal-trasare-simetrie", 46, 103.5, 50),
     NATURAL_SLUG: (None, 50, 100, 50),
     TWEEZERS_SLUG: (None, 36.1, 63.6, 47),
     TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 50.2, 101, 50),
-    WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 52, 106, 50),
+    WAX_SLUG: ("jurnal-aplicare-ceara", 46, 103.5, 50),
     MASCARA_SLUG: ("korean-lash-lift-dupa-profil", 56.3, 101, 50),
     PENSAT_SLUG: (None, 49.8, 101, 50),
-    "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 110, 50),
-    "prima-zi-curs-sprancene": (None, 30.6, 101, 50),
+    "ziua-a-doua-curs-vopsire-sprancene": ("jurnal-mostre-vopsire", 47, 105, 51),
+    "prima-zi-curs-sprancene": ("jurnal-curs-practica", 46, 103.5, 50),
     TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100, 50),
-    CHOICE_SLUG: ("jurnal-consultatie", 46.8, 104, 50),
+    CHOICE_SLUG: ("jurnal-consultatie-atelier", 49.5, 121, 50),
     BROW_SLUG: (None, 37.4, 104, 50),
     "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100, 50),
     "cum-alegi-creionul-pentru-sprancene": (None, 38, 125, 50),
     "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100, 50),
     "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 60.5, 106, 50),
     "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100, 50),
-    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 33, 108, 50),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 33, 100, 50),
     "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100, 50),
     "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100, 50),
 }
@@ -551,7 +560,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=9">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=10">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):

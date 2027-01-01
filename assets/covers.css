@@ -36,8 +36,8 @@
 }
 /* Match eye spacing and height between the two arch comparison frames. */
 .post-card-img .cover-arc img { top: 47%; }
-.cover-arc > span:first-child { --focus: 44.84%; --width: 159%; }
-.cover-arc > span:last-child { --focus: 42.97%; --width: 188%; }
+.cover-arc > span:first-child { --focus: 41%; --width: 130%; }
+.cover-arc > span:last-child { --focus: 39.65%; --width: 157%; }
 /* Same proportions on the homepage and in the journal. */
 .journal .post-card-img, .journal-preview .post-card-img {
   position: relative;
@@ -76,12 +76,22 @@
   .journal-preview .post-card { grid-template-columns: 35% minmax(0, 1fr); gap: 14px; }
 }
 
-/* Match the proportions of the approved previews. */
-.post-card-img .cover-focus img[src$="/jurnal-periere-adela.webp"] {
-  aspect-ratio: 360 / 368;
-  object-fit: fill;
+/* Keep the actual colour samples in the centre of the wider studio cover.
+   The 720 x 1280 source aligns with the landscape photo at this offset. */
+@supports (mask-image: radial-gradient(black, transparent)) or (-webkit-mask-image: radial-gradient(black, transparent)) {
+  .cover-focus:has(img[src$="/jurnal-mostre-vopsire.webp"])::after {
+    content: "";
+    position: absolute;
+    top: 46%;
+    left: var(--center);
+    width: var(--width);
+    aspect-ratio: 3 / 2;
+    transform: translate(-50%, calc(-1 * var(--focus)));
+    background: url("video/probe-culoare.jpg") center 56% / 100% auto no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 16% 11% at 41.5% 55%, black 90%, transparent 116%);
+    mask-image: radial-gradient(ellipse 16% 11% at 41.5% 55%, black 90%, transparent 116%);
+  }
 }
-.post-card-img .cover-focus img[src$="/jurnal-degrade-sprancene.webp"],
 .post-card-img .cover-arc img {
   aspect-ratio: 9 / 16;
   object-fit: fill;
@@ -101,11 +111,38 @@
   }
   .cover-focus:has(.cover-right)::after { z-index: 2; }
 }
-.post-card-img .cover-focus:has(img[src*="/tonare-vopsire-sprancene-dupa"]) { --wall-mask: url("atelier/tonare-vopsire-sprancene-dupa.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(img[src*="/tonare-chimica-rezultat-natural"]) { --wall-mask: url("atelier/tonare-chimica-rezultat-natural.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(img[src*="/simetrie-sprancene-stilizare-pitesti"]) { --wall-mask: url("atelier/simetrie-sprancene-stilizare-pitesti.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/definire-sprancene-bruneta-pitesti.webp"); --wall-layer: ""; }
 .post-card-img .cover-focus:has(img[src*="/tonare-mecanica-si-chimica-sprancene"]) { --wall-mask: url("atelier/tonare-mecanica-si-chimica-sprancene.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }
+
+/* Extend the neutral background at the sides without cropping the hairline. */
+.post-card-img .cover-focus:has(img[src*="/tonare-vopsire-sprancene-dupa"]) {
+  background: linear-gradient(90deg, #cdb99860, #ece2d4d0), #ecddcd url("atelier/fundal-flow.webp") center / cover;
+}
+.post-card-img .cover-focus:has(img[src*="/laminare-sprancene-dupa-blonda"]) {
+  background: linear-gradient(90deg, #c19a81bf, #c9a99288), #ecddcd url("atelier/fundal-flow.webp") center / cover;
+}
+.post-card-img .cover-focus img:is([src*="/tonare-vopsire-sprancene-dupa"], [src*="/laminare-sprancene-dupa-blonda"]) {
+  width: 71%;
+  --focus: 48%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 16% 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 16% 84%, transparent);
+}
+.post-card-img .cover-focus img[src*="/laminare-sprancene-dupa-blonda"] {
+  --focus: 29.8%;
+  width: 85%;
+}
+.post-card-img .cover-focus img[src*="/definire-sprancene-bruneta-pitesti"] { --focus: 34%; --width: 104%; }
+.post-card-img .cover-focus img[src*="/tonare-asimetrie-sprancene-before-after"] { --focus: 35.5%; }
+.post-card-img .cover-focus:has(img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/contur-creion.svg"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/contur-asimetrie.svg"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) {
+  background: #ecddcd url("atelier/fundal-flow.webp") center / cover;
+}
+.post-card-img .cover-focus img[src*="/stilizare-sprancene-blonda-before-after"] {
+  --focus: 27.5%;
+  width: 88%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 3.5% 96.5%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 3.5% 96.5%, transparent);
+}
+.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/contur-henna.svg"); --wall-layer: ""; }
