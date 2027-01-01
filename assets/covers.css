@@ -79,7 +79,7 @@
   object-fit: fill;
 }
 
-/* Shared background for the remaining portrait covers. */
+/* Match both standalone images and AVIF picture wrappers. */
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
   .post-card-img .cover-focus::before {
     content: var(--wall-layer, none);
@@ -93,11 +93,11 @@
   }
   .cover-focus:has(.cover-right)::after { z-index: 2; }
 }
-.post-card-img .cover-focus:has(> img[src*="/tonare-vopsire-sprancene-dupa"]) { --wall-mask: url("atelier/tonare-vopsire-sprancene-dupa.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/tonare-chimica-rezultat-natural"]) { --wall-mask: url("atelier/tonare-chimica-rezultat-natural.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/simetrie-sprancene-stilizare-pitesti"]) { --wall-mask: url("atelier/simetrie-sprancene-stilizare-pitesti.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/definire-sprancene-bruneta-pitesti.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/tonare-mecanica-si-chimica-sprancene"]) { --wall-mask: url("atelier/tonare-mecanica-si-chimica-sprancene.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(> img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/tonare-vopsire-sprancene-dupa"]) { --wall-mask: url("atelier/tonare-vopsire-sprancene-dupa.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/tonare-chimica-rezultat-natural"]) { --wall-mask: url("atelier/tonare-chimica-rezultat-natural.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/simetrie-sprancene-stilizare-pitesti"]) { --wall-mask: url("atelier/simetrie-sprancene-stilizare-pitesti.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/definire-sprancene-bruneta-pitesti.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/tonare-mecanica-si-chimica-sprancene"]) { --wall-mask: url("atelier/tonare-mecanica-si-chimica-sprancene.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/tonare-asimetrie-sprancene-before-after.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/stilizare-sprancene-blonda-before-after.webp"); --wall-layer: ""; }
+.post-card-img .cover-focus:has(img[src*="/laminare-sprancene-dupa-blonda"]) { --wall-mask: url("atelier/laminare-sprancene-dupa-blonda.webp"); --wall-layer: ""; }

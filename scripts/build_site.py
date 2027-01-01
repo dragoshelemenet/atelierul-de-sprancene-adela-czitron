@@ -262,32 +262,32 @@ for cover, w, h in (
 # (optional cover instead of the hero, vertical focus, width, horizontal centre in percent)
 POST_COVERS = {
     GEL_SLUG: ("jurnal-periere-adela", 44, 111, 55),
-    GAP_SLUG: ("jurnal-contrast-sprancene", 55.44, 138, 59),
-    GRADIENT_SLUG: ("jurnal-degrade-sprancene", 38.3, 111, 55),
+    GAP_SLUG: ("jurnal-contrast-sprancene", 56.5, 138, 59),
+    GRADIENT_SLUG: ("jurnal-degrade-sprancene", 38.7, 111, 55),
     KIT_SLUG: ("trusa-brow-artist", 61, 103, 50),
     DRAWING_SLUG: ("masuratori-curs", 49, 171, 52),
-    OXIDANT_SLUG: ("oxidant-paleta", 46, 139, 50),
-    HOME_CARE_SLUG: ("penseta-in-atelier", 47, 130, 56),
-    CLIENT_SLUG: ("prima-clienta-trasare", 50, 161, 75),
+    OXIDANT_SLUG: ("oxidant-paleta", 39.6, 112, 50),
+    HOME_CARE_SLUG: ("penseta-in-atelier", 47.55, 130, 54),
+    CLIENT_SLUG: ("prima-clienta-trasare", 49.7, 161, 74.5),
     TEXTURE_SLUG: ("jurnal-vopsea-lichida-crema", 30, 120, 56),
-    MARKER_SLUG: (None, 19, 136, 44),
-    DIRECTION_SLUG: (None, 49, 133, 35),
-    MAPPING_SLUG: (None, 42, 106, 52),
+    MARKER_SLUG: (None, 19.4, 121, 43),
+    DIRECTION_SLUG: (None, 48.6, 133, 39),
+    MAPPING_SLUG: (None, 42, 106, 52.8),
     NATURAL_SLUG: (None, 50, 100, 50),
-    TWEEZERS_SLUG: (None, 21.7, 138, 49),
-    TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 52, 101, 50),
+    TWEEZERS_SLUG: (None, 21.4, 129, 50),
+    TECHNIQUE_SLUG: ("card-arch-stilizare-tonare-vopsit", 50.2, 101, 50),
     WAX_SLUG: ("procedura-arhitectura-pasta-sprancene", 52, 106, 50),
-    MASCARA_SLUG: (None, 46, 105, 50),
-    PENSAT_SLUG: (None, 51.5, 101, 50),
+    MASCARA_SLUG: ("korean-lash-lift-dupa-profil", 56.3, 101, 50),
+    PENSAT_SLUG: (None, 49.8, 101, 50),
     "ziua-a-doua-curs-vopsire-sprancene": ("probe-culoare", 54, 110, 50),
-    "prima-zi-curs-sprancene": (None, 35, 112, 50),
+    "prima-zi-curs-sprancene": (None, 30.6, 101, 50),
     TINT_SLUG: ("tonare-chimica-rezultat-natural", 40, 100, 50),
     CHOICE_SLUG: ("jurnal-consultatie", 46.8, 104, 50),
     BROW_SLUG: (None, 37.4, 104, 50),
     "fotografia-de-inspiratie-forma-sprancenelor": ("simetrie-sprancene-stilizare-pitesti", 36, 100, 50),
     "cum-alegi-creionul-pentru-sprancene": (None, 38, 125, 50),
     "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100, 50),
-    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 56, 106, 50),
+    "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 60.5, 106, 50),
     "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100, 50),
     "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 33, 108, 50),
     "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100, 50),
@@ -550,7 +550,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=7">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=8">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):
