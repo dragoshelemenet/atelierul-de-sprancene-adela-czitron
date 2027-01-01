@@ -299,10 +299,41 @@ POST_COVERS = {
     "deschidere-chimica-tonare-sprancene-vs-decolorare": (None, 38, 100, 50),
     "laminare-gene-coreeana-korean-lash-lift-ghid": (None, 60.5, 106, 50),
     "corectarea-asimetriei-sprancenelor-tonare-vopsire": (None, 43, 100, 50),
-    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 33, 100, 50),
+    "cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1": ("jurnal-curs-individual", 31.8, 110, 50),
     "vopsit-sprancene-clasic-vs-henna-brows-cum-alegi": ("stilizare-sprancene-blonda-before-after", 37, 100, 50),
     "ingrijire-dupa-laminare-sprancene-cat-tine-efectul": (None, 32, 100, 50),
 }
+
+
+# Eye midpoints on the source pair at 448px wide, scale and level in degrees.
+# Keep the masks paired with the original photographs, independent of list order.
+JOURNAL_PORTRAITS = {
+    "simetrie-sprancene-stilizare-pitesti": ("forma", (117, 197, 1.05, 3), (339, 191, 1.074, -12)),
+    "definire-sprancene-bruneta-pitesti": ("creion", (109, 211, 1.08, 4), (338, 209, 1.08, 7)),
+    "tonare-mecanica-si-chimica-sprancene": ("tonare", (107, 224, .892, -1.5), (334, 215, .927, 3)),
+    "tonare-asimetrie-sprancene-before-after": ("asimetrie", (112, 283, .86, -1), (340, 317, .882, 0)),
+    "stilizare-sprancene-blonda-before-after": ("henna", (109, 215, .72, 0), (338, 206, .822, 0)),
+}
+
+
+def journal_portrait(key, title, page, priority, sizes):
+    mask, left, right = JOURNAL_PORTRAITS[key]
+    source = MANIFEST[key]["760w"]
+    height = round(448 * source["h"] / source["w"])
+    path = prefix_for(page) + source["file"]
+    avif = path.removesuffix(".webp") + ".avif"
+    sides = []
+    for side, (x, y, scale, angle) in enumerate((left, right)):
+        img = render_img(key, title if not side else "", page, priority=priority and not side, sizes=sizes, raw=True)
+        focus = f"--x:{x / 448:.5%};--y:{y / height:.5%};--size:{200 * scale:g}%;--angle:{angle:g}deg"
+        sides.append(
+            f'<span><span class="portrait-source" style="{focus}">'
+            f'<picture><source srcset="{avif}" type="image/avif">{img}</picture></span></span>'
+        )
+    return (
+        f'<span class="portrait-pair pair-{mask}" style="--edge:image-set(url({avif}) type(&quot;image/avif&quot;),url({path}?v=6) type(&quot;image/webp&quot;))">'
+        + "".join(sides) + "</span>"
+    )
 
 
 def render_post_cover(post, page, priority=False):
@@ -315,6 +346,8 @@ def render_post_cover(post, page, priority=False):
         return render_img(post.get("cover_img", post["hero_img"]), post["title"], page, priority=priority, sizes=sizes)
     override, focus, width, center = POST_COVERS[post["slug"]]
     key = override or post["hero_img"]
+    if key in JOURNAL_PORTRAITS:
+        return journal_portrait(key, post["title"], page, priority, sizes)
     img = render_img(key, post["title"], page, priority=priority, sizes=sizes, raw=True)
     # Reuse the measured right-hand offsets of the original comparison photos.
     if key in PAIR_CROPS:
@@ -560,7 +593,7 @@ def render_shell(
     if slug_path in JOURNAL_PATHS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/archive.css?v=1">'
     if (slug_path == "" or slug_path in JOURNAL_PATHS) and not noindex:
-        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=10">'
+        guide_css += f'\n  <link rel="stylesheet" href="{p}assets/covers.css?v=11">'
     if post.get("slug") in LESSON_SLUGS:
         guide_css += f'\n  <link rel="stylesheet" href="{p}assets/prima-zi.css?v=2">'
     if post.get("preferences"):

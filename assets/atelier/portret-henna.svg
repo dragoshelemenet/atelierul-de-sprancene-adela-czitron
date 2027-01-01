@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 308" preserveAspectRatio="none">
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+    <feGaussianBlur stdDeviation="1.8"/>
+  </filter>
+  <path fill="white" filter="url(#soft)" d="M-8 320 L8 320 Q35 242 37 142 L40 94 Q47 84 46 73 L54 56 Q49 42 66 40 L80 35 L90 24 Q113 1 130 17 L144 39 L165 38 L170 35 Q185 29 182 46 L186 56 L184 73 Q186 112 189 147 Q189 257 224 301 Q251 226 252 113 L251 82 L259 72 L267 66 L266 57 L280 51 L305 50 Q322 33 340 39 L352 44 L365 42 L382 51 L394 54 L405 58 L401 74 L411 80 L415 95 Q418 126 417 145 Q418 214 447 311 H458 V-8 H-8Z"/>
+</svg>

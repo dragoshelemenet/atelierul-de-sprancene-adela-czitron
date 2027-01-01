@@ -112,8 +112,6 @@
   .cover-focus:has(.cover-right)::after { z-index: 2; }
 }
 .post-card-img .cover-focus:has(img[src*="/tonare-chimica-rezultat-natural"]) { --wall-mask: url("atelier/tonare-chimica-rezultat-natural.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/simetrie-sprancene-stilizare-pitesti"]) { --wall-mask: url("atelier/simetrie-sprancene-stilizare-pitesti.webp"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/tonare-mecanica-si-chimica-sprancene"]) { --wall-mask: url("atelier/tonare-mecanica-si-chimica-sprancene.webp"); --wall-layer: ""; }
 
 /* Extend the neutral background at the sides without cropping the hairline. */
 .post-card-img .cover-focus:has(img[src*="/tonare-vopsire-sprancene-dupa"]) {
@@ -132,17 +130,87 @@
   --focus: 29.8%;
   width: 85%;
 }
-.post-card-img .cover-focus img[src*="/definire-sprancene-bruneta-pitesti"] { --focus: 34%; --width: 104%; }
-.post-card-img .cover-focus img[src*="/tonare-asimetrie-sprancene-before-after"] { --focus: 35.5%; }
-.post-card-img .cover-focus:has(img[src*="/definire-sprancene-bruneta-pitesti"]) { --wall-mask: url("atelier/contur-creion.svg"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/tonare-asimetrie-sprancene-before-after"]) { --wall-mask: url("atelier/contur-asimetrie.svg"); --wall-layer: ""; }
-.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) {
-  background: #ecddcd url("atelier/fundal-flow.webp") center / cover;
+
+/* Each original is a single pair. Centre each half on its own eye line
+   and use the same lightly tinted studio wall on both sides. */
+.portrait-pair {
+  --paper: linear-gradient(#ebdbc99c, #ebdbc99c), #e5d4c2 url("atelier/fundal-flow.webp") center / cover;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 100%;
+  background: var(--paper);
+  isolation: isolate;
 }
-.post-card-img .cover-focus img[src*="/stilizare-sprancene-blonda-before-after"] {
-  --focus: 27.5%;
-  width: 88%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 3.5% 96.5%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 3.5% 96.5%, transparent);
+.portrait-pair > span {
+  position: relative;
+  overflow: hidden;
+  --fade: linear-gradient(90deg, transparent 1%, black 3.2% 46.8%, transparent 49%);
+  --start: 1.4%;
+  --end: 48.6%;
 }
-.post-card-img .cover-focus:has(img[src*="/stilizare-sprancene-blonda-before-after"]) { --wall-mask: url("atelier/contur-henna.svg"); --wall-layer: ""; }
+.portrait-pair > span:last-child {
+  --fade: linear-gradient(90deg, transparent 51%, black 53.2% 96.8%, transparent 99%);
+  --start: 51.4%;
+  --end: 98.6%;
+}
+.portrait-source {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  transform-origin: var(--x) var(--y);
+  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))) rotate(var(--angle));
+}
+.post-card-img .portrait-source img {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+/* Continue only the narrow strips of hair beyond the original frame.
+   The face and brows are always shown at the original proportions. */
+.portrait-source::before, .portrait-source::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--edge) center / 100% 100% no-repeat;
+  transform: scaleX(-4.2);
+  filter: blur(.75px);
+}
+.portrait-source::before {
+  transform-origin: var(--start) center;
+  clip-path: inset(0 calc(89% - var(--start)) 0 calc(var(--start) - .8%));
+}
+.portrait-source::after {
+  transform-origin: var(--end) center;
+  clip-path: inset(0 calc(99.2% - var(--end)) 0 calc(var(--end) - 11%));
+}
+.portrait-pair::before, .portrait-pair::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.portrait-pair::after {
+  inset: 0 auto 0 50%;
+  z-index: 2;
+  border-left: 1px solid #fff9ef;
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .portrait-pair::before {
+    inset: 0;
+    z-index: 1;
+    background: var(--paper);
+    -webkit-mask: var(--contour) center / 100% 100% no-repeat;
+    mask: var(--contour) center / 100% 100% no-repeat;
+  }
+}
+.pair-forma { --contour: url("atelier/portret-forma.svg"); }
+.pair-creion { --contour: url("atelier/portret-creion.svg"); }
+.pair-tonare { --contour: url("atelier/portret-tonare.svg"); }
+.pair-asimetrie { --contour: url("atelier/portret-asimetrie.svg"); }
+.pair-henna { --contour: url("atelier/portret-henna.svg"); }
