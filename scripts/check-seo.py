@@ -153,6 +153,8 @@ for path in sorted(ROOT.rglob("index.html")):
         errors.append(f"{rel}: missing JSON-LD script")
     for s in page.scripts:
         for node in walk_graph(s):
+            if node.get("@type") == "WebPage" and node.get("url") != expected:
+                errors.append(f"{rel}: WebPage URL differs from canonical")
             if node.get("@type") == "FAQPage":
                 faq_schemas += 1
                 for q_obj in node.get("mainEntity", []):
@@ -170,6 +172,12 @@ if Counter(journal_articles) != Counter(f"{SITE_URL}blog/{p['slug']}/" for p in 
 xml = ET.parse(ROOT / "sitemap.xml")
 entries = xml.findall("s:url", NS)
 sitemap_urls = [e.find("s:loc", NS).text for e in entries]
+for entry, url in zip(entries, sitemap_urls):
+    alternates = {(link.get("hreflang"), link.get("href")) for link in entry.findall("x:link", NS)
+                  if link.get("rel") == "alternate"}
+    if not {("ro", url), ("x-default", url)} <= alternates:
+        errors.append(f"Sitemap entry missing self/x-default hreflang: {url}")
+
 for u, cnt in Counter(sitemap_urls).items():
     if cnt != 1:
         errors.append(f"Duplicate URL in sitemap.xml: {u}")

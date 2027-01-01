@@ -359,6 +359,8 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
+    if slug == "despre-website/":
+        return "2027-01-01"
     if slug in JOURNAL_PATHS or slug in {f"blog/{ARC_SLUG}/", "blog/cum-alegi-creionul-pentru-sprancene/"}:
         return "2026-12-30"
     if slug in {"", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
@@ -2989,6 +2991,7 @@ def build_discovery_files():
         *[f"blog/{p['slug']}/" for p in BLOG_POSTS],
         "cum-ajung/",
         "contact/",
+        "despre-website/",  # Standalone page maintained outside render_shell.
     ]
 
     # sitemap.xml with xhtml:link hreflang
