@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Audit visible prose & JSON-LD against WSOD Anti-AI-Slop rules (0 em-dash, 0 en-dash, 0 ';', 0 fake reviews, 0 stock AI tells)."""
+"""Audit visible prose, JSON-LD, discovery markdown, and docs against WSOD Anti-AI-Slop rules."""
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -25,6 +26,24 @@ FORBIDDEN_PHRASES = [
     "descoperă magia",
     "profesionalism desăvârșit",
     "sinergie",
+    "nu doar",
+    "pas cu pas",
+    "în concluzie",
+    "in concluzie",
+    "descoperă",
+    "descopera",
+    "ghid complet",
+    "de asemenea",
+    "crucial",
+    "esențial",
+    "esential",
+    "esențiale",
+    "esentiale",
+]
+
+FORBIDDEN_PATTERNS = [
+    (re.compile(rf"\b{re.escape(phrase)}\b", re.IGNORECASE), phrase)
+    for phrase in FORBIDDEN_PHRASES
 ]
 
 
@@ -46,7 +65,7 @@ class ProseExtractor(HTMLParser):
                 self.curr_ld = []
             else:
                 self.skip += 1
-        elif tag == "style":
+        elif tag in ("style", "template"):
             self.skip += 1
 
     def handle_endtag(self, tag):
@@ -56,7 +75,7 @@ class ProseExtractor(HTMLParser):
                 self.curr_ld = None
             elif self.skip > 0:
                 self.skip -= 1
-        elif tag == "style" and self.skip > 0:
+        elif tag in ("style", "template") and self.skip > 0:
             self.skip -= 1
 
     def handle_data(self, data):
@@ -72,9 +91,8 @@ def check_text_block(label: str, text: str):
             idx = text.index(ch)
             snippet = text[max(0, idx - 30) : idx + 30].replace("\n", " ")
             errors.append(f"{label}: forbidden {name} near '...{snippet}...'")
-    lower = text.casefold()
-    for phrase in FORBIDDEN_PHRASES:
-        if phrase in lower:
+    for pattern, phrase in FORBIDDEN_PATTERNS:
+        if pattern.search(text):
             errors.append(f"{label}: forbidden AI-slop/placeholder phrase '{phrase}'")
 
 
@@ -88,7 +106,6 @@ for path in sorted(ROOT.rglob("*.html")):
     check_text_block(f"{rel} (meta description)", " ".join(ex.meta_texts))
     for ld_raw in ex.json_lds:
         obj = json.loads(ld_raw)
-        # Walk all string values inside JSON-LD (excluding URLs)
         def walk_strings(v):
             if isinstance(v, str):
                 if not v.startswith("http"):
@@ -101,14 +118,18 @@ for path in sorted(ROOT.rglob("*.html")):
                     walk_strings(x)
         walk_strings(obj)
 
-for md_file in ("llms.txt", "llms-full.txt"):
-    txt = (ROOT / md_file).read_text(encoding="utf-8")
-    for line in txt.splitlines():
-        if "http://" not in line and "https://" not in line:
-            check_text_block(md_file, line)
+for md_file in ("llms.txt", "llms-full.txt", "llm-content.md", "llm-sitemap.md", "docs/linkedin-pulse-articole-adela-czitron.md"):
+    md_path = ROOT / md_file
+    if not md_path.exists():
+        continue
+    txt = md_path.read_text(encoding="utf-8")
+    for line_no, line in enumerate(txt.splitlines(), 1):
+        # Skip raw URL-only lines (allow URLs inside prose lines by stripping them before punctuation checks)
+        cleaned = re.sub(r"https?://\S+", "", line)
+        check_text_block(f"{md_file}:{line_no}", cleaned)
 
 if errors:
     print("FAILED check-anti-slop:\n" + "\n".join(errors))
     raise SystemExit(1)
 
-print("PASS check-anti-slop: 0 em-dashes, 0 en-dashes, 0 semicolons in prose, 0 fake reviews, 0 AI-slop tells across all HTML, JSON-LD, and llms.txt files.")
+print("PASS check-anti-slop: 0 em-dashes, 0 en-dashes, 0 semicolons in prose, 0 fake reviews, 0 AI-slop tells across all HTML, JSON-LD, llms/llm markdown, and docs.")

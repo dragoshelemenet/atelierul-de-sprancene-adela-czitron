@@ -359,8 +359,47 @@ def render_post_cover(post, page, priority=False):
 
 
 def modified(slug):
-    if slug == "despre-website/":
-        return "2027-01-01"
+    if slug in {
+        "",
+        "despre-website/",
+        "servicii/",
+        "laminare-sprancene-pitesti/",
+        "cursuri-academie/",
+        "despre-adela/",
+        "blog/",
+        "blog/pagina-2/",
+        "blog/pagina-3/",
+        "blog/pagina-4/",
+        "blog/cum-alegi-cursul-de-stilizare-si-laminare-sprancene-1-la-1/",
+        "blog/cum-desenezi-fire-cu-markerul-de-sprancene/",
+        "blog/goluri-in-sprancene-dupa-vopsire/",
+        "blog/inceput-prea-patrat-sprancene/",
+        "blog/prima-trusa-brow-artist/",
+        "blog/curs-sprancene-fara-talent-la-desen/",
+        "blog/cum-aleg-oxidantul-pentru-vopseaua-de-sprancene/",
+        "blog/pensat-acasa-intre-programari/",
+        "blog/prima-clienta-dupa-cursul-de-sprancene/",
+        "blog/vopsea-lichida-sau-crema-pentru-sprancene/",
+        "blog/sprancene-cu-arc-prea-ascutit/",
+        "blog/directia-firelor-la-laminarea-sprancenelor/",
+        "blog/cum-ceri-sprancene-naturale-la-salon/",
+        "blog/cum-tii-penseta-la-pensat/",
+        "blog/greseli-vopsire-sprancene/",
+        "blog/pensat-cu-ceara-sau-cu-ata/",
+        "blog/rimel-dupa-laminarea-genelor/",
+        "blog/sprancene-prea-subtiri-dupa-pensat/",
+        "blog/ziua-a-doua-curs-vopsire-sprancene/",
+        "blog/prima-zi-curs-sprancene/",
+        "blog/cat-tine-vopseaua-pe-sprancene/",
+        "blog/laminare-sau-stilizare-sprancene/",
+        "blog/se-tund-sprancenele-dese/",
+        "blog/fotografia-de-inspiratie-forma-sprancenelor/",
+        "blog/cum-alegi-creionul-pentru-sprancene/",
+        "blog/deschidere-chimica-tonare-sprancene-vs-decolorare/",
+        "blog/vopsit-sprancene-clasic-vs-henna-brows-cum-alegi/",
+        "blog/ingrijire-dupa-laminare-sprancene-cat-tine-efectul/",
+    }:
+        return "2027-01-02"
     if slug in JOURNAL_PATHS or slug in {f"blog/{ARC_SLUG}/", "blog/cum-alegi-creionul-pentru-sprancene/"}:
         return "2026-12-30"
     if slug in {"", "cursuri-academie/", f"blog/{TECHNIQUE_SLUG}/", f"blog/{TEXTURE_SLUG}/",
@@ -1360,7 +1399,7 @@ def build_servicii():
       <details class="clean-acc">
         <summary>3. Îngrijirea acasă în primele 24 de ore</summary>
         <div class="acc-body">
-          <p>După laminarea sprâncenelor sau a genelor, primele 24 de ore sunt esențiale: evită contactul cu apa fierbinte, aburul, solarul, sauna și produsele demachiante pe bază de ulei. Ulterior, pieptănarea ușoară dimineața și un ser hidratant păstrează forma ordonată săptămâni la rând.</p>
+          <p>După laminare, evită în prima zi apa fierbinte, aburul, solarul, sauna și demachiantele pe bază de ulei, urmând indicațiile primite la ședință. Pentru Korean Lash Lift, așteaptă 24 de ore înainte de rimel. După prima zi, pieptănarea ușoară dimineața și un ser hidratant ajută firele să își păstreze forma.</p>
         </div>
       </details>
     </div>
@@ -1522,7 +1561,7 @@ def build_sprancene():
         <summary>Decolorare chimică (tonare) pentru sprâncene prea închise</summary>
         <div class="acc-body">
           <p>Atunci când îți deschizi părul la coafor dar sprâncenele rămân negre sau cenușiu închis, simpla aplicare a unei vopsele maro nu poate deschide un fir deja întunecat. Prin tonare coborâm blând treapta de culoare cu 1 sau 2 tonuri, fără decolorare agresivă, apoi nuanțăm exact pe subtonul părului tău.</p>
-          <p>Am explicat pas cu pas această procedură și în <a href="../blog/deschidere-chimica-tonare-sprancene-vs-decolorare/" style="color:var(--terracotta);font-weight:600">articolul dedicat tonării sprâncenelor de pe blog</a>.</p>
+          <p>Am explicat această procedură și în <a href="../blog/deschidere-chimica-tonare-sprancene-vs-decolorare/" style="color:var(--terracotta);font-weight:600">articolul dedicat tonării sprâncenelor de pe blog</a>.</p>
         </div>
       </details>
       <details class="clean-acc">
@@ -1840,11 +1879,11 @@ def build_cursuri():
         <div class="gallery-thumb">{render_img("curs-individual-explicatii-tehnica", "Adela Czitron explicând analiza fizionomiei la cursul individual", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>2. Înțelegi logica formei</strong><span>De ce alegem un unghi sau o formulă</span></div>
       </a>
-      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-demonstratie-adela']['1200w']['file']}" data-caption="Demonstrație pas cu pas realizată de Adela Czitron">
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-demonstratie-adela']['1200w']['file']}" data-caption="Demonstrație realizată de Adela Czitron">
         <div class="gallery-thumb">{render_img("curs-individual-demonstratie-adela", "Demonstrație live realizată de trainer Adela Czitron la curs 1-la-1", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>3. Demonstrație aproape de tine</strong><span>Vezi clar poziția mâinii și presiunea corectă</span></div>
       </a>
-      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-practica-cursanta-model']['1200w']['file']}" data-caption="Practică reală pe model asistată pas cu pas">
+      <a class="gallery-item" aria-haspopup="dialog" href="../{MANIFEST['curs-individual-practica-cursanta-model']['1200w']['file']}" data-caption="Practică reală pe model, asistată îndeaproape">
         <div class="gallery-thumb">{render_img("curs-individual-practica-cursanta-model", "Cursantă lucrând practic pe model real în timpul cursului individual", slug, sizes="(max-width: 760px) 46vw, 265px")}</div>
         <div class="gallery-meta"><strong>4. Lucrezi tu pe model real</strong><span>Corectăm împreună pe loc fiecare detaliu</span></div>
       </a>
@@ -1933,7 +1972,7 @@ def build_despre():
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Acasă</a> <span>/</span> <span>Despre Adela Czitron</span></nav>
       <h1>Adela Czitron, trainer în Pitești</h1>
       <div class="quick-answer-box">
-        Aleg forma și nuanța sprâncenelor în funcție de firul de păr, de subtonul pielii și de mimica feței. La cursurile individuale îți arăt cum fac aceste alegeri, pas cu pas, pe un model real.
+        Aleg forma și nuanța sprâncenelor în funcție de firul de păr, de subtonul pielii și de mimica feței. La cursurile individuale îți arăt cum fac aceste alegeri pe un model real.
       </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="../cursuri-academie/">Cursuri 1-la-1</a>
@@ -1969,7 +2008,7 @@ def build_despre():
 
     <h2>De ce predau exclusiv individual, 1-la-1</h2>
     <p>Când am început să formez viitoare specialiste, mi-am dat seama cât de ușor este ca o cursantă aflată la început să plece de la un curs aglomerat cu caietul plin, dar cu teamă în mâini când îi intră prima clientă pe ușă. Pentru mine, un curs nu înseamnă doar să îți arăt o tehnică, ci să te ajut să înțelegi de ce o folosim și cum alegem forma potrivită pentru fiecare fizionomie.</p>
-    <p>De aceea toate cursurile mele fizice din Pitești sunt individuale. Stăm împreună lângă model, analizăm direcția firelor, calculăm timpii de acțiune la laminare sau la Korean Lash Lift, testăm formulele de colorimetrie și tonare, iar tu pleci nu doar cu informații, ci cu siguranță reală în ceea ce faci.</p>
+    <p>De aceea toate cursurile mele fizice din Pitești sunt individuale. Stăm împreună lângă model, analizăm direcția firelor, calculăm timpii de acțiune la laminare sau la Korean Lash Lift, testăm formulele de colorimetrie și tonare, iar la final ai lucrat efectiv pe model și știi de ce ai ales fiecare etapă.</p>
     <p>În calitate de <strong>Ambasador Oficial @beautyandart.ro</strong>, lucrez cu produse profesionale verificate pe sute de proceduri și le ofer cursantelor și comunității mele codul <strong>ADELA10</strong> pentru 10% reducere la achiziția produselor.</p>
   </div>
 </section>

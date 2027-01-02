@@ -282,7 +282,7 @@ BLOG_POSTS = [
         "tag": "Culoare și densitate",
         "topics": ["vopsire", "stilizare"],
         "cover_img": "contrast-sprancene",
-        "title": "De ce se văd mai tare golurile din sprâncene după vopsire?",
+        "title": "Goluri în sprâncene după vopsire: de ce devin mai vizibile",
         "meta_title": "Goluri în sprâncene după vopsire | Adela Czitron",
         "meta_desc": "O nuanță mai închisă poate scoate în evidență un gol. Încearcă pe desen și vezi când aleg să trasez fire fine sau să lucrez în zona deasă de lângă el.",
         "hero_img": "arhitectura-sprancene-naturale-2",
@@ -291,7 +291,7 @@ BLOG_POSTS = [
         "service": "vopsire",
         "date": "2026-12-30",
         "read_min": "2 min",
-        "excerpt": "Ai ales o nuanță mai închisă ca să acoperi un gol. Acum exact acolo îți fuge privirea. Uite de ce mă uit și la firele de lângă el.",
+        "excerpt": "Ai ales o nuanță mai închisă ca să acoperi un gol. Acum exact acolo îți fuge privirea. Contează și firele de lângă el.",
         "quick_answer": "Dacă firele dese din jur se închid mult la culoare, iar în gol încă se vede pielea, diferența poate fi și mai mare după vopsire. Golul a rămas la fel. Ce s-a schimbat e contrastul. De asta, înainte să aleg o nuanță mai închisă, mă uit și în stânga, și în dreapta locului pe care mi-l arăți.",
         "film": ("assets/video/contrast-sprancene", "PT17S", "2025-07-08", "Rarefiere pe o singură sprânceană. Verific poziția firelor cu periuța și păstrez grosimea sprâncenei în timp ce lucrez în zona deasă."),
         "video_size": (360, 248),
@@ -302,7 +302,7 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("„Am un gol. De ce lucrezi lângă el?”", [
-                "Hai să zicem că îmi arăți cu degetul un loc mai rar, chiar sub arc. Dinspre nas vine un rând de fire care se suprapun și fac o umbră închisă. Apoi, dintr-odată, se vede pielea.",
+                "Imaginează-ți că îmi arăți un loc mai rar, chiar sub arc. Dinspre nas vine un rând de fire care se suprapun și fac o umbră închisă. Apoi, dintr-odată, se vede pielea.",
                 "Acoperă o clipă cu degetul doar porțiunea aceea închisă. Lasă golul la vedere. Îți mai sare la fel de tare în ochi?",
                 "Dacă umbra vine de la câteva fire suprapuse, le despart cu periuța. Uneori aleg să rarefiez puțin chiar acolo. Lucrez în interiorul sprâncenei și păstrez linia de jos. La modelul de aici am lucrat doar pe o sprânceană. La final le poți compara.",
             ]),
@@ -318,7 +318,7 @@ BLOG_POSTS = [
         ],
         "faqs": [
             ("Dacă aleg o vopsea mai închisă, se acoperă mai bine golul?", "Depinde unde se așază culoarea. Dacă se închid mai ales firele care încadrează golul, porțiunea rară poate să se vadă mai bine. Aș verifica întâi ce culoare a rămas pe piele chiar acolo."),
-            ("Se poate completa doar o porțiune din sprânceană?", "Da. Dacă îți place restul sprâncenei, pot lucra local. De exemplu, pot continua cu linii fine o coadă care se întrerupe la mijloc."),
+            ("Se poate completa doar o porțiune din sprânceană?", "Da. Dacă îți place restul sprâncenei, pot lucra local, continuând cu linii fine o coadă care se întrerupe la mijloc."),
             ("Trebuie să îmi răresc sprâncenele dacă am goluri?", "Nu. Dacă ai puține fire și în jurul golului, vreau să le păstrez. Iau în calcul rarefierea doar unde firele se suprapun și formează o zonă mult mai închisă."),
         ],
         "request": "Bună, Adela! Mi se vede un gol în sprânceană după vopsire. Aș vrea să îl estompăm și să păstrăm culoarea firelor din jur. Când ai un loc liber în Pitești?",
@@ -337,7 +337,7 @@ BLOG_POSTS = [
         "service": "vopsire",
         "date": "2026-12-30",
         "read_min": "2 min",
-        "excerpt": "În oglindă îți place coada, dar lângă nas ai două colțuri închise. Uite ce pot schimba din culoare, păstrând grosimea sprâncenelor.",
+        "excerpt": "Îți place coada, dar lângă nas ai două colțuri închise. Vezi ce pot schimba din culoare, păstrând grosimea sprâncenelor.",
         "quick_answer": "Dacă îți place grosimea sprâncenelor, dar în față ți se par prea pătrate, lasă puțin penseta deoparte. Eu mă uit întâi dacă se mai vede pielea printre primele fire. La vopsire las mai puțină culoare aici și o îndepărtez în etape. Așa pot să păstrez coada bine definită și începutul mai aerisit.",
         "film": ("assets/video/degrade-sprancene", "PT14S", "2025-04-03", "Cum îndepărtez vopseaua în etape, începând de lângă nas. Se vede diferența dintre zona pe care am șters-o și cea pe care încă lucrez."),
         "video_size": (360, 640),
@@ -348,7 +348,7 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("De unde apare colțul acela?", [
-                "Ai pățit să te machiezi, să te uiți în oglindă și primul lucru pe care îl faci să fie să ștergi cu degetul puțin din creion, chiar lângă nas?",
+                "Ai pățit să te machiezi și primul lucru pe care îl faci să fie să ștergi cu degetul puțin din creion, chiar lângă nas?",
                 "Uită-te unde ai unit linia de jos cu cea de sus. Dacă ai închis conturul cu o dungă verticală și ai umplut tot spațiul dintre fire, ai desenat un colț. Poți să ai o sprânceană foarte frumos arcuită și tot la colțul acela să îți fugă privirea.",
                 "La vopsire, urmărește sprânceana din dreapta ta. Șterg întâi în față, cât încă se vede vopseaua pe restul sprâncenei. Mă opresc să văd câtă culoare a rămas pe piele. Aici sunt încă în timpul lucrului.",
             ]),
@@ -374,7 +374,7 @@ BLOG_POSTS = [
         "slug": "prima-trusa-brow-artist",
         "tag": "Trusa de început",
         "topics": ["cursuri"],
-        "title": "Ce pun în prima trusă de Brow Artist?",
+        "title": "Prima trusă de Brow Artist: ce îți iei la început",
         "meta_title": "Prima trusă de Brow Artist. Ce cumpăr? | Adela Czitron",
         "meta_desc": "Ce pensetă aleg, la ce îmi trebuie două pensule și ce pot cumpăra mai târziu? Bifează ce ai deja pentru stilizare și vopsirea sprâncenelor.",
         "hero_img": "adela-czitron-pensule-trainer",
@@ -394,7 +394,7 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("De ce am mai multe pensete în trusă?", [
-                "Cu una aleg firul pe care vreau să-l scot de sub sprânceană. Pe cea cu vârf ascuțit o folosesc la rarefiere, când vreau să lucrez printre firele dese. Dacă acum înveți să pensezi, hai să vedem întâi cum te descurci cu prima.",
+                "Cu una aleg firul pe care vreau să-l scot de sub sprânceană. Pe cea cu vârf ascuțit o folosesc la rarefiere, când vreau să lucrez printre firele dese. Dacă acum înveți să pensezi, vedem întâi cum te descurci cu prima.",
                 "Pune două fire de ață unul lângă altul pe o foaie albă. Alege-l pe cel din dreapta și încearcă să-l ridici. Mai vezi firul în momentul în care apropii penseta sau ți-l acoperă vârful?",
                 "Dacă vârful e prea gros, îți poate fi greu să vezi ce prinzi. Dacă vezi bine firul, dar penseta se mișcă într-o parte când o strângi, vreau să văd cum îți sprijini degetele. Poate ai deja o pensetă bună.",
             ]),
@@ -451,7 +451,7 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("„Pe prima o fac. La a doua mă încurc.”", [
-                "Hai să zicem că pe foaia ta ai desenat două sprâncene. Te uiți la ele și îmi spui că cea din dreapta parcă e mai ridicată. Deja ai observat ceva. Acum vreau să-mi arăți cu vârful creionului unde vezi diferența.",
+                "Pe foaie ai desenat două sprâncene și mi se pare că cea din dreapta stă mai sus. Deja ai observat ceva. Arată-mi cu vârful creionului unde vezi diferența.",
                 "Pune câte un punct acolo unde începe fiecare sprânceană. Sunt la aceeași înălțime? Bun. Acum mută creionul pe punctul cel mai înalt al fiecărui arc. Tot la aceeași înălțime ai ajuns?",
                 "Dacă aici ți-a fugit mâna, de ce să ștergi toată sprânceana? Lasă începutul și coada acolo unde le-ai desenat. Mută puțin punctul de sus și refă doar porțiunea aceea.",
             ]),
@@ -468,7 +468,7 @@ BLOG_POSTS = [
         "faqs": [
             ("Trebuie să exersez desenul înainte să mă înscriu?", "Nu. Poți veni de la zero. Dacă ai încercat deja să desenezi și vrei să mă întrebi ceva, păstrează foaia așa cum ți-a ieșit. Mi-e mai ușor să îți arăt pe ea unde aș muta un reper."),
             ("Cum pot exersa acasă dacă nu am pe cine să pensez?", "Pentru început îți ajung o foaie și un creion. Desenează două sprâncene și marchează începutul, punctul cel mai înalt și coada fiecăreia. Compară punctele două câte două. La atelier facem împreună trecerea de la hârtie la model."),
-            ("Ce fac dacă după curs încă mă încurc la desen?", "Îmi poți scrie în grupul de WhatsApp al cursantelor. Spune-mi la ce pas te-ai oprit. De exemplu, „Am marcat începutul și coada, dar când le unesc cu arcul îmi iese un colț. De unde reiau linia?”"),
+            ("Ce fac dacă după curs încă mă încurc la desen?", "Îmi poți scrie în grupul de WhatsApp al cursantelor. Spune-mi la ce pas te-ai oprit, cum ar fi: „Am marcat începutul și coada, dar când le unesc cu arcul îmi iese un colț. De unde reiau linia?”"),
         ],
         "request": "Bună, Adela! Aș vrea să încep de la zero la cursul individual de sprâncene din Pitești. Am emoții la desen și la măsurători. Ce date ai disponibile pentru cursul de bază?",
         "related": ["prima-zi-curs-sprancene", "brow-mapping-inainte-de-pensat", "cum-tii-penseta-la-pensat"],
@@ -486,7 +486,7 @@ BLOG_POSTS = [
         "offer": "masterclass-perfectionare",
         "date": "2026-12-30",
         "read_min": "2 min",
-        "excerpt": "Ai notat nuanța de pe tub. Dar ce ai mai pus în paletă? Uite ce mă interesează când aleg oxidantul după laminare sau pentru fire albe.",
+        "excerpt": "Ai notat nuanța de pe tub. Dar ce ai mai pus în paletă? Ce mă interesează când aleg oxidantul după laminare sau pentru fire albe.",
         "quick_answer": "Când îmi spui că ai folosit aceeași nuanță, eu te întreb și cu ce oxidant ai amestecat-o. Puterea lui poate schimba cât de intens se vede culoarea pe piele. Iar pe un fir proaspăt laminat urmăresc altceva decât pe un fir alb.",
         "film": ("assets/video/oxidant-sprancene", "PT36S", "2026-07-15", "Cum aleg oxidantul după laminare și pentru firele albe. Ce rol au porozitatea firului și intensitatea culorii pe piele."),
         "chapters": [
@@ -497,8 +497,8 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("„Adela, mi-au ieșit prea închise. Schimb vopseaua?”", [
-                "Stai puțin. Ce ți se pare prea închis când te uiți în oglindă? Ia periuța și desparte firele acolo unde sprânceana pare mai încărcată. Cum arată un singur fir? Dar pielea de sub el?",
-                "Să zicem că firul are exact nuanța pe care ți-ai dorit-o. Între fire, în schimb, a rămas atâta culoare încât începutul sprâncenei pare desenat dintr-o bucată. Culoarea pe care o vezi pe piele e ceea ce eu numesc amprentă.",
+                "Stai puțin. Ce ți se pare prea închis? Ia periuța și desparte firele acolo unde sprânceana pare mai încărcată. Cum arată un singur fir? Dar pielea de sub el?",
+                "Poate firul are exact nuanța dorită, dar între fire a rămas atâta culoare încât începutul sprâncenei pare desenat dintr-o bucată. Culoarea pe care o vezi pe piele e ceea ce eu numesc amprentă.",
                 "Dacă îmi spui doar numărul nuanței de pe tub, încă nu știu cu ce ai lucrat. Spune-mi și ce oxidant ai folosit. Puterea lui poate schimba inclusiv intensitatea amprentei.",
             ]),
             ("Ce verific înainte să aleg oxidantul", [
@@ -520,7 +520,7 @@ BLOG_POSTS = [
         ),
         "faqs": [
             ("Ce este oxidantul pentru sprâncene?", "Este produsul cu care amestec vopseaua oxidativă înainte de aplicare. Verific ce oxidant recomandă producătorul pentru vopseaua cu care lucrez."),
-            ("Ce înseamnă 1,8% și 3% pe flacon?", "Procentele indică concentrația de peroxid de hidrogen din oxidant. Cantitatea pe care o pun în paletă e o altă discuție. Pentru proporțiile amestecului urmez instrucțiunile vopselei pe care o folosesc."),
+            ("Ce înseamnă procentul de pe flaconul de oxidant?", "Procentul (cum vezi pe flacon, 1,8% sau 3%, în funcție de gamă) indică concentrația de peroxid de hidrogen. Nu se confundă cu cantitatea pe care o pui în paletă. Pentru proporțiile amestecului urmez instrucțiunile vopselei folosite."),
             ("Folosesc același oxidant după laminare și pentru fire albe?", "Eu le evaluez separat. După laminare mă interesează cât de mult se poate închide firul. La firele albe urmăresc câtă culoare au prins în comparație cu firele din jur. Aleg dintre variantele prevăzute pentru produsul și procedura respectivă."),
         ],
         "request": "Bună, Adela! Mă interesează masterclassul de perfecționare din Pitești. Aș vrea să lucrăm la alegerea oxidantului și la intensitatea culorii pe piele. Când ai un loc liber?",
@@ -532,14 +532,14 @@ BLOG_POSTS = [
         "topics": ["acasa", "stilizare"],
         "title": "Pot să mă pensez singură între două programări?",
         "meta_title": "Pensatul acasă între programări. Ce fire las? | Adela Czitron",
-        "meta_desc": "Ce faci cu un fir care iese de sub arc? Îți arăt cum verifici forma în oglindă și cum îți aranjezi sprâncenele acasă înainte de o petrecere.",
+        "meta_desc": "Ce faci cu un fir care iese de sub arc? Îți arăt cum verifici forma acasă și cum îți aranjezi sprâncenele înainte de o petrecere.",
         "hero_img": "adela-czitron-portret-apropiat",
         "hero_alt": "Adela Czitron, stilistă de sprâncene în Pitești",
         "hero_caption": "Adela Czitron · Atelierul de Sprâncene, Pitești",
         "date": "2026-12-30",
         "read_min": "2 min",
         "excerpt": "În oglinda cu lupă vezi un fir care iese de sub arc. Când te dai un pas în spate, mai pare în plus?",
-        "quick_answer": "Dacă firul e clar în afara formei, îl poți îndepărta. Dar dacă te uiți în oglindă și te întrebi „Oare pe ăsta îl scot?”, eu zic să-l lași. Mai ales dacă la ultima programare am stabilit că vrem să îngroșăm puțin sprânceana tocmai acolo.",
+        "quick_answer": "Dacă firul e clar în afara formei, îl poți îndepărta. Dar dacă eziți și te întrebi „Oare pe ăsta îl scot?”, mai bine îl lași. Mai ales dacă la ultima programare am stabilit că vrem să îngroșăm puțin sprânceana tocmai acolo.",
         "film": ("assets/video/pensat-acasa", "PT24S", "2026-12-09", "Cum îți aranjezi sprâncenele între programări și de ce îți recomand să lași penseta deoparte chiar înainte de petrecere."),
         "service": "stilizare",
         "chapters": [
@@ -551,17 +551,17 @@ BLOG_POSTS = [
         "sections": [
             ("„Adela, am luat doar câteva fire!”", [
                 "Știu cum e. Te apropii de oglindă să te machiezi și vezi un fir sub arc. Îl iei. Acum, cel de lângă el iese puțin mai jos decât celelalte. Îl iei și pe el. Peste câteva zile, parcă sprânceana din dreapta e mai subțire.",
-                "Uite ce vreau să încerci data viitoare. Lasă oglinda cu lupă și piaptănă sprânceana așa cum o porți de obicei. Uită-te unde începe firul care te deranjează. Uneori doar vârful lui coboară sub linie. Când îl așezi la loc, vezi că exact el acoperă un mic gol.",
+                "Încearcă altfel data viitoare. Lasă oglinda cu lupă și piaptănă sprânceana așa cum o porți de obicei. Uită-te unde începe firul care te deranjează. Uneori doar vârful lui coboară sub linie. Când îl așezi la loc, vezi că exact el acoperă un mic gol.",
                 "Și mai e ceva. Dacă am lăsat o zonă să crească, primele fire apar răzleț. Dacă le iei de fiecare dată când apar, la următoarea programare tot cu golul acela lucrăm.",
             ]),
             ("Ce poți face acasă până ne revedem", [
                 "Dimineața, începe cu periuța. Așază firele și dă-te un pas în spate. Uită-te la ambele sprâncene, cu fața relaxată. Mai vezi firul care te deranja?",
                 "Dacă firele se lasă la loc, folosește puțin gel. Piaptănă-le în direcția în care vrei să stea. Pentru îngrijire, poți folosi și un produs hidratant pentru sprâncene.",
-                "Dacă ai o petrecere în seara asta, lasă penseta deoparte. Aranjează sprâncenele, termină machiajul și uită-te din nou în oglindă. S-ar putea ca acum să vezi doar un loc mic de completat cu creionul.",
+                "Dacă ai o petrecere în seara asta, lasă penseta deoparte. Aranjează sprâncenele, termină machiajul și abia apoi verifică forma. S-ar putea să vezi doar un loc mic de completat cu creionul.",
             ]),
             ("Ai un eveniment în Pitești?", [
                 "Scrie-mi din timp și spune-mi în ce zi ai evenimentul. Dacă vrei să păstrăm grosimea sau să lăsăm o zonă să crească, spune-mi și asta.",
-                "La atelier îți arăt în oglindă ce fire am lăsat intenționat. Așa, când ajungi acasă și vezi iar firul acela sub arc, știi de ce e acolo.",
+                "La atelier îți arăt exact ce fire am lăsat intenționat. Așa, când ajungi acasă și vezi iar firul acela sub arc, știi de ce e acolo.",
             ]),
         ],
         "practice": ("Ai luat un fir de sub coada sprâncenei drepte. Acum pare mai scurtă decât stânga. Ce faci?", [
@@ -571,7 +571,7 @@ BLOG_POSTS = [
         "faqs": [
             ("Pot să iau firele dintre sprâncene?", "Da, dacă sunt clar separate de ambele sprâncene. Pe măsură ce te apropii de primele fire din fiecare sprânceană, oprește-te. De acolo poți schimba distanța dintre ele."),
             ("Ce fac dacă un fir lung iese din sprânceană când îl pieptăn în sus?", "Așază-l așa cum îl porți de obicei. Uită-te până unde ajunge vârful. Dacă acoperă o zonă mai rară, lasă-i lungimea și fixează-l cu puțin gel."),
-            ("Trebuie să mă pensez puțin înainte să vin la salon?", "Poți veni cu toate firele crescute. Mă ajută să văd unde au apărut fire noi și cât putem păstra din grosime. Arată-mi în oglindă ce te-a deranjat între vizite."),
+            ("Trebuie să mă pensez puțin înainte să vin la salon?", "Poți veni cu toate firele crescute. Mă ajută să văd unde au apărut fire noi și cât putem păstra din grosime. La programare îmi arăți ce te-a deranjat între vizite."),
         ],
         "request": "Bună, Adela! Aș vrea o programare la stilizare în Pitești. Mi-ar plăcea să-mi arăți ce fire să păstrez între vizite. Când ai un loc liber?",
         "related": ["sprancene-prea-subtiri-dupa-pensat", "se-tund-sprancenele-dese", "cum-alegi-creionul-pentru-sprancene"],
@@ -582,14 +582,14 @@ BLOG_POSTS = [
         "topics": ["cursuri"],
         "title": "Cum mă descurc singură cu prima clientă după cursul de sprâncene?",
         "meta_title": "Prima clientă după cursul de sprâncene | Adela Czitron",
-        "meta_desc": "La prima mea clientă îmi tremura penseta. Îți las patru repere pentru prima programare, de la discuția în oglindă până la verificarea formei.",
+        "meta_desc": "Patru repere pentru prima programare singură în salon: ce o întrebi pe clientă, cum verifici asimetriile și când te oprești înainte să pensezi.",
         "hero_img": "adela-czitron-zambet-atelier",
         "hero_alt": "Adela Czitron, trainer de stilizare a sprâncenelor în Pitești",
         "hero_caption": "Adela Czitron · Cursuri individuale în Pitești",
         "date": "2026-12-30",
         "read_min": "2 min",
         "excerpt": "Ai măsurat, ai trasat forma și tocmai ai văzut un fir pe care nu știi dacă să-l iei. Ce faci când eu nu mai sunt lângă tine?",
-        "quick_answer": "La prima mea clientă îmi tremura penseta și repetam în gând tot ce învățasem. Știi ce îmi amintesc cel mai bine de la programarea aceea? Cum a zâmbit când s-a văzut în oglindă. De acolo aș începe și cu tine. Dă-i oglinda înainte să iei penseta și întreab-o ce îi place la sprâncenele ei.",
+        "quick_answer": "La prima clientă după curs, cel mai ușor e să începi cu întrebări și să observi ce ai în față. Dă-i oglinda înainte să iei penseta și întreab-o ce îi place la sprâncenele ei, apoi verifică asimetriile și trasează reperele.",
         "film": ("assets/video/prima-clienta", "PT29S", "2026-10-17", "De ce lucrăm pe modele diferite la cursul de stilizare din Pitești și cum treci de la măsurători la alegerea formei și a culorii pentru fiecare clientă."),
         "chapters": [
             (0, "Când rămâi singură cu clienta"),
@@ -599,17 +599,17 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("„Pe ăsta îl iau?”", [
-                "Hai să zicem că ai trasat forma și vezi un fir care iese puțin sub linia de jos. La curs te-ai întoarce spre mine și mi-ai arăta firul cu vârful pensetei.",
-                "Uite ce te-aș întreba eu. Unde începe firul și unde se termină? Piaptănă-l în direcția în care crește. Acoperă-l o clipă cu un creion deschis la culoare și uită-te din nou la sprânceană, de la puțină distanță.",
+                "Ai trasat forma și vezi un fir care iese puțin sub linia de jos. La curs te-ai întoarce spre mine și mi-ai arăta firul cu vârful pensetei.",
+                "Te-aș întreba unde începe firul și unde se termină. Piaptănă-l în direcția în care crește. Acoperă-l o clipă cu un creion deschis la culoare și privește iar sprânceana, de la puțină distanță.",
                 "Dacă acum vezi un gol sub arc, ai aflat ce făcea acolo firul pe care voiai să-l iei. Eu l-aș păstra. Tocmai de asta lucrăm pe mai multe modele. Vreau să-mi poți arăta singură, pe următorul model, ce se schimbă dacă lipsește un fir.",
             ]),
             ("Ce întrebi când clienta îți spune „fă-le cum crezi tu”", [
-                "Ce îți place la ele acum? Las-o să-ți arate în oglindă. Poate îți spune că îi place tocmai grosimea de la începutul sprâncenei. Acum știi ce vrea să păstrezi.",
+                "Ce îți place la ele acum? Las-o să-ți arate direct pe față. Poate îți spune că îi place tocmai grosimea de la începutul sprâncenei. Acum știi ce vrea să păstrezi.",
                 "Unde folosești creionul dimineața? Dacă îți arată doar coada din dreapta, uită-te la ambele cozi înainte să scurtezi ceva. Poate că tocmai acolo încearcă de câteva luni să câștige puțină lungime.",
                 "Cum ți se pare forma pe care am desenat-o? Dă-i oglinda cât încă poți șterge și muta linia. Dacă îți spune că arcul pare prea ridicat, arată-i ce ai schimba și priviți din nou ambele sprâncene.",
             ]),
             ("Ce poți să-mi scrii după curs", [
-                "Dacă te-ai blocat la o sprânceană, spune-mi unde. De exemplu, „Adela, la coada din dreapta am două fire sub desen. Când le acopăr, coada pare mai scurtă. De unde să reiau măsurătoarea?”",
+                "Dacă te-ai blocat la o sprânceană, spune-mi concret unde, ceva de genul: „Adela, la coada din dreapta am două fire sub desen. Când le acopăr, coada pare mai scurtă. De unde să reiau măsurătoarea?”",
                 "La cursul individual de bază din Pitești lucrăm pe două modele în prima zi și pe alte două în ziua a doua. Îți poți nota în suportul de curs ce ai decis să păstrezi la fiecare și de ce.",
             ]),
         ],
@@ -649,14 +649,14 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("Ce verific dacă îmi spui că ai ten mixt?", [
-                "Pe ten mixt pot lucra cu oricare dintre cele două. Hai să facem un exercițiu. Lasă puțin vopselele pe masă și pieptănă sprânceana modelului.",
+                "Pe ten mixt pot lucra cu oricare dintre cele două. Lasă puțin vopselele pe masă și pieptănă sprânceana modelului ca să facem un test rapid.",
                 "Desparte firele acolo unde sprânceana e mai deasă. Cum arată pielea dedesubt? Acum uită-te la un singur fir. Când le vezi pe toate suprapuse, e ușor să spui că ai în față o sprânceană cu fir gros. S-ar putea să ai doar multe fire fine.",
                 "Dintre cele două vopsele pe care ți le arăt aici, cea lichidă are mai puțini emolienți, iar cea cremă are mai mulți. De asta, când am în față un fir poros și pielea e uscată, aleg a doua variantă.",
             ]),
             ("Cum aș alege în două situații diferite", [
                 "Prima clientă are fire groase. Să presupunem că are ten mixt, iar între fire pielea e grasă. Aș alege formula lichidă. Înainte să încep, o întreb dacă își dorește să se vadă culoare și pe piele sau dacă îi place să se distingă fiecare fir.",
                 "A doua clientă are fire poroase. Are tot ten mixt. Îmi spune că îi lucește fruntea, dar sub sprâncene pielea e uscată. Aici aș lua vopseaua cremă.",
-                "Nuanța o aleg separat. Să zicem că amândouă îmi cer un șaten deschis. Acum mă uit de la ce culoare pornesc la fiecare. Pot să aleg textura potrivită și totuși să obțin un șaten prea închis dacă trec peste culoarea pe care o are deja firul.",
+                "Nuanța o aleg separat. Chiar dacă amândouă îmi cer un șaten deschis, mă uit de la ce culoare pornesc la fiecare. Pot să aleg textura potrivită și totuși să obțin un șaten prea închis dacă trec peste culoarea pe care o are deja firul.",
             ]),
             ("Vrei să compari texturile la curs?", [
                 "În ziua a doua a cursului de bază din Pitești lucrăm pe două modele. Înainte să-ți spun ce aș alege eu, te întreb ce ai observat la fiecare și ce vopsea ai lua de pe masă.",
@@ -709,7 +709,7 @@ BLOG_POSTS = [
             ("Ce am schimbat la această clientă", [
                 "Locul în care se întoarce linia. Am repoziționat punctul cel mai înalt pe fiecare sprânceană. Uită-te din nou la marginea de sus. Acum poți urmări cu degetul o curbă mai lină până la coadă.",
                 "Grosimea din mijloc. La curs îi spun „corpul sprâncenei”, iar porțiunii de lângă nas îi spun „cap”. Aici am echilibrat grosimea corpului. Compară cât de lată pare acum sprânceana la început și cât de lată e imediat înainte de arc.",
-                "Direcția cozii. Am reașezat ultimele fire. Dacă acoperi cu degetul coada și apoi o descoperi, vezi cât de mult contează în ce direcție pleacă din arc.",
+                "Direcția cozii. Am reașezat ultimele fire. Dacă acoperi cu degetul coada și apoi o descoperi, vezi imediat cât schimbă unghiul în care pleacă din arc.",
             ]),
             ("Ce îmi arăți în oglindă?", [
                 "Arată-mi cu degetul locul care te deranjează. Apoi spune-mi ce îți place la sprâncenele tale. Poate îți place cât de sus e arcul și ai vrea doar să dispară colțul acela.",
@@ -786,7 +786,7 @@ BLOG_POSTS = [
         "date": "2026-12-29",
         "read_min": "2 min",
         "excerpt": "În față îți place cum ai ridicat firele, dar când ajungi la coadă parcă ai pierdut forma. Unde schimbi mișcarea periuței?",
-        "quick_answer": "La modelul din fotografie am ridicat puțin firele de lângă nas. Pe măsură ce m-am apropiat de arc, le-am înclinat spre tâmplă. La coadă am coborât vârfurile cât să urmeze linia sprâncenei. Hai să îți arăt unde schimb mișcarea periuței.",
+        "quick_answer": "La modelul din fotografie am ridicat puțin firele de lângă nas. Pe măsură ce m-am apropiat de arc, le-am înclinat spre tâmplă. La coadă am coborât vârfurile cât să urmeze linia sprâncenei. Îți arăt mai jos unde schimb mișcarea periuței.",
         "film": ("assets/video/directia-firelor", "PT36S", "2026-12-27", "La cursul individual de laminare a sprâncenelor, Adela Czitron arată cum lucrează pe model și explică de ce adaptează unghiul firelor și presiunea mâinii."),
         "chapters": [
             (0, "Ce înveți la cursul de laminare"),
@@ -801,7 +801,7 @@ BLOG_POSTS = [
                 "Aici îți arăt cum să întorci puțin periuța în mână. Reiei doar porțiunea aceea, cu o apăsare mai ușoară, apoi ridici din nou mâna. Mai vezi treapta?",
             ]),
             ("Ce verific în oglindă", [
-                "Începutul pare prea înalt. Întreb clienta cum își poartă sprâncenele de obicei. Dacă îi place să se vadă primele fire, dar vârfurile i se par prea sus, le înclin puțin spre arc. Îi arăt din nou în oglindă.",
+                "Începutul pare prea înalt. Întreb clienta cum își poartă sprâncenele de obicei. Dacă îi place să se vadă primele fire, dar vârfurile i se par prea sus, le înclin puțin spre arc și verificăm din nou forma.",
                 "Un arc pare mai sus decât celălalt. Rog modelul să relaxeze fruntea. Mă uit întâi la locul de unde cresc firele, apoi compar vârfurile. Uneori am ridicat mai mult firele de pe o singură parte. Acolo mă întorc cu periuța.",
                 "Coada pare mai scurtă. Urmărește cel mai lung fir de la capăt. Dacă îl piepteni în sus, unde îi ajunge vârful? Acum așază-l spre tâmplă și uită-te cât din lungimea lui se vede în contur.",
             ]),
@@ -870,7 +870,7 @@ BLOG_POSTS = [
         "slug": "cum-ceri-sprancene-naturale-la-salon",
         "tag": "Prima programare",
         "topics": ["stilizare"],
-        "title": "Cum ceri sprâncene naturale la salon?",
+        "title": "Cum ceri sprâncene naturale la salon",
         "meta_title": "Cum ceri sprâncene naturale la salon? | Adela Czitron",
         "meta_desc": "Vrei să păstrezi grosimea, să se vadă firele de la început sau să completezi doar coada? Alege ce îți place și pregătește mesajul pentru prima programare.",
         "hero_img": "tonare-vopsire-sprancene-dupa",
@@ -880,7 +880,7 @@ BLOG_POSTS = [
         "date": "2026-12-29",
         "read_min": "2 min",
         "excerpt": "Poate vrei să păstrezi fiecare fir de la început, dar să se vadă mai bine coada. Cum îmi explici asta înainte să iau penseta?",
-        "quick_answer": "Spune-mi ce îți place la sprâncenele tale, ce ai schimba și cum le porți într-o zi obișnuită. De exemplu, „Îmi place cât sunt de groase. Dimineața îmi completez doar coada. Aș vrea să se vadă și fără creion.”",
+        "quick_answer": "Spune-mi ce îți place la sprâncenele tale, ce ai schimba și cum le porți într-o zi obișnuită. Poți formula simplu: „Îmi place cât sunt de groase. Dimineața îmi completez doar coada. Aș vrea să se vadă și fără creion.”",
         "film": ("assets/video/sprancene-naturale", "PT25S", "2026-12-21", "Adela Czitron explică ce întreabă înainte de stilizare când o clientă își dorește sprâncene naturale."),
         "chapters": [
             (0, "Ce înseamnă «natural» pentru tine"),
@@ -900,7 +900,7 @@ BLOG_POSTS = [
                 "Îmi place culoarea, dar șterg mereu din contur. Unde treci cu periuța la final? Dacă ștergi linia de lângă nas, știu că vrei să rămână vizibile firele de la început. Dacă ștergi sub arc, verificăm împreună cât de pronunțată vrei linia de jos.",
             ]),
             ("Cum îmi descrii ce îți dorești?", [
-                "Poți începe cu o singură preferință. De exemplu, „Vreau să păstrez grosimea, mai ales spre coadă.” Restul îl discutăm în oglindă, la atelier.",
+                "Poți începe cu o singură preferință: „Vreau să păstrez grosimea, mai ales spre coadă.” Restul îl stabilim la atelier.",
             ]),
         ],
         "preferences": [
@@ -957,7 +957,7 @@ BLOG_POSTS = [
         "sections": [
             ("Unde e inelarul tău?", [
                 "Când te întreb asta, de obicei ai ochii la vârful pensetei. Și te înțeleg. Ai ales un fir sub arcadă și vrei să fii sigură că îl prinzi doar pe acela.",
-                "Ține mâna pe loc o clipă. Uită-te din lateral. Vezi cât de sus ți-au rămas degetele? Coboară puțin inelarul, cât să țină contră pe pensetă. Acum deschide și închide vârful de câteva ori, departe de față.",
+                "Ține mâna pe loc o clipă. Uită-te din lateral. Vezi cât de sus ți-au rămas degetele? Coboară puțin inelarul, cât să țină contră pe pensetă (în clip am spus din grabă „mijlociul”, dar sprijinul îl pun pe inelar). Acum deschide și închide vârful de câteva ori, departe de față.",
                 "Ce urmăresc eu e să poți închide penseta pe același punct fără să muți toată mâna după el.",
             ]),
             ("În ce moment îți scapă firul?", [
@@ -988,7 +988,7 @@ BLOG_POSTS = [
         "slug": "greseli-vopsire-sprancene",
         "tag": "Perfecționare · Vopsire",
         "topics": ["vopsire", "cursuri"],
-        "title": "Ai schimbat trei vopsele de sprâncene. Ce verifici acum?",
+        "title": "Ai schimbat trei vopsele de sprâncene: ce mai verifici",
         "meta_title": "Greșeli la vopsirea sprâncenelor. Ce verific? | Adela Czitron",
         "meta_desc": "Vopseaua prinde neuniform, nuanța e prea închisă sau coada iese prea lată? Îți arăt cum verific pregătirea pielii, alegerea culorii și aplicarea cu pensula.",
         "hero_img": "card-arch-cursuri-1-on-1",
@@ -1007,13 +1007,13 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("Unde s-a pierdut vârful cozii?", [
-                "Să zicem că ai trasat o coadă fină. Îi arăți clientei forma în oglindă. Îi place și treci la vopsit. Când ștergi produsul, coada e rotunjită. Știi ce aș vrea să văd? Cum ai ridicat pensula de pe piele la ultima mișcare.",
+                "Ai trasat o coadă fină și clientei îi place forma. Treci la vopsit, iar când ștergi produsul, coada e rotunjită. Știi ce aș vrea să văd? Cum ai ridicat pensula de pe piele la ultima mișcare.",
                 "Ia o bucată de piele artificială și desenează două cozi la fel. La prima, păstrează aceeași presiune până la capăt. La a doua, ridică ușor mâna pe ultimii milimetri, până când doar vârful pensulei mai atinge suprafața.",
                 "Pune cele două urme una lângă alta. La care dintre ele ai obținut vârful pe care l-ai desenat?",
             ]),
             ("Ce observi după ce ștergi vopseaua?", [
                 "Pielea a rămas colorată pe alocuri. Desparte firele cu periuța. Uită-te la porțiunea în care lipsește culoarea. Cum ai pregătit pielea acolo? Ai ajuns cu pensula până la piele sau produsul a rămas deasupra firelor dese?",
-                "Firele au ieșit prea închise. Compară un fir din zona rară cu unul din partea deasă, în aceeași lumină. Dacă și firul pe care îl vezi separat e prea închis, hai să vedem de la ce culoare ai plecat și ce nuanță ai ales pentru clienta ta.",
+                "Firele au ieșit prea închise. Compară un fir din zona rară cu unul din partea deasă, în aceeași lumină. Dacă și firul pe care îl vezi separat e prea închis, verificăm de la ce culoare ai plecat și ce nuanță ai ales pentru clienta ta.",
                 "Linia de jos e mai lată sub arc. Urmărește ce faci când schimbi direcția pensulei. Eu m-aș uita dacă în punctul acela apeși mai tare și se desfac perii. Încearcă aceeași mișcare pe pielea artificială, încet, ca să vezi exact unde începe să se lățească urma.",
             ]),
             ("Ce ai vrea să lucrăm împreună?", [
@@ -1066,13 +1066,13 @@ BLOG_POSTS = [
                 "Cu ceara urmăresc aceeași linie. O aplic cu spatula pe porțiunea pe care vreau să o curăț. În ambele cazuri mă ghidez după forma pe care am stabilit-o împreună.",
             ]),
             ("Ce e bine să îmi spui înainte de pensat", [
-                "Am început să folosesc retinol. Chiar dacă data trecută am folosit ceară, spune-mi ce ai schimbat de atunci. Când desprind ceara, se poate lua și un strat de piele. Contează inclusiv ce aplici seara, acasă.",
-                "Urmez un tratament pentru acnee. Întreabă dermatologul dacă poți face epilare facială și prin ce metodă. Dacă iei izotretinoină sau ai luat în ultimele șase luni, evităm ceara. Păstrează schema de tratament stabilită cu medicul.",
-                "Am făcut un peeling acum câteva zile. Contează ce fel de peeling ai făcut și cum s-a refăcut pielea. Dacă zona se descuamează sau încă te ustură, amânăm inclusiv pensatul cu ață. Urmează indicațiile primite după procedură.",
+                "Am început să folosesc retinol. Chiar dacă data trecută am folosit ceară, spune-mi ce ai schimbat de atunci. Când desprind ceara, se poate lua și un strat de piele, inclusiv de la ce aplici seara, acasă.",
+                "Urmez un tratament pentru acnee. Întreabă dermatologul dacă poți face epilare facială și prin ce metodă. Pentru anumite tratamente antiacneice evit ceara și aleg ața. Păstrează schema de tratament stabilită cu medicul.",
+                "Am făcut un peeling acum câteva zile. Depinde ce fel de peeling ai făcut și cum s-a refăcut pielea. Dacă zona se descuamează sau încă te ustură, amânăm inclusiv pensatul cu ață. Urmează indicațiile primite după procedură.",
             ]),
             ("Cum ceri o programare fără ceară?", [
                 "„Adela, aș vrea să păstrez grosimea sprâncenelor și să curățăm doar puful de sub arc. Putem să lucrăm fără ceară?”",
-                "E suficient să îmi spui asta când îmi scrii. La atelier, înainte să începem, îmi arăți în oglindă până unde vrei să curățăm.",
+                "E suficient să îmi spui asta când îmi scrii. La atelier, înainte să începem, îmi arăți exact până unde vrei să curățăm.",
             ]),
         ],
         "references": [
@@ -1082,7 +1082,7 @@ BLOG_POSTS = [
         ],
         "faqs": [
             ("Pot să aleg pensatul cu ață de la prima programare?", "Da, poți să-mi spui de la început că preferi ața. Verificăm împreună zona înainte de pensat și stabilim ce fire păstrăm."),
-            ("Dacă vreau doar să scap de puf, trebuie să schimbăm și forma?", "Putem curăța doar puful. De exemplu, îți arăt unde se termină puful de sub arc și unde încep firele care dau grosime sprâncenei. Pe acelea le păstrez."),
+            ("Dacă vreau doar să scap de puf, trebuie să schimbăm și forma?", "Putem curăța doar puful. Îți arăt unde se termină puful de sub arc și unde încep firele care dau grosime sprâncenei. Pe acelea le păstrez."),
             ("Cât timp să îmi rezerv pentru pensat fără vopsire?", "Pentru stilizare și pensat îți rezerv 45 de minute. În timpul acesta verificăm forma, o desenăm și curățăm firele din afara conturului."),
         ],
         "request": "Bună, Adela! Aș vrea o programare pentru stilizare în Pitești. Putem să lucrăm cu ață, fără ceară? Cât costă și când ai un loc liber?",
@@ -1117,7 +1117,7 @@ BLOG_POSTS = [
             ]),
         ],
         "faqs": [
-            ("Cele 24 de ore se calculează de când ajung la salon?", "Încep să le număr de când terminăm. De exemplu, dacă vii la ora 14 și terminăm la 15 și jumătate, ia ca reper ora 15 și jumătate."),
+            ("Cele 24 de ore se calculează de când ajung la salon?", "Încep să le număr de când terminăm. Dacă vii la ora 14 și terminăm la 15 și jumătate, ia ca reper ora 15 și jumătate."),
             ("Dacă genele sunt deja vopsite, mai am nevoie de rimel?", "Depinde ce îți place să vezi în oglindă. Vopsirea dă culoare firelor. Dacă îți place cum se văd așa, poți sări peste rimel."),
             ("Dacă am făcut laminarea în alt salon?", "Întreabă persoana care ți-a făcut laminarea ce îți recomandă pentru produsele folosite. Intervalul de aici este cel pe care îl recomand eu clientelor mele."),
         ],
@@ -1134,14 +1134,14 @@ BLOG_POSTS = [
         "hero_img": "card-arch-laminare-sprancene",
         "date": "2026-12-29",
         "read_min": "2 min",
-        "excerpt": "Poate ai cerut să ți se ia doar câteva fire și ai ajuns acasă să îți desenezi coada cu creionul. Uite ce stabilim împreună înainte să iau penseta.",
+        "excerpt": "Poate ai cerut să ți se ia doar câteva fire și ai ajuns acasă să îți desenezi coada cu creionul. Iată ce stabilim împreună înainte să iau penseta.",
         "quick_answer": "Dacă ai plecat de la pensat cu sprâncenele prea subțiri, arată-mi în oglindă unde ai fi vrut să rămână mai multe fire. Pieptănăm firele, măsurăm și îți arăt ce aș păstra. Abia după ce îți place forma pe care am desenat-o încep să pensez.",
         "film": ("assets/video/pensat-sprancene", "PT24S", "2026-10-05", "Cum discutăm despre grosimea sprâncenelor și stabilim forma împreună înainte de pensat, în atelierul din Pitești."),
         "sections": [
             ("Ce înseamnă pentru tine „doar să le curățăm”?", [
                 "Poate te deranjează trei fire de pe pleoapă, dar îți place mult cum arată sprânceana deasupra lor. Sau poate vrei să păstrăm toate firele din față, inclusiv pe cele care stau puțin ridicate. Asta vreau să știu de la tine.",
-                "Îți dau un exemplu. În oglinda cu lupă, un fir de sub arc pare să stea singur. Fă un pas în spate și privește ambele sprâncene. Dacă acopăr firul cu vârful creionului, mai vezi linia de jos întreagă? Dacă apare o întrerupere, îl las acolo.",
-                "Cu ața marchez câteva repere, apoi îți arăt în oglindă unde începe sprânceana, cât păstrăm din grosime și până unde ajunge coada. Dacă vrei să schimbăm ceva, acum putem șterge linia și o putem desena din nou.",
+                "În oglinda cu lupă, un fir de sub arc pare să stea singur. Dă-te un pas înapoi și privește ambele sprâncene. Dacă acopăr firul cu vârful creionului, mai vezi linia de jos întreagă? Dacă apare o întrerupere, îl las acolo.",
+                "Cu ața marchez câteva repere, apoi verificăm împreună unde începe sprânceana, cât păstrăm din grosime și până unde ajunge coada. Dacă vrei să schimbăm ceva, acum putem șterge linia și o putem desena din nou.",
             ]),
             ("Ce poți face până la programare", [
                 "Am scurtat o coadă și acum se vede diferența. Las-o pe cealaltă așa cum e. Îmi va fi mai ușor să văd până unde îți plăcea să ajungă coada. Dacă vrei să completezi cu creionul, desenează câteva fire fine doar în porțiunea care lipsește.",
@@ -1165,7 +1165,7 @@ BLOG_POSTS = [
         "slug": "ziua-a-doua-curs-vopsire-sprancene",
         "tag": "Curs de bază · Ziua 2",
         "topics": ["cursuri", "vopsire"],
-        "title": "Două cliente șatene. Alegi aceeași vopsea?",
+        "title": "Două cliente șatene nu primesc mereu aceeași vopsea",
         "meta_title": "Cum alegi vopseaua de sprâncene? Ziua 2 la curs | Adela Czitron",
         "meta_desc": "În ziua a doua la cursul de sprâncene din Pitești, îți arăt cum alegi textura și nuanța, exersezi pe piele artificială și vopsești două modele.",
         "hero_img": "curs-individual-explicatii-tehnica",
@@ -1183,8 +1183,8 @@ BLOG_POSTS = [
         ],
         "sections": [
             ("Unde folosești creionul dimineața?", [
-                "Asta e una dintre întrebările pe care le poți pune înainte să deschizi tubul de vopsea. Să zicem că prima clientă îți arată ultimul centimetru din coadă. Îi place culoarea firelor, dar acolo are un gol. Aș lucra cu pensula fină doar în zona aceea.",
-                "A doua îți spune că, după ce se machiază, șterge mereu din culoarea de lângă nas. Uite ce ai aflat deja despre ea. Îi place să se vadă începutul fir cu fir. Dacă îi trasezi acolo o linie plină, probabil o să vrea să o șteargă și pe aceea.",
+                "Asta e una dintre întrebările pe care le poți pune înainte să deschizi tubul de vopsea. Prima clientă îți arată ultimul centimetru din coadă. Îi place culoarea firelor, dar acolo are un gol. Aș lucra cu pensula fină doar în zona aceea.",
+                "A doua îți spune că, după ce se machiază, șterge mereu din culoarea de lângă nas. Deja știi ceva util despre ea: îi place să se vadă începutul fir cu fir. Dacă îi trasezi acolo o linie plină, probabil o să vrea să o șteargă și pe aceea.",
             ]),
             ("Ce exersezi în ziua a doua de curs", [
                 "Cum alegi între o vopsea lichidă și una cremă. Punem alături vopsele de la două sau trei mărci. Îți arăt cum se întinde fiecare și câtă culoare lasă pe piele. Dacă pielea e uscată și firul poros, mă orientez spre o vopsea cremă. Pe o piele grasă, iau în calcul o formulă lichidă. Apoi compar nuanța firului cu cea pe care și-o dorește clienta.",
@@ -1216,13 +1216,13 @@ BLOG_POSTS = [
         "topics": ["cursuri", "stilizare"],
         "title": "Ce faci în prima zi la cursul de sprâncene?",
         "meta_title": "Prima zi la cursul de sprâncene în Pitești | Adela Czitron",
-        "meta_desc": "Poți veni la curs fără experiență? Îți arăt cum trecem de la desen la pensat, ce verificăm în oglindă și cum lucrezi pe două modele în prima zi.",
+        "meta_desc": "Poți veni la curs fără experiență? Îți arăt cum trecem de la desen la pensat și cum lucrezi pe două modele chiar din prima zi.",
         "hero_img": "curs-individual-practica-cursanta-model",
         "hero_alt": "Cursantă lucrând cu penseta pe model în atelierul din Pitești",
         "film": ("assets/video/prima-zi-curs", "PT1M30S", "2026-08-20", "Prima zi de curs în Pitești, de la măsurători și rarefiere la practica pe model."),
         "date": "2026-12-29",
         "read_min": "2 min",
-        "excerpt": "Poți veni la curs chiar dacă încă nu știi cum să ții penseta. În prima zi lucrezi pe două modele. Uite ce urmărim împreună înainte să iei primul fir.",
+        "excerpt": "Poți veni la curs chiar dacă încă nu știi cum să ții penseta. În prima zi lucrezi pe două modele, iar înainte să iei primul fir trecem prin câteva repere clare.",
         "quick_answer": "„Adela, dar eu nici nu știu să țin penseta. Pot să vin la curs?” Da, tocmai de acolo începem. Îți arăt cum lucrez, exersezi forma pe hârtie și, în aceeași zi, pensezi două modele. Stau lângă tine și îți urmăresc mâna.",
         "chapters": [
             (0, "Ce observăm în oglindă"),
@@ -1265,15 +1265,15 @@ BLOG_POSTS = [
         "date": "2026-12-29",
         "read_min": "2 min",
         "excerpt": "După câteva zile se vede iar golul din coadă. S-a dus toată vopseaua? Uită-te cu mine la firele din jurul lui.",
-        "quick_answer": "Pe piele, culoarea ține cam o săptămână, uneori chiar două. Pe fire, de obicei între 3 și 5 săptămâni, uneori până la 6. Dacă îmi spui că după câteva zile s-a dus vopseaua, prima mea întrebare e „Unde vezi diferența?”",
+        "quick_answer": "Pe piele, culoarea se estompează mult mai repede decât pe fir, în funcție de ten și de cum îți îngrijești zona. Pe fire, în atelier estimăm de obicei între 3 și 5 săptămâni. Dacă îmi spui că după câteva zile s-a dus vopseaua, prima mea întrebare e „Unde vezi diferența?”",
         "sections": [
             ("De ce se vede iar golul din coadă?", [
-                "Hai să luăm chiar locul în care folosești creionul dimineața. Dacă ai acolo doar câteva fire, când te vopsesc se colorează și pielea dintre ele. Așa se leagă coada de restul sprâncenei.",
+                "Începem cu locul în care folosești creionul dimineața. Dacă ai acolo doar câteva fire, când te vopsesc se colorează și pielea dintre ele. Așa se leagă coada de restul sprâncenei.",
                 "Culoarea care rămâne pe piele se numește amprentă. Pe măsură ce se estompează, începi să vezi din nou spațiul dintre fire. Cât timp se păstrează amprenta depinde de pielea ta și de felul în care o îngrijești acasă.",
                 "Acum uită-te puțin mai sus, în arc, unde firele sunt mai dese. Dacă acolo sprânceana a rămas la fel de închisă, înțelegi de ce pare că vopseaua s-a dus doar din coadă.",
             ]),
             ("Ce poți verifica în oglindă", [
-                "Încă îmi place culoarea, doar că se vede pielea. Piaptănă firele așa cum le porți de obicei. Dacă mai rămâne un spațiu, trasează cu creionul câteva linii fine doar acolo. Fă un pas în spate și vezi dacă mai ai ceva de completat.",
+                "Încă îmi place culoarea, doar că se vede pielea. Piaptănă firele așa cum le porți de obicei. Dacă mai rămâne un spațiu, trasează cu creionul câteva linii fine doar acolo, apoi privește-ți toată fața de la distanță.",
                 "Mi-a plăcut mai mult cum arătau după câteva zile. Arată-mi o poză din ziua aceea. Dacă îți place să se vadă fiecare fir în parte, pot aplica mai puțină culoare în partea dinspre nas.",
                 "Și firele au revenit la culoarea mea. Compară-le cu o fotografie de dinainte de vopsire, făcută în aceeași lumină. Dacă vrei să le dai din nou culoare, îți rezerv o oră pentru stilizare și vopsire.",
             ]),
@@ -1283,7 +1283,7 @@ BLOG_POSTS = [
             ]),
         ],
         "faqs": [
-            ("Dacă după cinci zile se vede pielea, mai trebuie să mă vopsesc?", "Mă uit întâi la nuanța firelor. Dacă încă îți place, poți completa doar porțiunea rară cu creionul. Pentru o nouă vopsire contează și când ai făcut-o pe ultima."),
+            ("Dacă după cinci zile se vede pielea, mai trebuie să mă vopsesc?", "Mă uit întâi la nuanța firelor. Dacă încă îți place, poți completa doar porțiunea rară cu creionul. Pentru o nouă vopsire ține și de când ai făcut-o pe ultima."),
             ("O nuanță mai închisă o să țină mai mult pe piele?", "O nuanță mai închisă poate face conturul mai vizibil la început. Amprenta tot se estompează, iar tu poți rămâne câteva săptămâni cu fire mai închise decât îți doreai."),
             ("Pot să păstrez începutul sprâncenei deschis și să accentuez doar coada?", "Da. Îmi arăți până unde o completezi tu cu creionul și mă uit cum cresc firele acolo. Pot aplica vopseaua în linii fine în zona rară și lăsa începutul mai deschis."),
         ],
@@ -1300,7 +1300,7 @@ BLOG_POSTS = [
         "hero_img": "consultatie-atelier-sprancene-pitesti",
         "date": "2026-12-29",
         "read_min": "2 min",
-        "excerpt": "A venit pentru laminare. După ce i-am pieptănat sprâncenele, am ales să lucrez la formă și la culoare. Uite ce am schimbat.",
+        "excerpt": "A venit pentru laminare. După ce i-am pieptănat sprâncenele, am ales să lucrez la formă și la culoare.",
         "quick_answer": "Îți place cum arată sprâncenele imediat după ce le piepteni, dar în câteva minute firele cad la loc? Atunci merită să discutăm despre laminare. Dacă stau bine și tot te deranjează ceva, mă uit întâi la formă și la culoare.",
         "sections": [
             ("A venit pentru laminare. Ce am făcut până la urmă?", [
@@ -1315,7 +1315,7 @@ BLOG_POSTS = [
             ]),
             ("Ce să-mi arăți înainte de programare", [
                 "Fă o poză imediat după ce îți piepteni sprâncenele, fără gel. Mai fă una când observi că nu mai stau cum îți plac. Încearcă să păstrezi aceeași lumină și să privești drept înainte.",
-                "Trimite-mi pozele și spune-mi ce ai schimba. Contează dacă doar firele din față cad la loc sau dacă ți se pare prea închisă toată sprânceana.",
+                "Trimite-mi pozele și spune-mi ce ai schimba. E important dacă doar firele din față cad la loc sau dacă ți se pare prea închisă toată sprânceana.",
             ]),
         ],
         "faqs": [
@@ -1336,7 +1336,7 @@ BLOG_POSTS = [
         "hero_img": "sprancene-detaliu-macro-before-after",
         "date": "2026-12-29",
         "read_min": "3 min",
-        "excerpt": "Când îți piepteni sprâncenele în sus, câteva fire ies din contur. Hai să-ți arăt de ce le așez la loc înainte să decid dacă le scurtez.",
+        "excerpt": "Când îți piepteni sprâncenele în sus, câteva fire ies din contur. Îți arăt de ce le așez la loc înainte să decid dacă le scurtez.",
         "quick_answer": "De obicei, nu tund sprâncenele, chiar dacă sunt dese. Știi de ce? Când tai un fir, îi iau tocmai vârful acela fin, care îl ajută să se așeze frumos pe piele. Sunt și situații în care folosesc forfecuța, dar atunci scurtez doar câte un fir.",
         "photos": {
             "density": "p/DRmrkbgiDk-/",
@@ -1366,14 +1366,14 @@ BLOG_POSTS = [
             ("Pot să păstrez sprâncenele groase dacă le rarefiez?",
              "Da, dacă firele în plus sunt în interiorul formei. Arată-mi în oglindă ce zonă ți se pare prea plină. Putem lucra doar acolo și păstrăm grosimea care îți place."),
             ("Am nevoie și de vopsea la rarefiere?",
-             "Nu neapărat. Dacă îți place culoarea ta, hai să vedem întâi cum arată sprâncenele după rarefiere. Uneori e suficient să îndepărtez câteva fire ca să dispară umbra care te deranja."),
+             "Nu neapărat. Dacă îți place culoarea ta, vedem întâi cum arată sprâncenele după rarefiere. Uneori e suficient să îndepărtez câteva fire ca să dispară umbra care te deranja."),
         ],
     },
     {
         "slug": "fotografia-de-inspiratie-forma-sprancenelor",
         "tag": "Forma sprâncenelor",
         "topics": ["stilizare"],
-        "title": "Ce pot adapta dintr-o poză cu sprâncenele care îți plac?",
+        "title": "Cum folosești o poză de inspirație la forma sprâncenelor",
         "meta_title": "Forma sprâncenelor după o fotografie | Adela Czitron",
         "meta_desc": "Cum folosești o fotografie la stilizarea sprâncenelor. Ce putem adapta la forma ta și de ce merită să păstrezi firele până la programare.",
         "hero_img": "arhitectura-sprancene-naturale-1",
@@ -1381,7 +1381,7 @@ BLOG_POSTS = [
         "full_portrait": True,
         "read_min": "2 min",
         "excerpt": "Poate îți place doar cum începe sprânceana din poză. Dacă îmi arăți exact ce te-a făcut să salvezi imaginea, putem păstra mai mult din forma ta.",
-        "quick_answer": "Arată-mi ce îți place în poză înainte să te pensezi acasă. Dacă vrei coada puțin mai ridicată, de exemplu, trebuie să văd întâi ce fire avem acolo. Odată ce le-ai scos, avem mai puține variante la programare.",
+        "quick_answer": "Arată-mi ce îți place în poză înainte să te pensezi acasă. Dacă vrei coada puțin mai ridicată, trebuie să văd întâi ce fire avem acolo. Odată ce le-ai scos, avem mai puține variante la programare.",
         "figures": [
             ("procedura-masurare-ata-simetrie", "Începem cu reperele de pe fața ta, cu fruntea relaxată."),
             ("simetrie-sprancene-stilizare-pitesti", "Uită-te la linia de jos și la cât din grosime s-a păstrat."),
@@ -1392,7 +1392,7 @@ BLOG_POSTS = [
                 "În cazul ăsta, culoarea din poză ne poate încurca. Dacă apropii telefonul, vezi că tocmai zona lăsată mai deschisă îți place. Putem porni de acolo fără să schimbăm tot conturul.",
             ]),
             ("Dacă vrei o coadă mai ridicată", [
-                "Să zicem că în fotografia salvată coada e scurtă și urcă ușor. La tine, ultimele fire cresc în jos. Dacă le îndepărtez doar ca să obțin același unghi, s-ar putea să rămână un gol care se vede când te uiți din profil.",
+                "Dacă în fotografia salvată coada e scurtă și urcă ușor, dar la tine ultimele fire cresc în jos, îndepărtarea lor poate lăsa un gol care se vede din profil.",
                 "Mai întâi pieptănăm firele și ne uităm la ambele sprâncene din față. Îți arăt până unde ar veni capătul și cât din grosime am pierde. Dacă îți place deja cum arată după ce am așezat firele, putem lăsa lungimea în pace.",
             ]),
             ("Ce fotografii merită să aduci", [
@@ -1426,7 +1426,7 @@ BLOG_POSTS = [
         "sections": [
             ("Încearcă pe o singură sprânceană", [
                 "Piaptănă firele așa cum le porți de obicei. Uită-te unde se mai vede pielea. Dacă golul e în coadă, începe acolo și lasă deocamdată partea dinspre nas așa cum e.",
-                "Trasează două sau trei linii scurte în direcția firelor de lângă gol. Treci cu periuța peste ele și fă un pas în spate. Acum poți compara partea completată cu cealaltă sprânceană.",
+                "Trasează două sau trei linii scurte în direcția firelor de lângă gol. Treci cu periuța peste ele, apoi îndepărtează-te puțin de oglindă și compară partea completată cu cealaltă sprânceană.",
             ]),
             ("Creionul pare prea roșcat sau prea gri?", [
                 "Uită-te lângă o fereastră. Lumina caldă de la oglinda din baie te poate păcăli, mai ales dacă alegi între două nuanțe apropiate de maro.",
@@ -1471,7 +1471,7 @@ BLOG_POSTS = [
             ]),
             ("Tonarea e tot o decolorare?", [
                 "Da, când spun tonare mă refer la o deschidere chimică a culorii firului. Cât de mult îl deschid depinde de unde pornim. Uneori un singur ton schimbă suficient contrastul dintre sprâncene și păr.",
-                "Dacă ai șuvițe blonde și rădăcina șatenă, de exemplu, mă uit întâi la rădăcină. Îți place cum îți încadrează fața o sprânceană puțin mai închisă? Atunci păstrăm o parte din contrast.",
+                "Dacă ai șuvițe blonde și rădăcina șatenă, mă uit întâi la rădăcină. Îți place cum îți încadrează fața o sprânceană puțin mai închisă? Atunci păstrăm o parte din contrast.",
             ]),
             ("De ce aș mai vopsi sprânceana după ce am deschis-o?", [
                 "Poate îți place cât de deschis e firul, dar în lumină vezi un reflex prea cald. Aici mă ajută vopseaua. O aleg în funcție de nuanța pe care o văd după deschidere.",
@@ -1637,7 +1637,7 @@ BLOG_POSTS = [
             ]),
             ("Cum obțin un efect natural sau grafic", [
                 "Pentru un efect natural, las începutul sprâncenei mai aerisit și urmăresc felul în care se așază firele. Dacă îți place un efect grafic, lucrez conturul mai precis. Pot face ambele lucruri cu oricare dintre cele două produse.",
-                "Uită-te, de exemplu, la linia de jos a sprâncenei. Unele cliente vor o linie bine definită, altele preferă să se vadă fiecare fir în parte. Aici contează cum aplic culoarea.",
+                "Uită-te la linia de jos a sprâncenei. Unele cliente vor o linie bine definită, altele preferă să se vadă fiecare fir în parte. Diferența o face felul în care aplic culoarea.",
             ]),
             ("Cum acopăr golurile prin vopsire fir cu fir", [
                 "Când ai un gol în arcadă, mă uit la direcția firelor din jurul lui. Aplic acolo culoarea în linii fine, fir cu fir. Pot astfel să completez porțiunea rară fără să închid la culoare și zonele care sunt deja dese.",
@@ -1678,7 +1678,7 @@ BLOG_POSTS = [
             ]),
             ("Cum le piepteni dimineața", [
                 "Începe cu firele de lângă nas și treci ușor cu o periuță curată spre arc. Pe măsură ce te apropii de coadă, întoarce periuța spre tâmplă. Dacă le ridici pe toate drept în sus, sprânceana poate părea mai lată decât ți-ai dorit.",
-                "Fă un pas în spate și uită-te în oglindă. Dacă îți place grosimea, lasă firele așa. Dacă doar un vârf trece de contur, încearcă să-l așezi puțin mai oblic înainte să te gândești la forfecuță.",
+                "Îndepărtează-te un pas și verifică întreaga față. Dacă îți place grosimea, lasă firele așa. Dacă doar un vârf trece de contur, încearcă să-l așezi puțin mai oblic înainte să te gândești la forfecuță.",
             ]),
             ("Când revii pentru întreținere", [
                 "După 3 sau 4 săptămâni, poate te deranjează câteva fire crescute sub contur sau vezi că s-a estompat culoarea. Atunci putem face pensat, hidratare sau o reîmprospătare a nuanței.",

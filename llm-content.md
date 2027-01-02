@@ -84,7 +84,7 @@ Machiaj acasă • 2 min
 
 Culoare și densitate • 2 min
 
-### De ce se văd mai tare golurile din sprâncene după vopsire?
+### Goluri în sprâncene după vopsire: de ce devin mai vizibile
 
 Vopsire în degradeu • 2 min
 
@@ -180,7 +180,7 @@ Dacă vii după o laminare recentă făcută în urmă cu două sau trei săptă
 
 ### 3. Îngrijirea acasă în primele 24 de ore
 
-După laminarea sprâncenelor sau a genelor, primele 24 de ore sunt esențiale: evită contactul cu apa fierbinte, aburul, solarul, sauna și produsele demachiante pe bază de ulei. Ulterior, pieptănarea ușoară dimineața și un ser hidratant păstrează forma ordonată săptămâni la rând.
+După laminare, evită în prima zi apa fierbinte, aburul, solarul, sauna și demachiantele pe bază de ulei, urmând indicațiile primite la ședință. Pentru Korean Lash Lift, așteaptă 24 de ore înainte de rimel. După prima zi, pieptănarea ușoară dimineața și un ser hidratant ajută firele să își păstreze forma.
 
 ### Întrebări frecvente
 
@@ -266,7 +266,7 @@ Se tund sprâncenele dese? Vezi două cazuri din atelier →
 
 Atunci când îți deschizi părul la coafor dar sprâncenele rămân negre sau cenușiu închis, simpla aplicare a unei vopsele maro nu poate deschide un fir deja întunecat. Prin tonare coborâm blând treapta de culoare cu 1 sau 2 tonuri, fără decolorare agresivă, apoi nuanțăm exact pe subtonul părului tău.
 
-Am explicat pas cu pas această procedură și în articolul dedicat tonării sprâncenelor de pe blog .
+Am explicat această procedură și în articolul dedicat tonării sprâncenelor de pe blog .
 
 ### Vopsire cu henna sau vopsea chimică
 
@@ -400,7 +400,7 @@ Verifică datele pe WhatsApp
 
 - Asigur toate materialele de lucru. La final primești o diplomă de participare și poți pune întrebări în grupul de WhatsApp al cursantelor.
 
-Ce pun în prima trusă de Brow Artist?
+Prima trusă de Brow Artist: ce îți iei la început
 
 ### Laminarea sprâncenelor 1 zi · 10:00 - 18:00 950 lei
 
@@ -570,7 +570,7 @@ Adela Czitron, Atelierul de Sprâncene Ambasador oficial @beautyandart.ro
 
 https://atelieruldesprancene.ro/despre-adela/
 
-Aleg forma și nuanța sprâncenelor în funcție de firul de păr, de subtonul pielii și de mimica feței. La cursurile individuale îți arăt cum fac aceste alegeri, pas cu pas, pe un model real.
+Aleg forma și nuanța sprâncenelor în funcție de firul de păr, de subtonul pielii și de mimica feței. La cursurile individuale îți arăt cum fac aceste alegeri pe un model real.
 
 Cursuri 1-la-1 Instagram ↗
 
@@ -588,7 +588,7 @@ Ambasador oficial @beautyandart.ro și formator 1-la-1 în Pitești.
 
 Când am început să formez viitoare specialiste, mi-am dat seama cât de ușor este ca o cursantă aflată la început să plece de la un curs aglomerat cu caietul plin, dar cu teamă în mâini când îi intră prima clientă pe ușă. Pentru mine, un curs nu înseamnă doar să îți arăt o tehnică, ci să te ajut să înțelegi de ce o folosim și cum alegem forma potrivită pentru fiecare fizionomie.
 
-De aceea toate cursurile mele fizice din Pitești sunt individuale. Stăm împreună lângă model, analizăm direcția firelor, calculăm timpii de acțiune la laminare sau la Korean Lash Lift, testăm formulele de colorimetrie și tonare, iar tu pleci nu doar cu informații, ci cu siguranță reală în ceea ce faci.
+De aceea toate cursurile mele fizice din Pitești sunt individuale. Stăm împreună lângă model, analizăm direcția firelor, calculăm timpii de acțiune la laminare sau la Korean Lash Lift, testăm formulele de colorimetrie și tonare, iar la final ai lucrat efectiv pe model și știi de ce ai ales fiecare etapă.
 
 În calitate de Ambasador Oficial @beautyandart.ro , lucrez cu produse profesionale verificate pe sute de proceduri și le ofer cursantelor și comunității mele codul ADELA10 pentru 10% reducere la achiziția produselor.
 
@@ -648,13 +648,13 @@ https://atelieruldesprancene.ro/blog/
 
 Vopsire · 2 min
 
-### De ce se văd mai tare golurile din sprâncene după vopsire?
+### Goluri în sprâncene după vopsire: de ce devin mai vizibile
 
 ### Cum evit începutul prea pătrat al sprâncenelor?
 
 Cursuri · 2 min
 
-### Ce pun în prima trusă de Brow Artist?
+### Prima trusă de Brow Artist: ce îți iei la început
 
 ### Pot face un curs de sprâncene dacă nu am talent la desen?
 
@@ -688,11 +688,11 @@ Laminare · 2 min
 
 ### Ce este brow mapping și de ce măsor înainte de pensat?
 
-### Cum ceri sprâncene naturale la salon?
+### Cum ceri sprâncene naturale la salon
 
 ### Cum ții penseta ca să nu-ți scape firul?
 
-### Ai schimbat trei vopsele de sprâncene. Ce verifici acum?
+### Ai schimbat trei vopsele de sprâncene: ce mai verifici
 
 ## Jurnalul atelierului
 
@@ -712,7 +712,7 @@ Gene · 2 min
 
 Cursuri · 2 min
 
-### Două cliente șatene. Alegi aceeași vopsea?
+### Două cliente șatene nu primesc mereu aceeași vopsea
 
 ### Ce faci în prima zi la cursul de sprâncene?
 
@@ -736,7 +736,7 @@ https://atelieruldesprancene.ro/blog/pagina-4/
 
 Stilizare · 2 min
 
-### Ce pot adapta dintr-o poză cu sprâncenele care îți plac?
+### Cum folosești o poză de inspirație la forma sprâncenelor
 
 Îngrijire acasă · 2 min
 
@@ -826,7 +826,7 @@ Imediat după laminare lasă firele așa cum le-am așezat. Când îți spun că
 
 Cum îți îngrijești sprâncenele după laminare? Cum alegi creionul de sprâncene pentru a completa un gol? Se tund sprâncenele dese?
 
-## De ce se văd mai tare golurile din sprâncene după vopsire?
+## Goluri în sprâncene după vopsire: de ce devin mai vizibile
 
 https://atelieruldesprancene.ro/blog/goluri-in-sprancene-dupa-vopsire/
 
@@ -844,7 +844,7 @@ Rarefiere · 17 sec · Fără sunet
 
 ### „Am un gol. De ce lucrezi lângă el?”
 
-Hai să zicem că îmi arăți cu degetul un loc mai rar, chiar sub arc. Dinspre nas vine un rând de fire care se suprapun și fac o umbră închisă. Apoi, dintr-odată, se vede pielea.
+Imaginează-ți că îmi arăți un loc mai rar, chiar sub arc. Dinspre nas vine un rând de fire care se suprapun și fac o umbră închisă. Apoi, dintr-odată, se vede pielea.
 
 Acoperă o clipă cu degetul doar porțiunea aceea închisă. Lasă golul la vedere. Îți mai sare la fel de tare în ochi?
 
@@ -896,7 +896,7 @@ Depinde unde se așază culoarea. Dacă se închid mai ales firele care încadre
 
 ### Se poate completa doar o porțiune din sprânceană?
 
-Da. Dacă îți place restul sprâncenei, pot lucra local. De exemplu, pot continua cu linii fine o coadă care se întrerupe la mijloc.
+Da. Dacă îți place restul sprâncenei, pot lucra local, continuând cu linii fine o coadă care se întrerupe la mijloc.
 
 ### Trebuie să îmi răresc sprâncenele dacă am goluri?
 
@@ -924,7 +924,7 @@ Demonstrație · 14 sec · Fără sunet
 
 ### De unde apare colțul acela?
 
-Ai pățit să te machiezi, să te uiți în oglindă și primul lucru pe care îl faci să fie să ștergi cu degetul puțin din creion, chiar lângă nas?
+Ai pățit să te machiezi și primul lucru pe care îl faci să fie să ștergi cu degetul puțin din creion, chiar lângă nas?
 
 Uită-te unde ai unit linia de jos cu cea de sus. Dacă ai închis conturul cu o dungă verticală și ai umplut tot spațiul dintre fire, ai desenat un colț. Poți să ai o sprânceană foarte frumos arcuită și tot la colțul acela să îți fugă privirea.
 
@@ -982,9 +982,9 @@ Da. Spune-mi unde îți dorești mai mult contur. Dacă îți place cum arată p
 
 ### Citește și
 
-Cum ceri sprâncene naturale la salon? De ce aceeași vopsea de sprâncene dă rezultate diferite? Cum desenezi fire subțiri cu markerul de sprâncene?
+Cum ceri sprâncene naturale la salon De ce aceeași vopsea de sprâncene dă rezultate diferite? Cum desenezi fire subțiri cu markerul de sprâncene?
 
-## Ce pun în prima trusă de Brow Artist?
+## Prima trusă de Brow Artist: ce îți iei la început
 
 https://atelieruldesprancene.ro/blog/prima-trusa-brow-artist/
 
@@ -1002,7 +1002,7 @@ Turul trusei · 25 sec · Fără sunet
 
 ### De ce am mai multe pensete în trusă?
 
-Cu una aleg firul pe care vreau să-l scot de sub sprânceană. Pe cea cu vârf ascuțit o folosesc la rarefiere, când vreau să lucrez printre firele dese. Dacă acum înveți să pensezi, hai să vedem întâi cum te descurci cu prima.
+Cu una aleg firul pe care vreau să-l scot de sub sprânceană. Pe cea cu vârf ascuțit o folosesc la rarefiere, când vreau să lucrez printre firele dese. Dacă acum înveți să pensezi, vedem întâi cum te descurci cu prima.
 
 Pune două fire de ață unul lângă altul pe o foaie albă. Alege-l pe cel din dreapta și încearcă să-l ridici. Mai vezi firul în momentul în care apropii penseta sau ți-l acoperă vârful?
 
@@ -1066,7 +1066,7 @@ Adela Czitron · Curs individual de bază în Pitești
 
 ### „Pe prima o fac. La a doua mă încurc.”
 
-Hai să zicem că pe foaia ta ai desenat două sprâncene. Te uiți la ele și îmi spui că cea din dreapta parcă e mai ridicată. Deja ai observat ceva. Acum vreau să-mi arăți cu vârful creionului unde vezi diferența.
+Pe foaie ai desenat două sprâncene și mi se pare că cea din dreapta stă mai sus. Deja ai observat ceva. Arată-mi cu vârful creionului unde vezi diferența.
 
 Pune câte un punct acolo unde începe fiecare sprânceană. Sunt la aceeași înălțime? Bun. Acum mută creionul pe punctul cel mai înalt al fiecărui arc. Tot la aceeași înălțime ai ajuns?
 
@@ -1118,7 +1118,7 @@ Pentru început îți ajung o foaie și un creion. Desenează două sprâncene �
 
 ### Ce fac dacă după curs încă mă încurc la desen?
 
-Îmi poți scrie în grupul de WhatsApp al cursantelor. Spune-mi la ce pas te-ai oprit. De exemplu, „Am marcat începutul și coada, dar când le unesc cu arcul îmi iese un colț. De unde reiau linia?”
+Îmi poți scrie în grupul de WhatsApp al cursantelor. Spune-mi la ce pas te-ai oprit, cum ar fi: „Am marcat începutul și coada, dar când le unesc cu arcul îmi iese un colț. De unde reiau linia?”
 
 ### Citește și
 
@@ -1138,9 +1138,9 @@ Curs individual de stilizare a sprâncenelor · Pitești
 
 ### „Adela, mi-au ieșit prea închise. Schimb vopseaua?”
 
-Stai puțin. Ce ți se pare prea închis când te uiți în oglindă? Ia periuța și desparte firele acolo unde sprânceana pare mai încărcată. Cum arată un singur fir? Dar pielea de sub el?
+Stai puțin. Ce ți se pare prea închis? Ia periuța și desparte firele acolo unde sprânceana pare mai încărcată. Cum arată un singur fir? Dar pielea de sub el?
 
-Să zicem că firul are exact nuanța pe care ți-ai dorit-o. Între fire, în schimb, a rămas atâta culoare încât începutul sprâncenei pare desenat dintr-o bucată. Culoarea pe care o vezi pe piele e ceea ce eu numesc amprentă.
+Poate firul are exact nuanța dorită, dar între fire a rămas atâta culoare încât începutul sprâncenei pare desenat dintr-o bucată. Culoarea pe care o vezi pe piele e ceea ce eu numesc amprentă.
 
 Dacă îmi spui doar numărul nuanței de pe tub, încă nu știu cu ce ai lucrat. Spune-mi și ce oxidant ai folosit. Puterea lui poate schimba inclusiv intensitatea amprentei.
 
@@ -1186,9 +1186,9 @@ Scrie-mi pe WhatsApp ↗
 
 Este produsul cu care amestec vopseaua oxidativă înainte de aplicare. Verific ce oxidant recomandă producătorul pentru vopseaua cu care lucrez.
 
-### Ce înseamnă 1,8% și 3% pe flacon?
+### Ce înseamnă procentul de pe flaconul de oxidant?
 
-Procentele indică concentrația de peroxid de hidrogen din oxidant. Cantitatea pe care o pun în paletă e o altă discuție. Pentru proporțiile amestecului urmez instrucțiunile vopselei pe care o folosesc.
+Procentul (cum vezi pe flacon, 1,8% sau 3%, în funcție de gamă) indică concentrația de peroxid de hidrogen. Nu se confundă cu cantitatea pe care o pui în paletă. Pentru proporțiile amestecului urmez instrucțiunile vopselei folosite.
 
 ### Folosesc același oxidant după laminare și pentru fire albe?
 
@@ -1204,7 +1204,7 @@ https://atelieruldesprancene.ro/blog/pensat-acasa-intre-programari/
 
 Din atelier · Pitești
 
-Dacă firul e clar în afara formei, îl poți îndepărta. Dar dacă te uiți în oglindă și te întrebi „Oare pe ăsta îl scot?”, eu zic să-l lași. Mai ales dacă la ultima programare am stabilit că vrem să îngroșăm puțin sprânceana tocmai acolo.
+Dacă firul e clar în afara formei, îl poți îndepărta. Dar dacă eziți și te întrebi „Oare pe ăsta îl scot?”, mai bine îl lași. Mai ales dacă la ultima programare am stabilit că vrem să îngroșăm puțin sprânceana tocmai acolo.
 
 Adela Czitron 30 decembrie 2026 · 2 min
 
@@ -1214,7 +1214,7 @@ Adela Czitron · Atelierul de Sprâncene, Pitești
 
 Știu cum e. Te apropii de oglindă să te machiezi și vezi un fir sub arc. Îl iei. Acum, cel de lângă el iese puțin mai jos decât celelalte. Îl iei și pe el. Peste câteva zile, parcă sprânceana din dreapta e mai subțire.
 
-Uite ce vreau să încerci data viitoare. Lasă oglinda cu lupă și piaptănă sprânceana așa cum o porți de obicei. Uită-te unde începe firul care te deranjează. Uneori doar vârful lui coboară sub linie. Când îl așezi la loc, vezi că exact el acoperă un mic gol.
+Încearcă altfel data viitoare. Lasă oglinda cu lupă și piaptănă sprânceana așa cum o porți de obicei. Uită-te unde începe firul care te deranjează. Uneori doar vârful lui coboară sub linie. Când îl așezi la loc, vezi că exact el acoperă un mic gol.
 
 Și mai e ceva. Dacă am lăsat o zonă să crească, primele fire apar răzleț. Dacă le iei de fiecare dată când apar, la următoarea programare tot cu golul acela lucrăm.
 
@@ -1250,7 +1250,7 @@ Str. Ana Ipătescu nr. 2, Pitești ↗ Stilizare și pensat ↗ 45 min
 
 Scrie-mi din timp și spune-mi în ce zi ai evenimentul. Dacă vrei să păstrăm grosimea sau să lăsăm o zonă să crească, spune-mi și asta.
 
-La atelier îți arăt în oglindă ce fire am lăsat intenționat. Așa, când ajungi acasă și vezi iar firul acela sub arc, știi de ce e acolo.
+La atelier îți arăt exact ce fire am lăsat intenționat. Așa, când ajungi acasă și vezi iar firul acela sub arc, știi de ce e acolo.
 
 Scrie-mi pe WhatsApp ↗
 
@@ -1266,7 +1266,7 @@ Așază-l așa cum îl porți de obicei. Uită-te până unde ajunge vârful. Da
 
 ### Trebuie să mă pensez puțin înainte să vin la salon?
 
-Poți veni cu toate firele crescute. Mă ajută să văd unde au apărut fire noi și cât putem păstra din grosime. Arată-mi în oglindă ce te-a deranjat între vizite.
+Poți veni cu toate firele crescute. Mă ajută să văd unde au apărut fire noi și cât putem păstra din grosime. La programare îmi arăți ce te-a deranjat între vizite.
 
 ### Citește și
 
@@ -1278,7 +1278,7 @@ https://atelieruldesprancene.ro/blog/prima-clienta-dupa-cursul-de-sprancene/
 
 Din atelier · Pitești
 
-La prima mea clientă îmi tremura penseta și repetam în gând tot ce învățasem. Știi ce îmi amintesc cel mai bine de la programarea aceea? Cum a zâmbit când s-a văzut în oglindă. De acolo aș începe și cu tine. Dă-i oglinda înainte să iei penseta și întreab-o ce îi place la sprâncenele ei.
+La prima clientă după curs, cel mai ușor e să începi cu întrebări și să observi ce ai în față. Dă-i oglinda înainte să iei penseta și întreab-o ce îi place la sprâncenele ei, apoi verifică asimetriile și trasează reperele.
 
 Adela Czitron 30 decembrie 2026 · 2 min
 
@@ -1288,9 +1288,9 @@ Adela Czitron · Cursuri individuale în Pitești
 
 ### „Pe ăsta îl iau?”
 
-Hai să zicem că ai trasat forma și vezi un fir care iese puțin sub linia de jos. La curs te-ai întoarce spre mine și mi-ai arăta firul cu vârful pensetei.
+Ai trasat forma și vezi un fir care iese puțin sub linia de jos. La curs te-ai întoarce spre mine și mi-ai arăta firul cu vârful pensetei.
 
-Uite ce te-aș întreba eu. Unde începe firul și unde se termină? Piaptănă-l în direcția în care crește. Acoperă-l o clipă cu un creion deschis la culoare și uită-te din nou la sprânceană, de la puțină distanță.
+Te-aș întreba unde începe firul și unde se termină. Piaptănă-l în direcția în care crește. Acoperă-l o clipă cu un creion deschis la culoare și privește iar sprânceana, de la puțină distanță.
 
 Dacă acum vezi un gol sub arc, ai aflat ce făcea acolo firul pe care voiai să-l iei. Eu l-aș păstra. Tocmai de asta lucrăm pe mai multe modele. Vreau să-mi poți arăta singură, pe următorul model, ce se schimbă dacă lipsește un fir.
 
@@ -1312,7 +1312,7 @@ Dacă îți spune că arcul pare prea ridicat, arată-i ce ai schimba și privi�
 
 Str. Ana Ipătescu nr. 2, Pitești ↗ Programa cursului de bază ↗ 1.750 lei pentru ambele zile · 10:00 - 18:30
 
-Dacă te-ai blocat la o sprânceană, spune-mi unde. De exemplu, „Adela, la coada din dreapta am două fire sub desen. Când le acopăr, coada pare mai scurtă. De unde să reiau măsurătoarea?”
+Dacă te-ai blocat la o sprânceană, spune-mi concret unde, ceva de genul: „Adela, la coada din dreapta am două fire sub desen. Când le acopăr, coada pare mai scurtă. De unde să reiau măsurătoarea?”
 
 La cursul individual de bază din Pitești lucrăm pe două modele în prima zi și pe alte două în ziua a doua. Îți poți nota în suportul de curs ce ai decis să păstrezi la fiecare și de ce.
 
@@ -1334,7 +1334,7 @@ Ia două dintre desenele pe care ai lucrat la curs. Acoperă explicațiile și �
 
 ### Citește și
 
-Ce faci în prima zi la cursul de sprâncene? Ce este brow mapping și de ce măsor înainte de pensat? Ce pun în prima trusă de Brow Artist?
+Ce faci în prima zi la cursul de sprâncene? Ce este brow mapping și de ce măsor înainte de pensat? Prima trusă de Brow Artist: ce îți iei la început
 
 ## Vopsea lichidă sau cremă pentru sprâncene?
 
@@ -1350,7 +1350,7 @@ Uită-te câtă piele se vede printre fire, de la începutul sprâncenei până 
 
 ### Ce verific dacă îmi spui că ai ten mixt?
 
-Pe ten mixt pot lucra cu oricare dintre cele două. Hai să facem un exercițiu. Lasă puțin vopselele pe masă și pieptănă sprânceana modelului.
+Pe ten mixt pot lucra cu oricare dintre cele două. Lasă puțin vopselele pe masă și pieptănă sprânceana modelului ca să facem un test rapid.
 
 Desparte firele acolo unde sprânceana e mai deasă. Cum arată pielea dedesubt? Acum uită-te la un singur fir. Când le vezi pe toate suprapuse, e ușor să spui că ai în față o sprânceană cu fir gros. S-ar putea să ai doar multe fire fine.
 
@@ -1412,7 +1412,7 @@ Pe piele artificială, trasează câte o coadă de sprânceană cu fiecare. Folo
 
 ### Citește și
 
-Două cliente șatene. Alegi aceeași vopsea? Ai schimbat trei vopsele de sprâncene. Ce verifici acum? De ce aceeași vopsea de sprâncene dă rezultate diferite?
+Două cliente șatene nu primesc mereu aceeași vopsea Ai schimbat trei vopsele de sprâncene: ce mai verifici De ce aceeași vopsea de sprâncene dă rezultate diferite?
 
 ## Cum corectez sprâncenele cu arcul prea ascuțit?
 
@@ -1480,7 +1480,7 @@ Da, putem păstra grosimea care îți place. Îți arăt pe desen unde aș schim
 
 ### Citește și
 
-Ce este brow mapping și de ce măsor înainte de pensat? O sprânceană pare mai sus decât cealaltă. Ce pot corecta? Ce pot adapta dintr-o poză cu sprâncenele care îți plac?
+Ce este brow mapping și de ce măsor înainte de pensat? O sprânceană pare mai sus decât cealaltă. Ce pot corecta? Cum folosești o poză de inspirație la forma sprâncenelor
 
 ## Cum desenezi fire subțiri cu markerul de sprâncene?
 
@@ -1552,7 +1552,7 @@ Uită-te întâi la firele tale. Lângă nas, unele pot sta aproape vertical. Sp
 
 ### Citește și
 
-Cum alegi creionul de sprâncene pentru a completa un gol? Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri? Cum ceri sprâncene naturale la salon?
+Cum alegi creionul de sprâncene pentru a completa un gol? Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri? Cum ceri sprâncene naturale la salon
 
 ## Cum așezi firele la laminarea sprâncenelor?
 
@@ -1560,7 +1560,7 @@ https://atelieruldesprancene.ro/blog/directia-firelor-la-laminarea-sprancenelor/
 
 Din atelier · Pitești
 
-La modelul din fotografie am ridicat puțin firele de lângă nas. Pe măsură ce m-am apropiat de arc, le-am înclinat spre tâmplă. La coadă am coborât vârfurile cât să urmeze linia sprâncenei. Hai să îți arăt unde schimb mișcarea periuței.
+La modelul din fotografie am ridicat puțin firele de lângă nas. Pe măsură ce m-am apropiat de arc, le-am înclinat spre tâmplă. La coadă am coborât vârfurile cât să urmeze linia sprâncenei. Îți arăt mai jos unde schimb mișcarea periuței.
 
 Adela Czitron 29 decembrie 2026 · 2 min
 
@@ -1702,13 +1702,13 @@ Da. Îți arăt desenul și îți pieptăn firele. Dacă ți se pare că am marc
 
 Ce faci în prima zi la cursul de sprâncene? Cum ții penseta ca să nu-ți scape firul? Cum corectez sprâncenele cu arcul prea ascuțit?
 
-## Cum ceri sprâncene naturale la salon?
+## Cum ceri sprâncene naturale la salon
 
 https://atelieruldesprancene.ro/blog/cum-ceri-sprancene-naturale-la-salon/
 
 Din atelier · Pitești
 
-Spune-mi ce îți place la sprâncenele tale, ce ai schimba și cum le porți într-o zi obișnuită. De exemplu, „Îmi place cât sunt de groase. Dimineața îmi completez doar coada. Aș vrea să se vadă și fără creion.”
+Spune-mi ce îți place la sprâncenele tale, ce ai schimba și cum le porți într-o zi obișnuită. Poți formula simplu: „Îmi place cât sunt de groase. Dimineața îmi completez doar coada. Aș vrea să se vadă și fără creion.”
 
 Adela Czitron 29 decembrie 2026 · 2 min
 
@@ -1740,7 +1740,7 @@ Unde treci cu periuța la final? Dacă ștergi linia de lângă nas, știu că v
 
 Str. Ana Ipătescu nr. 2, Pitești ↗ Stilizare și pensat ↗ 45 min
 
-Poți începe cu o singură preferință. De exemplu, „Vreau să păstrez grosimea, mai ales spre coadă.” Restul îl discutăm în oglindă, la atelier.
+Poți începe cu o singură preferință: „Vreau să păstrez grosimea, mai ales spre coadă.” Restul îl stabilim la atelier.
 
 Scrie-mi pe WhatsApp ↗
 
@@ -1760,7 +1760,7 @@ Spune-mi că încă te gândești. Pentru stilizare și pensat rezerv 45 de minu
 
 ### Citește și
 
-Ce pot adapta dintr-o poză cu sprâncenele care îți plac? Cum evit începutul prea pătrat al sprâncenelor? Pot să mă pensez singură între două programări?
+Cum folosești o poză de inspirație la forma sprâncenelor Cum evit începutul prea pătrat al sprâncenelor? Pot să mă pensez singură între două programări?
 
 ## Cum ții penseta ca să nu-ți scape firul?
 
@@ -1778,7 +1778,7 @@ La curs îți urmăresc mâna din lateral. De acolo văd unde sprijini penseta.
 
 Când te întreb asta, de obicei ai ochii la vârful pensetei. Și te înțeleg. Ai ales un fir sub arcadă și vrei să fii sigură că îl prinzi doar pe acela.
 
-Ține mâna pe loc o clipă. Uită-te din lateral. Vezi cât de sus ți-au rămas degetele? Coboară puțin inelarul, cât să țină contră pe pensetă. Acum deschide și închide vârful de câteva ori, departe de față.
+Ține mâna pe loc o clipă. Uită-te din lateral. Vezi cât de sus ți-au rămas degetele? Coboară puțin inelarul, cât să țină contră pe pensetă (în clip am spus din grabă „mijlociul”, dar sprijinul îl pun pe inelar). Acum deschide și închide vârful de câteva ori, departe de față.
 
 Ce urmăresc eu e să poți închide penseta pe același punct fără să muți toată mâna după el.
 
@@ -1830,9 +1830,9 @@ Da. Pentru exercițiul de acasă ai nevoie doar de ață, hârtie și o pensetă
 
 ### Citește și
 
-Ce este brow mapping și de ce măsor înainte de pensat? Ce faci în prima zi la cursul de sprâncene? Ce pun în prima trusă de Brow Artist?
+Ce este brow mapping și de ce măsor înainte de pensat? Ce faci în prima zi la cursul de sprâncene? Prima trusă de Brow Artist: ce îți iei la început
 
-## Ai schimbat trei vopsele de sprâncene. Ce verifici acum?
+## Ai schimbat trei vopsele de sprâncene: ce mai verifici
 
 https://atelieruldesprancene.ro/blog/greseli-vopsire-sprancene/
 
@@ -1846,7 +1846,7 @@ Uită-te întâi unde sprijin mâna și apoi cum mișc degetele.
 
 ### Unde s-a pierdut vârful cozii?
 
-Să zicem că ai trasat o coadă fină. Îi arăți clientei forma în oglindă. Îi place și treci la vopsit. Când ștergi produsul, coada e rotunjită. Știi ce aș vrea să văd? Cum ai ridicat pensula de pe piele la ultima mișcare.
+Ai trasat o coadă fină și clientei îi place forma. Treci la vopsit, iar când ștergi produsul, coada e rotunjită. Știi ce aș vrea să văd? Cum ai ridicat pensula de pe piele la ultima mișcare.
 
 Ia o bucată de piele artificială și desenează două cozi la fel. La prima, păstrează aceeași presiune până la capăt. La a doua, ridică ușor mâna pe ultimii milimetri, până când doar vârful pensulei mai atinge suprafața.
 
@@ -1908,7 +1908,7 @@ Da. Dacă lucrezi deja, putem alege o singură etapă pentru masterclassul indiv
 
 ### Citește și
 
-Două cliente șatene. Alegi aceeași vopsea? Vopsea lichidă sau cremă pentru sprâncene? De ce aceeași vopsea de sprâncene dă rezultate diferite?
+Două cliente șatene nu primesc mereu aceeași vopsea Vopsea lichidă sau cremă pentru sprâncene? De ce aceeași vopsea de sprâncene dă rezultate diferite?
 
 ## Pensat cu ceară sau cu ață?
 
@@ -1934,19 +1934,19 @@ Cu ceara urmăresc aceeași linie. O aplic cu spatula pe porțiunea pe care vrea
 
 ### Am început să folosesc retinol
 
-Chiar dacă data trecută am folosit ceară, spune-mi ce ai schimbat de atunci. Când desprind ceara, se poate lua și un strat de piele. Contează inclusiv ce aplici seara, acasă.
+Chiar dacă data trecută am folosit ceară, spune-mi ce ai schimbat de atunci. Când desprind ceara, se poate lua și un strat de piele, inclusiv de la ce aplici seara, acasă.
 
 American Academy of Dermatology · Retinol și epilare cu ceară ↗
 
 ### Urmez un tratament pentru acnee
 
-Întreabă dermatologul dacă poți face epilare facială și prin ce metodă. Dacă iei izotretinoină sau ai luat în ultimele șase luni, evităm ceara. Păstrează schema de tratament stabilită cu medicul.
+Întreabă dermatologul dacă poți face epilare facială și prin ce metodă. Pentru anumite tratamente antiacneice evit ceara și aleg ața. Păstrează schema de tratament stabilită cu medicul.
 
 American Academy of Dermatology · Ceară, ață și tratamente pentru acnee ↗
 
 ### Am făcut un peeling acum câteva zile
 
-Contează ce fel de peeling ai făcut și cum s-a refăcut pielea. Dacă zona se descuamează sau încă te ustură, amânăm inclusiv pensatul cu ață. Urmează indicațiile primite după procedură.
+Depinde ce fel de peeling ai făcut și cum s-a refăcut pielea. Dacă zona se descuamează sau încă te ustură, amânăm inclusiv pensatul cu ață. Urmează indicațiile primite după procedură.
 
 American Academy of Dermatology · Îngrijirea după peeling ↗
 
@@ -1956,7 +1956,7 @@ Str. Ana Ipătescu nr. 2, Pitești ↗ Stilizare și pensat ↗ 45 min
 
 „Adela, aș vrea să păstrez grosimea sprâncenelor și să curățăm doar puful de sub arc. Putem să lucrăm fără ceară?”
 
-E suficient să îmi spui asta când îmi scrii. La atelier, înainte să începem, îmi arăți în oglindă până unde vrei să curățăm.
+E suficient să îmi spui asta când îmi scrii. La atelier, înainte să începem, îmi arăți exact până unde vrei să curățăm.
 
 Scrie-mi pe WhatsApp ↗
 
@@ -1968,7 +1968,7 @@ Da, poți să-mi spui de la început că preferi ața. Verificăm împreună zon
 
 ### Dacă vreau doar să scap de puf, trebuie să schimbăm și forma?
 
-Putem curăța doar puful. De exemplu, îți arăt unde se termină puful de sub arc și unde încep firele care dau grosime sprâncenei. Pe acelea le păstrez.
+Putem curăța doar puful. Îți arăt unde se termină puful de sub arc și unde încep firele care dau grosime sprâncenei. Pe acelea le păstrez.
 
 ### Cât timp să îmi rezerv pentru pensat fără vopsire?
 
@@ -2030,7 +2030,7 @@ Scrie-mi pe WhatsApp ↗
 
 ### Cele 24 de ore se calculează de când ajung la salon?
 
-Încep să le număr de când terminăm. De exemplu, dacă vii la ora 14 și terminăm la 15 și jumătate, ia ca reper ora 15 și jumătate.
+Încep să le număr de când terminăm. Dacă vii la ora 14 și terminăm la 15 și jumătate, ia ca reper ora 15 și jumătate.
 
 ### Dacă genele sunt deja vopsite, mai am nevoie de rimel?
 
@@ -2066,9 +2066,9 @@ Firele de lângă nas cresc în sus. Le pieptăn înainte să decid unde începe
 
 Poate te deranjează trei fire de pe pleoapă, dar îți place mult cum arată sprânceana deasupra lor. Sau poate vrei să păstrăm toate firele din față, inclusiv pe cele care stau puțin ridicate. Asta vreau să știu de la tine.
 
-Îți dau un exemplu. În oglinda cu lupă, un fir de sub arc pare să stea singur. Fă un pas în spate și privește ambele sprâncene. Dacă acopăr firul cu vârful creionului, mai vezi linia de jos întreagă? Dacă apare o întrerupere, îl las acolo.
+În oglinda cu lupă, un fir de sub arc pare să stea singur. Dă-te un pas înapoi și privește ambele sprâncene. Dacă acopăr firul cu vârful creionului, mai vezi linia de jos întreagă? Dacă apare o întrerupere, îl las acolo.
 
-Cu ața marchez câteva repere, apoi îți arăt în oglindă unde începe sprânceana, cât păstrăm din grosime și până unde ajunge coada. Dacă vrei să schimbăm ceva, acum putem șterge linia și o putem desena din nou.
+Cu ața marchez câteva repere, apoi verificăm împreună unde începe sprânceana, cât păstrăm din grosime și până unde ajunge coada. Dacă vrei să schimbăm ceva, acum putem șterge linia și o putem desena din nou.
 
 ### Ce poți face până la programare
 
@@ -2118,7 +2118,7 @@ Da. Pentru stilizare și pensat îți rezerv 45 de minute în atelierul din Pite
 
 Pensat cu ceară sau cu ață? Pot să mă pensez singură între două programări? Se tund sprâncenele dese?
 
-## Două cliente șatene. Alegi aceeași vopsea?
+## Două cliente șatene nu primesc mereu aceeași vopsea
 
 https://atelieruldesprancene.ro/blog/ziua-a-doua-curs-vopsire-sprancene/
 
@@ -2132,9 +2132,9 @@ Practică individuală în atelier · Pitești
 
 ### Unde folosești creionul dimineața?
 
-Asta e una dintre întrebările pe care le poți pune înainte să deschizi tubul de vopsea. Să zicem că prima clientă îți arată ultimul centimetru din coadă. Îi place culoarea firelor, dar acolo are un gol. Aș lucra cu pensula fină doar în zona aceea.
+Asta e una dintre întrebările pe care le poți pune înainte să deschizi tubul de vopsea. Prima clientă îți arată ultimul centimetru din coadă. Îi place culoarea firelor, dar acolo are un gol. Aș lucra cu pensula fină doar în zona aceea.
 
-A doua îți spune că, după ce se machiază, șterge mereu din culoarea de lângă nas. Uite ce ai aflat deja despre ea. Îi place să se vadă începutul fir cu fir. Dacă îi trasezi acolo o linie plină, probabil o să vrea să o șteargă și pe aceea.
+A doua îți spune că, după ce se machiază, șterge mereu din culoarea de lângă nas. Deja știi ceva util despre ea: îi place să se vadă începutul fir cu fir. Dacă îi trasezi acolo o linie plină, probabil o să vrea să o șteargă și pe aceea.
 
 ### Ce exersezi în ziua a doua de curs
 
@@ -2184,7 +2184,7 @@ Da, este prețul întregului curs individual de bază. În prima zi înveți să
 
 ### Citește și
 
-Ce faci în prima zi la cursul de sprâncene? Ai schimbat trei vopsele de sprâncene. Ce verifici acum? Vopsea lichidă sau cremă pentru sprâncene?
+Ce faci în prima zi la cursul de sprâncene? Ai schimbat trei vopsele de sprâncene: ce mai verifici Vopsea lichidă sau cremă pentru sprâncene?
 
 ## Ce faci în prima zi la cursul de sprâncene?
 
@@ -2244,7 +2244,7 @@ Eu asigur materialele de lucru. La curs îți arăt cum aleg penseta când vreau
 
 ### Citește și
 
-Două cliente șatene. Alegi aceeași vopsea? Ce este brow mapping și de ce măsor înainte de pensat? Pot face un curs de sprâncene dacă nu am talent la desen?
+Două cliente șatene nu primesc mereu aceeași vopsea Ce este brow mapping și de ce măsor înainte de pensat? Pot face un curs de sprâncene dacă nu am talent la desen?
 
 ## Cât ține vopseaua pe sprâncene?
 
@@ -2252,7 +2252,7 @@ https://atelieruldesprancene.ro/blog/cat-tine-vopseaua-pe-sprancene/
 
 Din atelier · Pitești
 
-Pe piele, culoarea ține cam o săptămână, uneori chiar două. Pe fire, de obicei între 3 și 5 săptămâni, uneori până la 6. Dacă îmi spui că după câteva zile s-a dus vopseaua, prima mea întrebare e „Unde vezi diferența?”
+Pe piele, culoarea se estompează mult mai repede decât pe fir, în funcție de ten și de cum îți îngrijești zona. Pe fire, în atelier estimăm de obicei între 3 și 5 săptămâni. Dacă îmi spui că după câteva zile s-a dus vopseaua, prima mea întrebare e „Unde vezi diferența?”
 
 Adela Czitron 29 decembrie 2026 · 2 min
 
@@ -2262,7 +2262,7 @@ Pe fir 3 până la 5 săptămâni, uneori 6
 
 ### De ce se vede iar golul din coadă?
 
-Hai să luăm chiar locul în care folosești creionul dimineața. Dacă ai acolo doar câteva fire, când te vopsesc se colorează și pielea dintre ele. Așa se leagă coada de restul sprâncenei.
+Începem cu locul în care folosești creionul dimineața. Dacă ai acolo doar câteva fire, când te vopsesc se colorează și pielea dintre ele. Așa se leagă coada de restul sprâncenei.
 
 Culoarea care rămâne pe piele se numește amprentă. Pe măsură ce se estompează, începi să vezi din nou spațiul dintre fire. Cât timp se păstrează amprenta depinde de pielea ta și de felul în care o îngrijești acasă.
 
@@ -2302,7 +2302,7 @@ Scrie-mi pe WhatsApp ↗
 
 ### Dacă după cinci zile se vede pielea, mai trebuie să mă vopsesc?
 
-Mă uit întâi la nuanța firelor. Dacă încă îți place, poți completa doar porțiunea rară cu creionul. Pentru o nouă vopsire contează și când ai făcut-o pe ultima.
+Mă uit întâi la nuanța firelor. Dacă încă îți place, poți completa doar porțiunea rară cu creionul. Pentru o nouă vopsire ține și de când ai făcut-o pe ultima.
 
 ### O nuanță mai închisă o să țină mai mult pe piele?
 
@@ -2314,7 +2314,7 @@ Da. Îmi arăți până unde o completezi tu cu creionul și mă uit cum cresc f
 
 ### Citește și
 
-Sprâncene prea închise. Când aleg tonarea? De ce se văd mai tare golurile din sprâncene după vopsire? O sprânceană pare mai sus decât cealaltă. Ce pot corecta?
+Sprâncene prea închise. Când aleg tonarea? Goluri în sprâncene după vopsire: de ce devin mai vizibile O sprânceană pare mai sus decât cealaltă. Ce pot corecta?
 
 ## Am nevoie de laminare sau e suficientă stilizarea?
 
@@ -2366,7 +2366,7 @@ Str. Ana Ipătescu nr. 2, Pitești ↗
 
 Fă o poză imediat după ce îți piepteni sprâncenele, fără gel. Mai fă una când observi că nu mai stau cum îți plac. Încearcă să păstrezi aceeași lumină și să privești drept înainte.
 
-Trimite-mi pozele și spune-mi ce ai schimba. Contează dacă doar firele din față cad la loc sau dacă ți se pare prea închisă toată sprânceana.
+Trimite-mi pozele și spune-mi ce ai schimba. E important dacă doar firele din față cad la loc sau dacă ți se pare prea închisă toată sprânceana.
 
 Scrie-mi pe WhatsApp ↗
 
@@ -2450,7 +2450,7 @@ Da, dacă firele în plus sunt în interiorul formei. Arată-mi în oglindă ce 
 
 ### Am nevoie și de vopsea la rarefiere?
 
-Nu neapărat. Dacă îți place culoarea ta, hai să vedem întâi cum arată sprâncenele după rarefiere. Uneori e suficient să îndepărtez câteva fire ca să dispară umbra care te deranja.
+Nu neapărat. Dacă îți place culoarea ta, vedem întâi cum arată sprâncenele după rarefiere. Uneori e suficient să îndepărtez câteva fire ca să dispară umbra care te deranja.
 
 ### Stilizare și pensat în Pitești
 
@@ -2460,13 +2460,13 @@ Scrie-mi pe WhatsApp ↗
 
 Ce include ședința de stilizare Când culoarea firelor e prea închisă
 
-## Ce pot adapta dintr-o poză cu sprâncenele care îți plac?
+## Cum folosești o poză de inspirație la forma sprâncenelor
 
 https://atelieruldesprancene.ro/blog/fotografia-de-inspiratie-forma-sprancenelor/
 
 Adela Czitron · 2 min
 
-Arată-mi ce îți place în poză înainte să te pensezi acasă. Dacă vrei coada puțin mai ridicată, de exemplu, trebuie să văd întâi ce fire avem acolo. Odată ce le-ai scos, avem mai puține variante la programare.
+Arată-mi ce îți place în poză înainte să te pensezi acasă. Dacă vrei coada puțin mai ridicată, trebuie să văd întâi ce fire avem acolo. Odată ce le-ai scos, avem mai puține variante la programare.
 
 29.12.2026
 
@@ -2482,7 +2482,7 @@ Uită-te la linia de jos și la cât din grosime s-a păstrat.
 
 ### Dacă vrei o coadă mai ridicată
 
-Să zicem că în fotografia salvată coada e scurtă și urcă ușor. La tine, ultimele fire cresc în jos. Dacă le îndepărtez doar ca să obțin același unghi, s-ar putea să rămână un gol care se vede când te uiți din profil.
+Dacă în fotografia salvată coada e scurtă și urcă ușor, dar la tine ultimele fire cresc în jos, îndepărtarea lor poate lăsa un gol care se vede din profil.
 
 Mai întâi pieptănăm firele și ne uităm la ambele sprâncene din față. Îți arăt până unde ar veni capătul și cât din grosime am pierde. Dacă îți place deja cum arată după ce am așezat firele, putem lăsa lungimea în pace.
 
@@ -2498,7 +2498,7 @@ Scrie-mi pe WhatsApp Stilizare și pensat
 
 ### Citește și
 
-Cum ceri sprâncene naturale la salon? Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri? Cum alegi creionul de sprâncene pentru a completa un gol?
+Cum ceri sprâncene naturale la salon Ți-e teamă că o să pleci iar cu sprâncenele prea subțiri? Cum alegi creionul de sprâncene pentru a completa un gol?
 
 ### Întrebări frecvente
 
@@ -2528,7 +2528,7 @@ Când aleg un creion, vreau ca nuanța lui să se piardă printre fire după ce 
 
 Piaptănă firele așa cum le porți de obicei. Uită-te unde se mai vede pielea. Dacă golul e în coadă, începe acolo și lasă deocamdată partea dinspre nas așa cum e.
 
-Trasează două sau trei linii scurte în direcția firelor de lângă gol. Treci cu periuța peste ele și fă un pas în spate. Acum poți compara partea completată cu cealaltă sprânceană.
+Trasează două sau trei linii scurte în direcția firelor de lângă gol. Treci cu periuța peste ele, apoi îndepărtează-te puțin de oglindă și compară partea completată cu cealaltă sprânceană.
 
 ### Creionul pare prea roșcat sau prea gri?
 
@@ -2588,7 +2588,7 @@ Cu pasta albă delimitez zona în care aplic vopseaua.
 
 Da, când spun tonare mă refer la o deschidere chimică a culorii firului. Cât de mult îl deschid depinde de unde pornim. Uneori un singur ton schimbă suficient contrastul dintre sprâncene și păr.
 
-Dacă ai șuvițe blonde și rădăcina șatenă, de exemplu, mă uit întâi la rădăcină. Îți place cum îți încadrează fața o sprânceană puțin mai închisă? Atunci păstrăm o parte din contrast.
+Dacă ai șuvițe blonde și rădăcina șatenă, mă uit întâi la rădăcină. Îți place cum îți încadrează fața o sprânceană puțin mai închisă? Atunci păstrăm o parte din contrast.
 
 Compară nuanța sprâncenelor cu rădăcina părului.
 
@@ -2784,7 +2784,7 @@ Scrie-mi pe WhatsApp Programă și prețuri
 
 ### Citește și
 
-Ce faci în prima zi la cursul de sprâncene? Două cliente șatene. Alegi aceeași vopsea? Cum arată un Korean Lash Lift pe gene drepte sau scurte?
+Ce faci în prima zi la cursul de sprâncene? Două cliente șatene nu primesc mereu aceeași vopsea Cum arată un Korean Lash Lift pe gene drepte sau scurte?
 
 ### Întrebări frecvente
 
@@ -2824,7 +2824,7 @@ Aici se vede diferența de intensitate dintre început și coadă.
 
 Pentru un efect natural, las începutul sprâncenei mai aerisit și urmăresc felul în care se așază firele. Dacă îți place un efect grafic, lucrez conturul mai precis. Pot face ambele lucruri cu oricare dintre cele două produse.
 
-Uită-te, de exemplu, la linia de jos a sprâncenei. Unele cliente vor o linie bine definită, altele preferă să se vadă fiecare fir în parte. Aici contează cum aplic culoarea.
+Uită-te la linia de jos a sprâncenei. Unele cliente vor o linie bine definită, altele preferă să se vadă fiecare fir în parte. Diferența o face felul în care aplic culoarea.
 
 Privește cum se schimbă conturul în porțiunile mai rare.
 
@@ -2840,7 +2840,7 @@ Scrie-mi pe WhatsApp Stilizare cu henna sau vopsea
 
 ### Citește și
 
-Sprâncene prea închise. Când aleg tonarea? De ce se văd mai tare golurile din sprâncene după vopsire? Cât ține vopseaua pe sprâncene?
+Sprâncene prea închise. Când aleg tonarea? Goluri în sprâncene după vopsire: de ce devin mai vizibile Cât ține vopseaua pe sprâncene?
 
 ### Întrebări frecvente
 
@@ -2880,7 +2880,7 @@ După. Urmărește cum se așază aceleași fire spre arc.
 
 Începe cu firele de lângă nas și treci ușor cu o periuță curată spre arc. Pe măsură ce te apropii de coadă, întoarce periuța spre tâmplă. Dacă le ridici pe toate drept în sus, sprânceana poate părea mai lată decât ți-ai dorit.
 
-Fă un pas în spate și uită-te în oglindă. Dacă îți place grosimea, lasă firele așa. Dacă doar un vârf trece de contur, încearcă să-l așezi puțin mai oblic înainte să te gândești la forfecuță.
+Îndepărtează-te un pas și verifică întreaga față. Dacă îți place grosimea, lasă firele așa. Dacă doar un vârf trece de contur, încearcă să-l așezi puțin mai oblic înainte să te gândești la forfecuță.
 
 Așa orientez periuța când ajung spre coadă.
 
@@ -3056,7 +3056,7 @@ Am separat clar paginile pentru stilizare sprâncene, laminare gene tehnica core
 
 ### Turul virtual 360° și pozele din atelier
 
-Am integrat turul 360° ca să poți vedea exact cum arată atelierul de pe Str. Ana Ipătescu nr. 2 înainte să vii prima dată. Toate imaginile au fost optimizate în format WebP, cu dimensiuni fixe, ca paginile să se deschidă repede și pe date mobile.
+Am integrat turul 360° ca să poți vedea exact cum arată atelierul de pe Str. Ana Ipătescu nr. 2 înainte să vii prima dată. Imaginile sunt optimizate în format AVIF, cu variantă WebP de rezervă, și au dimensiuni fixe, ca paginile să se deschidă repede și pe date mobile.
 
 ### SEO local Pitești, date structurate și articole utile
 
